@@ -1,0 +1,2 @@
+pipecat-ai[deepgram,openai]
+websockets>=14

@@ -1,0 +1,25 @@
+{
+  "North America": [
+    "American",
+    "Canadian",
+    "Chicago",
+    "Nashville",
+    "Creole",
+    "Texan",
+    "Hawaiian",
+    "Mexican",
+    "Puerto Rican"
+  ],
+  "South America": ["Peruvian", "Brazilian"],
+  "Caribbean": [
+    "Guyanese",
+    "Jamaican",
+    "Antiguan",
+    "Trinidadian",
+    "Haitian",
+    "Bajan"
+  ],
+  "Europe": ["Italian", "French", "Greek", "Spanish"],
+  "Africa": ["Nigerian", "Ethiopian", "Ghanaian", "Senegalese"],
+  "Asia": ["Japanese", "Chinese", "Korean", "Thai", "Indian", "Filipino"]
+}

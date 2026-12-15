@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bite-blitz-2d",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "bite-blitz-3d",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../voice-diner-blender",
+        "run",
+        "dev"
+      ],
+      "port": 5174
+    }
+  ]
+}

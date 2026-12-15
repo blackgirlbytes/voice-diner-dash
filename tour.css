@@ -1,0 +1,711 @@
+.map-link {
+  display: block;
+  color: #19564a;
+  margin: 12px auto 0;
+}
+
+/* World tour: a kids' diner placemat on the table, route drawn in crayon. */
+body:has(#atlas) {
+  overflow: auto;
+  background: #fbf3e2;
+}
+#atlas {
+  --paper: #fffdf6;
+  --print: #c9302c;
+  --ink: #492630;
+  --ocean: #b9e2ef;
+  --land: #ffe39e;
+  --crayon: #e0392a;
+  --cloth: #ca3436;
+  --ease: cubic-bezier(0.5, 0, 0.2, 1);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Lilita One";
+  padding: clamp(14px, 3.4vw, 48px);
+  /* Gingham in the chosen restaurant's booth colour. */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cloth) 17%, transparent) 0 24px,
+      transparent 24px 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--cloth) 17%, transparent) 0 24px,
+      transparent 24px 48px
+    ),
+    #fbf3e2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#atlas button,
+#atlas a {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  top: auto;
+  height: auto;
+  border: none;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+#atlas button:hover {
+  filter: none;
+}
+#atlas :is(button, a):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+#atlas button:disabled {
+  cursor: default;
+}
+
+/* Header on the tablecloth */
+#atlas .mast,
+#board {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+}
+#atlas .mast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+#atlas h1 {
+  margin: 0 auto 0 0;
+  font: normal clamp(34px, 4.6vw, 64px)/1.35 Pacifico;
+  color: #fff1cb;
+  transform: rotate(-4deg);
+  text-shadow:
+    0 0.04em #cb442d,
+    0 0.075em #85362d,
+    0 0.1em 0.25em #49263066;
+}
+#stamps,
+#atlas .mast a {
+  margin: 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 16px 8px;
+  font-size: 17px;
+  white-space: nowrap;
+  box-shadow: 0 3px var(--ink);
+}
+#atlas .mast a:hover {
+  background: #fff0c2;
+}
+
+/* Placemat and guest check */
+#board {
+  display: grid;
+  grid-template-columns: 1fr clamp(250px, 22vw, 290px);
+  align-items: center;
+}
+#placemat {
+  position: relative;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow:
+    0 2px 0 #e4d7bd,
+    0 16px 34px #49263033;
+  min-width: 0;
+}
+#placemat::before {
+  /* The printed double frame every placemat has. */
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 4px double var(--print);
+  border-radius: 6px;
+  pointer-events: none;
+}
+#views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  padding: 4px 8px 10px;
+}
+#views button {
+  position: relative;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 19px;
+  color: var(--print);
+}
+#views small {
+  font-size: 13px;
+  color: #9a7a6a;
+}
+#views button[aria-pressed="true"] {
+  color: var(--ink);
+}
+#views button[aria-pressed="true"]::after {
+  /* Crayon loop around the open view */
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  background: center/100% 100% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M74 5C32 1 4 9 5 21s34 16 62 15 50-8 49-19S90 1 42 7' fill='none' stroke='%23e0392a' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+#views button:not([aria-pressed="true"]):hover {
+  color: var(--ink);
+}
+
+#globe {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  border-radius: 4px;
+  isolation: isolate;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cpath d='M4 11q4-4 8 0t8 0M36 27q4-4 8 0t8 0' fill='none' stroke='%2388c6dd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"),
+    var(--ocean);
+}
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1080 / 450;
+  transform-origin: 0 0;
+}
+#atlas.ready #world {
+  transition: transform 0.6s var(--ease);
+}
+#world svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--land);
+  stroke: #c29a6a;
+}
+#world path {
+  /* Keep coastlines one pen width at every zoom. */
+  stroke-width: calc(1.2px / var(--k, 1));
+}
+#route,
+#regions,
+#stops {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#route {
+  overflow: visible;
+  transition: opacity 0.25s;
+}
+#route.moving {
+  opacity: 0;
+}
+#route path {
+  fill: none;
+  stroke-linecap: round;
+}
+#route .crayon {
+  stroke: var(--crayon);
+  stroke-width: 5;
+  filter: url(#crayon);
+}
+#route .fresh {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: crayon-in 1s ease-in-out 0.75s forwards;
+}
+@keyframes crayon-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+#rizel.arriving svg {
+  animation:
+    arrive 0.35s ease-out 1.7s both,
+    bob 2.4s ease-in-out 2.1s infinite;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+#route .ahead {
+  stroke: var(--ink);
+  stroke-opacity: 0.6;
+  stroke-width: 3;
+  stroke-dasharray: 0.5 9;
+}
+
+/* Storefronts, region stickers and Rizel all hang off a zero-size anchor. */
+#atlas .stop,
+#atlas .sticker,
+#rizel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+#atlas.ready :is(.stop, .sticker, #rizel) {
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.3s,
+    visibility 0.3s;
+}
+#atlas .stop,
+#atlas .sticker {
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+#atlas .stop.shown,
+#atlas[data-view="World"] .sticker {
+  opacity: 1;
+  visibility: visible;
+}
+#atlas .stop svg {
+  position: absolute;
+  left: -31px;
+  bottom: -6px;
+  width: 62px;
+  overflow: visible;
+  transition: translate 0.15s;
+}
+#atlas .stop:disabled svg {
+  width: 38px;
+  left: -19px;
+  bottom: -4px;
+}
+#atlas .stop span,
+#atlas .sticker span {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  translate: -50% 0;
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+#atlas .stop span {
+  top: 8px;
+  font-size: 15px;
+  padding: 1px 9px 2px;
+}
+#atlas .stop[aria-current="true"] {
+  z-index: 2;
+}
+#atlas .stop:enabled {
+  z-index: 1;
+}
+#atlas .stop[aria-current="true"] span {
+  background: var(--ink);
+  color: var(--paper);
+}
+#atlas .stop:enabled:hover svg,
+#atlas .stop:focus-visible svg {
+  translate: 0 -4px;
+}
+#atlas .stop:focus-visible {
+  outline: none;
+}
+#atlas .stop:focus-visible span {
+  box-shadow: 0 0 0 3px var(--crayon);
+}
+#atlas .sticker span {
+  top: 0;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 14px 8px;
+  font-size: 19px;
+  line-height: 1;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 3px 0 2px var(--ink);
+}
+#atlas .sticker small {
+  font-size: 13px;
+  color: #8a6555;
+}
+#atlas .sticker:hover span {
+  background: #fff0c2;
+}
+#atlas .sticker:focus-visible {
+  outline: none;
+}
+#atlas .sticker:focus-visible span {
+  outline: 3px solid var(--crayon);
+  outline-offset: 3px;
+}
+#rizel svg {
+  position: absolute;
+  width: 54px;
+  left: -27px;
+  bottom: 52px;
+  filter: drop-shadow(0 2px 0 #49263040);
+  animation: bob 2.4s ease-in-out infinite;
+}
+#atlas[data-view="World"] #rizel svg {
+  bottom: 26px;
+}
+#rizel {
+  pointer-events: none;
+}
+#rizel.away {
+  opacity: 0;
+}
+
+/* Guest check: the next stop, written up like a diner order. */
+#check {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0 -28px;
+  padding: 16px 18px 18px;
+  background:
+    repeating-linear-gradient(transparent 0 29px, #b7cfa5 29px 30px),
+    #eef5e3;
+  background-position: 0 6px;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 #cddcbd,
+    0 14px 26px #49263040;
+  rotate: 2deg;
+  line-height: 30px;
+}
+#check header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--print);
+  font-size: 18px;
+  border-bottom: 2px solid var(--print);
+  margin-bottom: 6px;
+}
+#check header span {
+  font-size: 15px;
+}
+#check h2 {
+  font: normal clamp(23px, 2.1vw, 28px)/1.1 "Lilita One";
+  margin: 8px 0 4px;
+}
+#check-where {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 15px/30px Georgia, serif;
+}
+#check-where img {
+  width: 22px;
+  border: 1px solid #49263030;
+}
+#check-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: 600 16px/30px Georgia, serif;
+}
+#check-items li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#check-items svg {
+  width: 26px;
+  height: 26px;
+}
+#check .total {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  border-top: 2px solid var(--ink);
+  font-size: 19px;
+}
+#check-note {
+  margin: 0;
+  font: italic 14px/20px Georgia, serif;
+  color: #6c4b42;
+  padding-top: 5px;
+}
+#check-stamp span {
+  position: absolute;
+  right: 12px;
+  bottom: 96px;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  aspect-ratio: 1;
+  border: 3px solid var(--print);
+  outline: 1.5px solid var(--print);
+  outline-offset: -8px;
+  border-radius: 50%;
+  color: var(--print);
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: center;
+  padding: 10px;
+  rotate: -16deg;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+}
+#atlas #start {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--print);
+  color: #fff6dc;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 4px var(--ink);
+  padding: 9px 12px 10px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+#atlas #start:hover {
+  background: #db3d33;
+}
+#atlas #start:active {
+  translate: 0 3px;
+  box-shadow: 0 1px var(--ink);
+}
+
+/* Story card */
+#intro {
+  width: min(94vw, 630px);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 22px 30px 26px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 6px var(--ink);
+}
+#intro::backdrop {
+  background: #49263099;
+}
+#story-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 12px;
+  border-bottom: 2px solid #ecdcc0;
+  font-size: 17px;
+  color: var(--print);
+}
+#atlas #back-map {
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#feature {
+  position: relative;
+  margin: 14px auto 0;
+  width: clamp(90px, 18vh, 162px);
+  aspect-ratio: 1;
+  background: var(--land);
+  border-radius: 50%;
+}
+#feature svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-5deg);
+}
+#feature img {
+  position: absolute;
+  right: -4%;
+  bottom: 8%;
+  width: 30%;
+  transform: rotate(10deg);
+  border: 2px solid var(--paper);
+  box-shadow: 0 2px 5px #49263055;
+}
+#food-name {
+  font: normal clamp(32px, 3.4vw, 46px)/1.1 "Lilita One";
+  margin: 6px 0 4px;
+}
+#story {
+  font:
+    500 clamp(17px, 2vw, 21px)/1.55 Georgia,
+    serif;
+  margin: 10px auto;
+}
+#story .spoken {
+  background: #ffd45c;
+  box-shadow: 0 0 0 2px #ffd45c;
+  border-radius: 2px;
+}
+#atlas #listen {
+  color: var(--print);
+  font-size: 16px;
+  padding: 6px 10px;
+}
+#choices {
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+#atlas #choices button {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 14px 6px;
+  font-size: 16px;
+}
+#atlas #choices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#atlas #begin {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--print);
+  color: #fff6dc;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 4px var(--ink);
+  padding: 11px;
+  font-size: 22px;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #atlas.ready #world,
+  #atlas.ready :is(.stop, .sticker, #rizel, #inset) {
+    transition: none;
+  }
+  #rizel svg,
+  #rizel.arriving svg,
+  #route .fresh {
+    animation: none;
+  }
+  #route .fresh {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 900px) {
+  #board {
+    grid-template-columns: 1fr;
+  }
+  #check {
+    margin: -14px auto 0;
+    width: min(100%, 380px);
+    rotate: 1deg;
+  }
+  #globe {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  #atlas {
+    padding: 12px;
+  }
+  #placemat {
+    padding: 12px;
+  }
+  #views button {
+    font-size: 16px;
+    padding: 5px 8px;
+  }
+  #stamps,
+  #atlas .mast a {
+    font-size: 14px;
+    padding: 6px 11px;
+  }
+  #atlas h1 {
+    font-size: 30px;
+  }
+  #atlas .mast {
+    gap: 8px;
+  }
+  #atlas .stop span {
+    font-size: 13px;
+  }
+  #atlas .stop svg {
+    width: 44px;
+    left: -22px;
+  }
+  #atlas .stop:disabled svg {
+    width: 30px;
+    left: -15px;
+  }
+  #rizel svg {
+    width: 40px;
+    left: -20px;
+    bottom: 38px;
+  }
+  #intro {
+    padding: 16px;
+  }
+}
+
+/* Hawaii's inset box, only in the North America view. */
+#inset {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+#atlas.ready #inset {
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.3s,
+    visibility 0.3s;
+}
+#atlas[data-view="North America"] #inset {
+  opacity: 1;
+  visibility: visible;
+}
+#inset::before {
+  content: "";
+  position: absolute;
+  left: -70px;
+  top: -84px;
+  width: 140px;
+  height: 128px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: #a6d8e8;
+}
+#inset span {
+  position: absolute;
+  left: -62px;
+  top: -78px;
+  font-size: 13px;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  #inset::before {
+    left: -46px;
+    top: -60px;
+    width: 92px;
+    height: 92px;
+  }
+  #inset span {
+    left: -40px;
+    top: -56px;
+    font-size: 11px;
+  }
+}

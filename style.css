@@ -1,0 +1,299 @@
+@import "@fontsource/lilita-one";
+@import "@fontsource/pacifico";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #283d3c;
+  color: #243a38;
+  font-family: "Lilita One";
+}
+main {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  --unit: min(1vw, 1.6dvh);
+  --u: var(--unit);
+}
+canvas,
+#game {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.sign,
+#kitchen {
+  --u: var(--room-unit, var(--unit));
+  left: var(--counter-x, 50%);
+}
+.sign {
+  position: absolute;
+  top: calc(0.82 * var(--u));
+  translate: -50% 0;
+  width: 26%;
+  text-align: center;
+  font: calc(3.85 * var(--u))/1.18 Pacifico;
+  color: #fff1cb;
+  transform: rotate(-5deg);
+  text-shadow:
+    0 0.04em #cb442d,
+    0 0.075em #85362d;
+  pointer-events: none;
+}
+.sign small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin: 1.1em 0 0 0.45em;
+  white-space: nowrap;
+  font: 900 calc(1.05 * var(--u))/1 Arial;
+  color: #94e1cb;
+  text-shadow: none;
+  letter-spacing: 0.16em;
+}
+.sign small:before,
+.sign small:after {
+  content: "";
+  background: currentColor;
+  width: 1.2em;
+  height: 0.12em;
+}
+.hud,
+button,
+dialog,
+#caption:not(:empty) {
+  background: #fff4d9;
+  border: 2px solid #43312b;
+  box-shadow:
+    0 0.13em 0 #49312b,
+    0 0.24em 0.38em #51281d2b;
+  border-radius: 0.28em;
+}
+button,
+.hud {
+  position: absolute;
+  top: 1.25em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: normal clamp(14px, calc(1.6 * var(--u)), 25px)/1 "Lilita One";
+  height: 2.35em;
+}
+.hud {
+  padding: 0 0.68em;
+  gap: 0.65em;
+}
+.hud.left {
+  left: 1.25em;
+}
+.hud.right {
+  right: 4.25em;
+  max-width: calc(100% - var(--counter-x, 50%) - 9vw - 4.25em);
+  white-space: nowrap;
+}
+.hud span {
+  color: #7a5a4c;
+  font-size: 0.8em;
+}
+.goal {
+  width: 6.5em;
+  height: 0.62em;
+  border-radius: 1em;
+  background: #ead6b4;
+  box-shadow: inset 0 0 0 2px #43312b;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  width: 0;
+  background: #ffb333;
+  border-right: 2px solid #43312b;
+  transition: width 0.4s;
+}
+button {
+  cursor: pointer;
+  background: #1e504c;
+  border-color: #1c3734;
+  color: #fff7df;
+  box-shadow:
+    0 0.14em 0 #132e2b,
+    0 0.24em 0.4em #43271836;
+}
+button:hover {
+  filter: brightness(1.16);
+}
+button:active {
+  translate: 0 2px;
+}
+#pause {
+  right: 1.25em;
+  width: 2.35em;
+  border-radius: 50%;
+}
+#pause:before {
+  content: "";
+  width: 0.29em;
+  height: 0.89em;
+  border-inline: 0.22em solid;
+}
+.voice {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.5 * var(--u));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: clamp(13px, calc(1.35 * var(--u)), 24px);
+  white-space: nowrap;
+}
+#mic,
+dialog button {
+  position: static;
+  width: auto;
+  font: inherit;
+  gap: 0.58em;
+  padding: 0 0.95em;
+}
+#mic[aria-pressed="true"] {
+  background: #a1392b;
+  border-color: #662921;
+}
+#caption:not(:empty) {
+  padding: 0.53em 0.8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 62vw;
+}
+dialog {
+  color: inherit;
+  padding: 2em;
+  text-align: center;
+}
+dialog button {
+  display: inline-flex;
+  margin: 0.3em;
+}
+dialog::backdrop {
+  background: #24162885;
+}
+@media (max-width: 760px) {
+  button,
+  .hud {
+    font-size: 11px;
+    top: 0.6em;
+  }
+  .hud.left {
+    left: 0.6em;
+  }
+  .hud.right {
+    right: 3.6em;
+    max-width: calc(100% - var(--counter-x, 50%) - 8vw - 3.6em);
+  }
+  #pause {
+    right: 0.6em;
+  }
+  .goal {
+    width: 3.5em;
+  }
+  .hud span {
+    display: none;
+  }
+  .hud {
+    padding: 0 0.5em;
+    gap: 0.35em;
+  }
+  .voice {
+    bottom: 12px;
+  }
+}
+@media (max-width: 450px) {
+  .hud.right {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.25em;
+    row-gap: 0.15em;
+  }
+  .goal {
+    width: 100%;
+  }
+}
+#mic:before {
+  content: "";
+  width: calc(1.4 * var(--unit));
+  height: calc(1.7 * var(--unit));
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white' stroke='white' stroke-width='2.3' stroke-linecap='round'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath fill='none' d='M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6'/%3E%3C/svg%3E");
+}
+dialog:not(.switching) .switch-only,
+dialog.switching :is(h1, #reset) {
+  display: none;
+}
+dialog h2 {
+  margin-top: 0;
+}
+dialog.switching #confirm-mode {
+  background: #a1392b;
+  border-color: #662921;
+}
+
+/* HUD: clock on the left, takings on the right. */
+.hud i {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  background: center/contain no-repeat;
+}
+.hud .clock {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' stroke='%2343312b' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 3h6' /%3E%3Ccircle cx='13' cy='15' r='9.5' fill='%23fffaf0'/%3E%3Cpath d='M13 15V10M13 15l3.5 2' fill='none'/%3E%3C/svg%3E");
+}
+.hud .coin {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' stroke='%2343312b' stroke-width='2.4'%3E%3Ccircle cx='13' cy='13' r='10.5' fill='%23ffb333'/%3E%3Ccircle cx='13' cy='13' r='6.5' fill='%23ffd36b' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.hud b {
+  font-weight: normal;
+  font-size: 1.2em;
+  min-width: 2.2em;
+}
+#money {
+  min-width: 2.6em;
+}
+.hud.hurry {
+  background: #ffe0cf;
+}
+.hud.hurry b {
+  color: #b3261e;
+}
+.hud.hurry .clock {
+  animation: tick 1s steps(2) infinite;
+}
+@keyframes tick {
+  50% {
+    rotate: 12deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud.hurry .clock {
+    animation: none;
+  }
+}
+dialog .more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.8em;
+  padding-top: 0.8em;
+  border-top: 2px solid #ead6b4;
+}
+dialog .more button {
+  background: #fff4d9;
+  color: #1e504c;
+  border-color: #43312b;
+  box-shadow: 0 0.14em 0 #43312b;
+}
+dialog:is(.tour, .switching) .more {
+  display: none;
+}

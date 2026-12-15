@@ -1,0 +1,328 @@
+#tour,
+dialog.tour :is(h1, #reset),
+#advance,
+#summary:empty {
+  display: none;
+}
+#summary {
+  font: 600 15px/1.4 Georgia, serif;
+  margin: 6px 0 15px;
+}
+.order strong {
+  white-space: normal;
+  max-width: 7em;
+  text-align: left;
+}
+
+/* Change restaurant: the map's placemat, as a list. */
+dialog.tour {
+  position: relative;
+  width: min(94vw, 720px);
+  padding: 24px 28px 22px;
+  background: #fffdf6;
+  color: #492630;
+  border: 3px solid #492630;
+  border-radius: 12px;
+  box-shadow: 0 6px #492630;
+  text-align: left;
+}
+dialog.tour::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 4px double #c9302c;
+  border-radius: 6px;
+  pointer-events: none;
+}
+dialog.tour #tour {
+  display: block;
+}
+#tour header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#tour h2 {
+  font: normal 30px/1.1 "Lilita One";
+  margin: 0;
+}
+#total {
+  white-space: nowrap;
+  border: 2px solid #492630;
+  border-radius: 999px;
+  padding: 5px 14px 6px;
+  font-size: 16px;
+  box-shadow: 0 3px #492630;
+}
+#chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin: 14px 0 12px;
+}
+#chapters button {
+  position: relative;
+  height: auto;
+  margin: 0;
+  gap: 6px;
+  padding: 6px 12px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  color: #c9302c;
+  font: normal 19px "Lilita One";
+}
+#chapters button:hover {
+  filter: none;
+  color: #492630;
+}
+#chapters small {
+  font-size: 13px;
+  color: #9a7a6a;
+}
+#chapters button[aria-pressed="true"] {
+  color: #492630;
+}
+#chapters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  background: center/100% 100% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M74 5C32 1 4 9 5 21s34 16 62 15 50-8 49-19S90 1 42 7' fill='none' stroke='%23e0392a' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+#chapters button:focus-visible,
+#list button:focus-visible {
+  outline: 3px solid #492630;
+  outline-offset: -3px;
+}
+#list button {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 52px 1fr auto 7.5em;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 2px solid #f0e3c8;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  font: normal 19px/1.15 "Lilita One";
+}
+#list button svg {
+  display: block;
+}
+#list button > svg {
+  width: 52px;
+}
+#list .name small {
+  display: block;
+  margin-top: 2px;
+  font: 600 14px Georgia, serif;
+  color: #7a5a4c;
+}
+#list .dishes {
+  display: flex;
+  gap: 4px;
+}
+#list .dishes svg {
+  width: 30px;
+  height: 30px;
+}
+#list strong {
+  font-weight: normal;
+  font-size: 16px;
+  text-align: right;
+  color: #7a5a4c;
+}
+#list button:enabled:hover {
+  background: #fff6d9;
+  filter: none;
+}
+#list button[aria-current="true"] {
+  background: #fff0c2;
+}
+#list button[aria-current="true"] strong {
+  color: #c9302c;
+}
+#list button:disabled {
+  cursor: default;
+  color: #a5968a;
+}
+#list button:disabled > svg {
+  width: 38px;
+  justify-self: center;
+}
+#tour #hint {
+  margin: 14px 0 0;
+  font: italic 15px Georgia, serif;
+  color: #6c4b42;
+}
+#tour .map-link {
+  display: inline-block;
+  margin: 6px 0 0;
+  color: #c9302c;
+  font-size: 17px;
+  text-underline-offset: 3px;
+}
+dialog.tour #resume {
+  margin: 16px 0 0;
+}
+@media (max-width: 600px) {
+  dialog.tour {
+    padding: 18px 16px;
+  }
+  #tour h2 {
+    font-size: 22px;
+  }
+  #total {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  #chapters button {
+    font-size: 16px;
+    padding: 5px 8px;
+  }
+  #list button {
+    grid-template-columns: 40px 1fr auto;
+    gap: 4px 10px;
+    padding: 8px 4px;
+    font-size: 17px;
+  }
+  #list button > svg {
+    width: 40px;
+    grid-row: span 2;
+  }
+  #list .dishes {
+    grid-column: 2 / 4;
+  }
+  #list .dishes svg {
+    width: 24px;
+    height: 24px;
+  }
+  #list strong {
+    grid-area: 1 / 3;
+    font-size: 14px;
+  }
+}
+
+/* End of shift: a passport page that gets stamped when you hit the goal. */
+#passport {
+  display: none;
+}
+dialog.ended {
+  width: min(92vw, 430px);
+  padding: 22px 26px 24px;
+  background: #fffdf6;
+  color: #492630;
+  border: 3px solid #492630;
+  border-radius: 12px;
+  box-shadow: 0 6px #492630;
+}
+dialog.ended #passport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 210px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(-35deg, #dfe9e1 0 1px, transparent 1px 9px),
+    #edf3ee;
+  box-shadow: inset 0 0 0 2px #c9d8cc;
+}
+#passport small {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 14px;
+  color: #6f8a78;
+}
+#passport .stamp {
+  width: 176px;
+  rotate: -12deg;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+#passport .dish * {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+#passport .slot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 150px;
+  aspect-ratio: 1;
+  border: 3px dashed #9fb4a5;
+  border-radius: 50%;
+  color: #6f8a78;
+  font-size: 16px;
+}
+#passport .slot span {
+  font-size: 34px;
+  color: #492630;
+}
+dialog.ended h1 {
+  margin: 0;
+  font: normal 32px/1.1 "Lilita One";
+}
+dialog.ended #summary {
+  margin: 8px 0 16px;
+}
+dialog.ended .more {
+  display: none;
+}
+dialog.lost .more {
+  display: flex;
+}
+dialog.ended :is(#advance, #reset) {
+  font-size: 18px;
+  height: 2.4em;
+}
+dialog.won #reset {
+  background: #fff4d9;
+  color: #1e504c;
+  border-color: #43312b;
+  box-shadow: 0 0.14em 0 #43312b;
+}
+dialog.ended #advance,
+dialog.lost #reset {
+  background: #c9302c;
+  border-color: #492630;
+  box-shadow: 0 0.14em 0 #492630;
+}
+/* The one big moment: the stamp comes down and the page takes the hit. */
+dialog.won .stamp {
+  animation: stamp-down 0.42s cubic-bezier(0.55, 0, 0.9, 0.35) 0.35s both;
+}
+dialog.won #passport {
+  animation: stamp-hit 0.3s ease-out 0.77s;
+}
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -2deg;
+  }
+}
+@keyframes stamp-hit {
+  30% {
+    translate: 0 4px;
+    box-shadow:
+      inset 0 0 0 2px #c9d8cc,
+      0 0 0 4px #ffffff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.won :is(.stamp, #passport) {
+    animation: none;
+  }
+}

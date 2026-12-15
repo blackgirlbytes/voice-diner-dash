@@ -1,0 +1,58 @@
+#kitchen {
+  top: calc(20.3 * var(--u));
+  transform: translate(-50%, -50%);
+  font: normal max(10px, calc(1.52 * var(--u)))/1 "Lilita One";
+  padding: 0.3em 0.9em;
+  height: auto;
+  min-width: 10.5em;
+  display: grid;
+  gap: 0.12em;
+  color: #fff6dc;
+  background: #184d49;
+  border: 2px solid #49302a;
+  box-shadow: 0 0.13em #482b26;
+}
+#kitchen b {
+  font-weight: 400;
+}
+#kitchen span {
+  font-size: 0.74em;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+#kitchen[data-action="Send to chef"] {
+  background: #a13827;
+}
+#kitchen[data-action="Pick up"] {
+  background: #ffcd56;
+  color: #482b26;
+}
+#kitchen:disabled {
+  cursor: wait;
+}
+#kitchen::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: -70%;
+  width: 240%;
+  height: 310%;
+}
+#kitchen:hover {
+  filter: brightness(1.1);
+}
+.booth[data-hidden="true"] .order img {
+  display: none;
+}
+.booth[data-hidden="true"] .order {
+  padding: 0.48em 0.8em;
+}
+
+#kitchen::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 80%;
+  height: 110%;
+  top: -15%;
+}

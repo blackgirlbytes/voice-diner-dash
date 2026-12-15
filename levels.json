@@ -1,0 +1,529 @@
+[
+  {
+    "name": "American",
+    "place": "Brooklyn",
+    "colors": ["ca3436", "56ac9a", "dea680", "9dcad3"],
+    "menu": [
+      ["Bagel and lox", "bagel", "d99a4e", "ff8f70"],
+      ["Pastrami on rye", "sandwich", "b88a5a", "b2453a"],
+      ["Cheesecake", "cake", "e7b36a", "fff3d6"],
+      ["Egg cream", "juice", "7a4a32", "fff6e6"]
+    ],
+    "country": "USA",
+    "scene": "original",
+    "restaurant": "New York Deli",
+    "flag": "us",
+    "point": [-74, 40.7],
+    "featured": 0
+  },
+  {
+    "name": "Guyanese",
+    "place": "Georgetown",
+    "colors": ["137662", "e99e39", "bcd3a4", "93dfde"],
+    "menu": [
+      ["Pepperpot", "stew", "692e26", "99432a"],
+      ["Pine tart", "triangle", "db8229", "ffd06a"],
+      ["Cook-up rice", "rice", "b68959", "5e3029"],
+      ["Mauby", "juice", "853d20", "c07138"]
+    ],
+    "country": "Guyana",
+    "scene": "original",
+    "restaurant": "Guyanese Kitchen",
+    "flag": "gy",
+    "point": [-58.16, 6.8],
+    "featured": 0
+  },
+  {
+    "name": "Canadian",
+    "place": "Montréal",
+    "colors": ["ad2937", "477076", "aac3c2", "bedef1"],
+    "menu": [
+      ["Pancakes", "stack", "de8e36", "9b4221"],
+      ["Butter tart", "tart", "edab48", "8d4124"],
+      ["Poutine", "poutine"],
+      ["Maple latte", "coffee"]
+    ],
+    "country": "Canada",
+    "scene": "original",
+    "restaurant": "Canadian Café",
+    "flag": "ca",
+    "point": [-73.56, 45.5],
+    "featured": 2
+  },
+  {
+    "name": "Japanese",
+    "place": "Kyoto",
+    "colors": ["344578", "b25940", "cfa988", "f4c2ba"],
+    "menu": [
+      ["Ramen", "ramen", "e99d36", "ffe18b"],
+      ["Matcha", "tea", "72a43a", "bede76"],
+      ["Nigiri", "sushi", "ffffff", "ff724e"],
+      ["Dango", "skewer", "ee9389", "91ba51"]
+    ],
+    "country": "Japan",
+    "scene": "original",
+    "restaurant": "Japanese Izakaya",
+    "flag": "jp",
+    "point": [135.8, 35],
+    "featured": 0
+  },
+  {
+    "name": "Jamaican",
+    "place": "Kingston",
+    "colors": ["13726d", "ecac2d", "e4b974", "ffd481"],
+    "menu": [
+      ["Jerk chicken", "grill", "a44420", "4b251d"],
+      ["Sorrel", "juice", "9e133c", "ec4864"],
+      ["Beef patty", "pocket", "ed9b1c", "ffcc47"],
+      ["Rice and peas", "rice", "e2b981", "7e2730"]
+    ],
+    "country": "Jamaica",
+    "scene": "original",
+    "restaurant": "Jamaican Jerk House",
+    "flag": "jm",
+    "point": [-76.8, 18],
+    "featured": 0
+  },
+  {
+    "name": "Antiguan",
+    "place": "St. John’s",
+    "colors": ["0c8595", "f07857", "9fdacc", "88dbe9"],
+    "menu": [
+      ["Fungee", "mound", "ffe064", "f6b43c"],
+      ["Ducana", "wrap", "66863e", "f7cb89"],
+      ["Saltfish", "fish", "e5bb74", "fff0bd"],
+      ["Tamarind juice", "juice", "ae5828", "f59647"]
+    ],
+    "country": "Antigua and Barbuda",
+    "scene": "original",
+    "restaurant": "Antiguan Kitchen",
+    "flag": "ag",
+    "point": [-61.85, 17.12],
+    "featured": 1
+  },
+  {
+    "name": "Brazilian",
+    "place": "Rio de Janeiro",
+    "colors": ["26568e", "40936d", "efb961", "88d1df"],
+    "menu": [
+      ["Feijoada", "stew", "48202a", "692838"],
+      ["Pão de queijo", "rolls", "efaf50", "ffe0a0"],
+      ["Coxinha", "drop", "cc6923", "ffb545"],
+      ["Brigadeiro", "truffle", "48252a", "925036"]
+    ],
+    "country": "Brazil",
+    "scene": "original",
+    "restaurant": "Brazilian Grill",
+    "flag": "br",
+    "point": [-43.17, -22.9],
+    "featured": 1
+  },
+  {
+    "name": "Mexican",
+    "place": "Oaxaca",
+    "colors": ["ae353c", "379983", "e8b878", "ffc380"],
+    "scene": "plaza",
+    "menu": [
+      ["Tacos", "taco", "eeb044", "893629"],
+      ["Tamales", "wrap", "dbb74e", "fff0a7"],
+      ["Elote", "corn", "fcb92f", "fff5d8"],
+      ["Horchata", "juice", "f4dfa8", "b67947"]
+    ],
+    "country": "Mexico",
+    "restaurant": "Mexican Taqueria",
+    "flag": "mx",
+    "point": [-96.73, 17.1],
+    "featured": 1
+  },
+  {
+    "name": "Peruvian",
+    "place": "Lima",
+    "colors": ["a22f50", "41788b", "e9ac84", "99d9e5"],
+    "scene": "peaks",
+    "menu": [
+      ["Ceviche", "fish", "f6e0bf", "b14982"],
+      ["Lomo saltado", "stir", "863c22", "f6bc43"],
+      ["Empanada", "pocket", "cb7527", "f4ad48"],
+      ["Chicha morada", "juice", "562046", "a84873"]
+    ],
+    "country": "Peru",
+    "restaurant": "Peruvian Bistro",
+    "flag": "pe",
+    "point": [-77, -12],
+    "featured": 0
+  },
+  {
+    "name": "Trinidadian",
+    "place": "Port of Spain",
+    "colors": ["b6233c", "29877d", "e4bf82", "8be0eb"],
+    "scene": "bay",
+    "menu": [
+      ["Doubles", "flat", "efa22b", "bb6a23"],
+      ["Roti", "wrap", "d99c46", "ffe29d"],
+      ["Pelau", "rice", "915023", "eeb252"],
+      ["Pholourie", "rolls", "eba037", "ffe78a"]
+    ],
+    "country": "Trinidad and Tobago",
+    "restaurant": "Trini Roti Shop",
+    "flag": "tt",
+    "point": [-61.5, 10.66],
+    "featured": 0
+  },
+  {
+    "name": "Haitian",
+    "place": "Jacmel",
+    "colors": ["324992", "ec7756", "aed4c2", "9dddf0"],
+    "scene": "plaza",
+    "menu": [
+      ["Griot", "stir", "903a22", "f5ad52"],
+      ["Diri kole", "rice", "b97459", "5f2635"],
+      ["Soup joumou", "stew", "ef9926", "ffdc72"],
+      ["Bannann peze", "coins", "edb837", "bb6223"]
+    ],
+    "country": "Haiti",
+    "restaurant": "Haitian Kitchen",
+    "flag": "ht",
+    "point": [-72.53, 18.23],
+    "featured": 2
+  },
+  {
+    "name": "Bajan",
+    "place": "Bridgetown",
+    "colors": ["126da1", "f3a732", "97d3ce", "a1e5f7"],
+    "scene": "bay",
+    "menu": [
+      ["Flying fish", "fish", "ce792d", "ffcb52"],
+      ["Cou-cou", "mound", "f8cd4d", "7b9a3b"],
+      ["Macaroni pie", "layer", "ec972e", "ffdd72"],
+      ["Fish cakes", "rolls", "b95b23", "e8a74c"]
+    ],
+    "country": "Barbados",
+    "restaurant": "Bajan Fish Fry",
+    "flag": "bb",
+    "point": [-59.62, 13.1],
+    "featured": 1
+  },
+  {
+    "name": "Italian",
+    "place": "Naples",
+    "colors": ["9e3035", "428069", "e5b587", "f2c494"],
+    "scene": "coast",
+    "menu": [
+      ["Pizza", "pizza", "e8a048", "d33626"],
+      ["Carbonara", "noodles", "ffdb7c", "9c4322"],
+      ["Ravioli", "coins", "f1ce74", "d54724"],
+      ["Tiramisu", "layer", "78412a", "fff0c5"]
+    ],
+    "country": "Italy",
+    "restaurant": "Italian Trattoria",
+    "flag": "it",
+    "point": [14.27, 40.85],
+    "featured": 0
+  },
+  {
+    "name": "French",
+    "place": "Paris",
+    "colors": ["344b71", "ae6264", "c8b5a2", "f6c6ae"],
+    "scene": "paris",
+    "menu": [
+      ["Croissant", "croissant", "c97a27", "ffbc53"],
+      ["Crêpes", "triangle", "e9a04b", "ffe692"],
+      ["Ratatouille", "coins", "9b3551", "f5ba32"],
+      ["Crème brûlée", "tart", "e78a24", "f7b849"]
+    ],
+    "country": "France",
+    "restaurant": "French Bistro",
+    "flag": "fr",
+    "point": [2.35, 48.85],
+    "featured": 0
+  },
+  {
+    "name": "Greek",
+    "place": "Santorini",
+    "colors": ["2358a1", "48a9b3", "b9d5e4", "83d8fc"],
+    "scene": "coast",
+    "menu": [
+      ["Gyros", "taco", "dfab64", "834028"],
+      ["Souvlaki", "kebab", "993f25", "efbc48"],
+      ["Spanakopita", "triangle", "37713c", "efb443"],
+      ["Baklava", "layer", "d68d2a", "abc84b"]
+    ],
+    "country": "Greece",
+    "restaurant": "Greek Taverna",
+    "flag": "gr",
+    "point": [25.43, 36.4],
+    "featured": 2
+  },
+  {
+    "name": "Spanish",
+    "place": "Valencia",
+    "colors": ["aa3a24", "e7a12b", "edb97e", "f8ca87"],
+    "scene": "plaza",
+    "menu": [
+      ["Paella", "rice", "fdb328", "d44128"],
+      ["Tortilla", "flat", "edb14b", "ffcf68"],
+      ["Gazpacho", "tea", "e33b21", "83af48"],
+      ["Churros", "sticks", "ca7829", "ffe1a0"]
+    ],
+    "country": "Spain",
+    "restaurant": "Spanish Tapas Bar",
+    "flag": "es",
+    "point": [-0.38, 39.47],
+    "featured": 0
+  },
+  {
+    "name": "Nigerian",
+    "place": "Lagos",
+    "colors": ["14634e", "df7836", "e6bb74", "ffbe83"],
+    "scene": "city",
+    "menu": [
+      ["Jollof rice", "rice", "df531c", "ffb137"],
+      ["Suya", "kebab", "973318", "d68030"],
+      ["Egusi", "stew", "efa939", "55682c"],
+      ["Puff-puff", "rolls", "bc6227", "ffb550"]
+    ],
+    "country": "Nigeria",
+    "restaurant": "Nigerian Kitchen",
+    "flag": "ng",
+    "point": [3.4, 6.45],
+    "featured": 0
+  },
+  {
+    "name": "Ethiopian",
+    "place": "Addis Ababa",
+    "colors": ["884634", "c59732", "d8bd8a", "fbc597"],
+    "scene": "peaks",
+    "menu": [
+      ["Injera", "flat", "c29364", "713822"],
+      ["Doro wat", "stew", "88251b", "ab4028"],
+      ["Tibs", "stir", "6f3024", "71a838"],
+      ["Shiro", "tea", "ca5c1c", "ffb643"]
+    ],
+    "country": "Ethiopia",
+    "restaurant": "Ethiopian Kitchen",
+    "flag": "et",
+    "point": [38.76, 9],
+    "featured": 0
+  },
+  {
+    "name": "Ghanaian",
+    "place": "Accra",
+    "colors": ["14655a", "d8912f", "ddb280", "9ce0da"],
+    "scene": "bay",
+    "menu": [
+      ["Waakye", "rice", "ac6548", "702920"],
+      ["Kelewele", "stir", "d98721", "984723"],
+      ["Banku", "mound", "fff2cf", "efdbaf"],
+      ["Bissap", "juice", "841d4d", "e4565d"]
+    ],
+    "country": "Ghana",
+    "restaurant": "Ghanaian Chop Bar",
+    "flag": "gh",
+    "point": [0, 5.6],
+    "featured": 0
+  },
+  {
+    "name": "Senegalese",
+    "place": "Dakar",
+    "colors": ["137580", "e48b42", "e5b477", "ffd794"],
+    "scene": "coast",
+    "menu": [
+      ["Yassa", "grill", "dd962b", "773f1d"],
+      ["Thiéboudienne", "fish", "bc551f", "f9a22a"],
+      ["Mafé", "stew", "c45f25", "914125"],
+      ["Thiakry", "rice", "fff2dd", "be8743"]
+    ],
+    "country": "Senegal",
+    "restaurant": "Senegalese Kitchen",
+    "flag": "sn",
+    "point": [-17.45, 14.7],
+    "featured": 1
+  },
+  {
+    "name": "Chinese",
+    "place": "Guangzhou",
+    "colors": ["ad2336", "246759", "e4b775", "f8aa7b"],
+    "scene": "city",
+    "menu": [
+      ["Dumplings", "pleats", "ffe7c6", "c98a46"],
+      ["Bao", "rolls", "fff2dc", "e0b77f"],
+      ["Fried rice", "rice", "e7b368", "d74825"],
+      ["Egg tart", "tart", "d69034", "ffcf41"]
+    ],
+    "country": "China",
+    "restaurant": "Chinese Tea House",
+    "flag": "cn",
+    "point": [113.26, 23.13],
+    "featured": 1
+  },
+  {
+    "name": "Korean",
+    "place": "Seoul",
+    "colors": ["354464", "b14f3c", "d0b8ac", "c1a9cc"],
+    "scene": "city",
+    "menu": [
+      ["Bulgogi", "stir", "75301d", "db7732"],
+      ["Bibimbap", "rice", "fff1c5", "e54425"],
+      ["Tteokbokki", "sticks", "e44621", "ffbd77"],
+      ["Mandu", "pleats", "edc98e", "bc7834"]
+    ],
+    "country": "South Korea",
+    "restaurant": "Korean BBQ",
+    "flag": "kr",
+    "point": [127, 37.56],
+    "featured": 2
+  },
+  {
+    "name": "Thai",
+    "place": "Bangkok",
+    "colors": ["126761", "d99530", "e1b287", "dc96a0"],
+    "scene": "city",
+    "menu": [
+      ["Pad Thai", "noodles", "d57928", "eac469"],
+      ["Green curry", "stew", "91b64f", "ffe594"],
+      ["Satay", "kebab", "c96727", "ffaf38"],
+      ["Mango sticky rice", "mound", "fff6da", "ffb908"]
+    ],
+    "country": "Thailand",
+    "restaurant": "Thai Noodle Bar",
+    "flag": "th",
+    "point": [100.5, 13.75],
+    "featured": 0
+  },
+  {
+    "name": "Indian",
+    "place": "Jaipur",
+    "colors": ["9b314f", "e6972e", "e0a374", "f7b187"],
+    "scene": "plaza",
+    "menu": [
+      ["Biryani", "rice", "f0bc4d", "b44822"],
+      ["Butter chicken", "stew", "ec6524", "c2451f"],
+      ["Dosa", "sticks", "d5943b", "ffda73"],
+      ["Mango lassi", "juice", "ffaf20", "ffe895"]
+    ],
+    "country": "India",
+    "restaurant": "Indian Dhaba",
+    "flag": "in",
+    "point": [75.8, 26.91],
+    "featured": 2
+  },
+  {
+    "name": "Filipino",
+    "place": "Manila",
+    "colors": ["166b91", "de713a", "c1d39b", "9ddfe9"],
+    "scene": "bay",
+    "menu": [
+      ["Adobo", "stew", "72301e", "b05428"],
+      ["Lumpia", "sticks", "de862e", "ffc95a"],
+      ["Pancit", "noodles", "d99a47", "64a44c"],
+      ["Halo-halo", "juice", "bb80d5", "ffda54"]
+    ],
+    "country": "Philippines",
+    "restaurant": "Filipino Eatery",
+    "flag": "ph",
+    "point": [121, 14.6],
+    "featured": 3
+  },
+  {
+    "name": "Chicago",
+    "place": "Chicago",
+    "colors": ["b3243b", "3f9fd0", "e8d6b4", "a9d3ec"],
+    "scene": "city",
+    "menu": [
+      ["Deep-dish pizza", "tart", "e7a04a", "d83a26"],
+      ["Chicago dog", "hotdog", "f0c27a", "b8452e"],
+      ["Italian beef", "roll", "e9c48a", "8a3e28"],
+      ["Rainbow cone", "rainbow", "ff9fb5", "e8b36a"]
+    ],
+    "country": "USA",
+    "restaurant": "Chicago Pizza Parlor",
+    "flag": "us",
+    "point": [-87.6, 41.9],
+    "featured": 0
+  },
+  {
+    "name": "Nashville",
+    "place": "Nashville",
+    "colors": ["e2552b", "2f5d7c", "e9c995", "f3c7a2"],
+    "scene": "plaza",
+    "menu": [
+      ["Hot chicken", "grill", "c2381c", "7a1e12"],
+      ["Biscuits", "rolls", "e9b45c", "fff2cf"],
+      ["Mac and cheese", "rice", "ffc23c", "e88a1a"],
+      ["Banana pudding", "layer", "fff0c5", "ffd84d"]
+    ],
+    "country": "USA",
+    "restaurant": "Nashville Hot Chicken Shack",
+    "flag": "us",
+    "point": [-86.8, 36.2],
+    "featured": 0
+  },
+  {
+    "name": "Creole",
+    "place": "New Orleans",
+    "colors": ["6a3d8f", "1d8a5a", "f2d38a", "f6c27a"],
+    "scene": "plaza",
+    "menu": [
+      ["Gumbo", "stew", "7a3e1c", "9c5a2c"],
+      ["Jambalaya", "rice", "e0742a", "8a3a1e"],
+      ["Po'boy", "roll", "e8b56a", "f0a05a"],
+      ["Beignets", "rolls", "f2c27a", "ffffff"]
+    ],
+    "country": "USA",
+    "restaurant": "Creole Kitchen",
+    "flag": "us",
+    "point": [-90.1, 30],
+    "featured": 3
+  },
+  {
+    "name": "Texan",
+    "place": "Austin",
+    "colors": ["8a2f1f", "c98a3c", "d9b48a", "f2b880"],
+    "scene": "hills",
+    "menu": [
+      ["Brisket", "slices", "b5543a", "3a1f17"],
+      ["Sausage", "sticks", "8a3420", "c75a2c"],
+      ["Ribs", "ribs", "8c3a22", "c2452a"],
+      ["Peach cobbler", "tart", "f2a54a", "ffcf7a"]
+    ],
+    "country": "USA",
+    "restaurant": "Texas Smokehouse",
+    "flag": "us",
+    "point": [-97.7, 30.3],
+    "featured": 0
+  },
+  {
+    "name": "Hawaiian",
+    "place": "Honolulu",
+    "colors": ["e0457b", "1f8f8a", "f4e3b5", "8fdbe8"],
+    "scene": "coast",
+    "menu": [
+      ["Poke", "stew", "fff2cf", "ff5a5a"],
+      ["Spam musubi", "sushi", "fff6e6", "d8675a"],
+      ["Plate lunch", "mound", "fff2cf", "9a4a24"],
+      ["Shave ice", "shave", "ff5a7a", "7fd3f0"]
+    ],
+    "country": "USA",
+    "restaurant": "Hawaiian Plate Lunch",
+    "flag": "us",
+    "point": [-157.9, 21.3],
+    "featured": 1
+  },
+  {
+    "name": "Puerto Rican",
+    "place": "San Juan",
+    "colors": ["2f6fb5", "f2a541", "f4d9c6", "9fe0ec"],
+    "scene": "bay",
+    "menu": [
+      ["Mofongo", "mound", "e8b04a", "b5652a"],
+      ["Pernil", "slices", "e8b07a", "9a4a24"],
+      ["Tostones", "coins", "f0c050", "c98a2a"],
+      ["Flan", "flan", "ffcf6a", "b55a1a"]
+    ],
+    "country": "Puerto Rico",
+    "restaurant": "Puerto Rican Kitchen",
+    "flag": "pr",
+    "point": [-66.1, 18.5],
+    "featured": 0
+  }
+]

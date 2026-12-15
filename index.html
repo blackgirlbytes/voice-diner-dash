@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bite Blitz</title>
+  </head>
+  <body>
+    <main hidden>
+      <div id="game"></div>
+      <div class="sign">Rizel’s<small>AMERICAN DINER</small></div>
+      <div class="hud left" title="Time left in this shift">
+        <i class="clock" aria-hidden="true"></i><b id="time">3:00</b>
+      </div>
+      <div class="hud right" title="Sales so far">
+        <i class="coin" aria-hidden="true"></i><b id="money">$0</b>
+        <div class="goal"><div id="fill"></div></div>
+        <span id="goal">of $100</span>
+      </div>
+      <button id="pause" aria-label="Pause"></button>
+      <button id="kitchen" disabled>Kitchen</button>
+      <div class="voice">
+        <button
+          id="mic"
+          aria-pressed="false"
+          title="Stream microphone audio to Deepgram"
+        >
+          Enable voice
+        </button>
+        <output id="caption" aria-live="polite"></output>
+      </div>
+      <dialog>
+        <section id="tour">
+          <header>
+            <h2>Change restaurant</h2>
+            <span id="total"></span>
+          </header>
+          <nav id="chapters" aria-label="Regional chapters"></nav>
+          <div id="list"></div>
+          <p id="hint"></p><a href="/" class="map-link">Open the world map</a>
+        </section>
+        <div id="passport" aria-hidden="true"></div>
+        <h1>Shift paused</h1>
+        <p id="summary"></p>
+        <button id="advance"></button>
+        <h2 class="switch-only">Play in 3D?</h2>
+        <p class="switch-only">
+          Switching ends this shift and starts a new one.
+        </p>
+        <button class="switch-only" id="confirm-mode">Start in 3D</button>
+        <button id="resume">Resume</button><button id="reset">Restart</button>
+        <div class="more">
+          <button id="levels">Change restaurant</button
+          ><button id="switch-mode" data-port="5174">Play in 3D</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/boot.ts"></script>
+  </body>
+</html>
