@@ -38,3 +38,10 @@ Select Start on the world map to hear a featured dish story. Select another dish
 Brooklyn opens first. Stamps unlock the next unvisited restaurant in tour order. You can revisit stamped stops via the map or the LV button.  Each delivery earns $25. Reach the goal within three minutes to finish the level and move to the next uncleared restaurant. Each chapter starts at $100 and adds $25 per stop. Earn a passport stamp for each restaurant. Finish the remaining restaurants in a chapter to advance to the next unfinished region. Cleared restaurants are saved in a browser cookie shared across ports on the same hostname. Switching views retains the restaurant and starts a fresh shift.
 
 Edit the route in `chapters.json`. Keep restaurant indices stable by appending new entries, since progress and voice IDs use those indices. Each menu has four dishes. The menu and palette come from `levels.json`. Keep both editions in sync and restart the voice servers after menu changes. With both frontends running, use `npm run test:levels` from the 2D folder to check progression and restaurant selection across views.
+
+
+### Shift memory
+
+While Rizel is walking a guest to a table, try “Actually, put her at table four.” Corrections must arrive before the guest starts sitting. After the order, try “Repeat her order.”
+
+The game keeps up to six recent command transcripts and requested actions in memory. When a command needs interpretation, Pipecat sends that history and the current restaurant state to OpenAI if OPENAI_API_KEY is configured. Simple shortcuts and common seating corrections work without that model. Pause disconnects the mic. Re-enable it to restore recent turns. Restarting, reloading or switching stops clears the history.

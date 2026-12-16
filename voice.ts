@@ -79,6 +79,8 @@ export class Voice {
   // Pipecat decides what was meant; the browser only carries out its actions.
   private managed = false;
   private queue: { do: string; table: number; guest?: number }[] = [];
+  // This Voice instance belongs to the shift, even when pause disconnects the mic.
+  private turns: unknown[] = [];
   private pump = 0;
   private reporter = 0;
   private people: { name: string; personality: string }[] = [];
@@ -117,7 +119,8 @@ export class Voice {
         const food = b.food();
         return {
           table: i + 1,
-          customer: this.people[i]?.name ?? null,
+          ...s.occupants.get(i),
+          customer: s.occupants.has(i) ? this.people[i]?.name : undefined,
           order: found ? names[found.t.food] : null,
           status: found
             ? found.status
@@ -129,7 +132,13 @@ export class Voice {
         };
       }),
       carrying: s.carried ? names[s.carried.food] : null,
-      line: s.lineup().map((looks, k) => ({ place: k + 1, looks })),
+      escort: s.escort && {
+        id: s.escort.id,
+        looks: s.escort.looks,
+        table: s.escort.target + 1,
+        locked: s.escort.locked,
+      },
+      line: s.lineup().map((guest, k) => ({ place: k + 1, ...guest })),
     };
     const json = JSON.stringify({ type: "state", state });
     if (json !== this.lastState && this.socket?.readyState === WebSocket.OPEN) {
@@ -138,6 +147,15 @@ export class Voice {
     }
   }
   private lastState = "";
+  private redirect(guest: number, table: number) {
+    const escort = this.service.escort;
+    if (!escort || escort.locked || guest !== escort.id)
+      return this.message("That guest is no longer walking");
+    if (this.booths[table - 1]?.food() !== -2)
+      return this.message("Choose an empty table");
+    escort.target = table - 1;
+    this.message("Heading to table " + table);
+  }
   // Carry out Pipecat's actions one at a time, as Rizel becomes free.
   private run() {
     clearTimeout(this.pump);
@@ -152,20 +170,30 @@ export class Voice {
       // Seat the guest they described, or the front of the line.
       const free = this.booths.findIndex((b) => b.food() === -2);
       const target = i >= 0 ? i : free;
-      if (!this.service.queue()) this.message("No one is waiting to be seated");
+      const place = guest
+        ? this.service.lineup().findIndex((g) => g.id === guest)
+        : 0;
+      if (place < 0) this.message("That guest is no longer in line");
+      else if (!this.service.queue())
+        this.message("No one is waiting to be seated");
       else if (target < 0) this.message("No tables are free");
       else if (this.booths[target].food() !== -2)
         this.message("Table " + (target + 1) + " is taken");
-      else this.tap(target, false, false, Math.max(0, (guest || 1) - 1));
+      else this.tap(target, false, false, place);
     } else if (action === "send_to_chef" || action === "pick_up") {
       this.focus(-1);
       this.service.kitchen(action === "pick_up" ? "pickup" : "send");
     } else {
       const target =
         i >= 0 ? i : (this.service.carried?.table ?? this.selected);
-      if (target < 0) this.message("Say a table number");
+      if (guest && this.service.occupants.get(target)?.id !== guest)
+        this.message("That guest isn’t at this table");
+      else if (target < 0) this.message("Say a table number");
+      else if (action === "repeat" && this.booths[target].food() < 0)
+        this.message("No order to repeat");
       else this.tap(target, action === "serve", action === "repeat");
     }
+    this.report();
     this.pump = window.setTimeout(() => this.run(), 150);
   }
   stop(message = "") {
@@ -174,7 +202,7 @@ export class Voice {
     clearInterval(this.reporter);
     this.queue = [];
     this.managed = false;
-    this.focus(-1);
+    this.lastState = "";
     this.socket?.close();
     this.socket = undefined;
     this.stream?.getTracks().forEach((track) => track.stop());
@@ -257,7 +285,14 @@ export class Voice {
           clearTimeout(this.timer);
           this.ready = true;
           this.managed = !!JSON.parse(data).managed;
-          if (this.managed) this.reporter = window.setInterval(() => this.report(), 700);
+          if (this.managed) {
+            if (this.turns.length)
+              socket.send(
+                JSON.stringify({ type: "resume", turns: this.turns }),
+              );
+            this.report();
+            this.reporter = window.setInterval(() => this.report(), 700);
+          }
           mic.textContent = "Mic on";
           mic.setAttribute("aria-pressed", "true");
           this.message("Say “Seat table one” or tap a table");
@@ -274,9 +309,18 @@ export class Voice {
         } else if (type === "customers") {
           this.people = JSON.parse(data).customers;
         } else if (type === "actions") {
-          const { actions, reply } = JSON.parse(data);
+          const { actions, reply, turn } = JSON.parse(data);
+          if (turn) {
+            this.turns.push(turn);
+            if (this.turns.length > 6) this.turns.shift();
+          }
           if (!actions.length) this.message(reply || "Say a table number");
-          this.queue.push(...actions);
+          for (const action of actions) {
+            if (action.do === "redirect")
+              this.redirect(action.guest, action.table);
+            else this.queue.push(action);
+          }
+          this.report();
           this.run();
         } else if (type === "thinking") {
           if (!this.speaking) this.message(this.lastHeard + " …");
@@ -302,7 +346,8 @@ export class Voice {
     this.focus(-1);
     this.service.table(
       index,
-      () => {
+      (index) => {
+        if (this.managed) this.report();
         const food = this.booths[index].food();
         const who = this.people[index];
         this.message(

@@ -160,15 +160,24 @@ class Diner extends Phaser.Scene {
         .setZoom(zoom)
         .centerOn(viewCenter, bottom / 2);
       // The entrance shifts the camera left of the counter's world center.
-      overlay.setProperty("--counter-x", `${width / 2 + (720 - viewCenter) * zoom}px`);
+      overlay.setProperty(
+        "--counter-x",
+        `${width / 2 + (720 - viewCenter) * zoom}px`,
+      );
       overlay.setProperty("--room-unit", `${14.4 * zoom}px`);
       grain.setX(viewCenter).setSize(2 * half, Math.ceil(bottom));
       const left = Math.floor((viewCenter - half) / 224) * 224;
       floor
         .setPosition(left, 304)
-        .setSize(Math.ceil((viewCenter + half - left) / 224 + 1) * 224, Math.ceil(bottom));
+        .setSize(
+          Math.ceil((viewCenter + half - left) / 224 + 1) * 224,
+          Math.ceil(bottom),
+        );
       // Back wall pieces beyond the room on both sides.
-      const reach = Math.max(720 - (viewCenter - half), viewCenter + half - 720);
+      const reach = Math.max(
+        720 - (viewCenter - half),
+        viewCenter + half - 720,
+      );
       // Each pair of pieces reaches 204 further out than the last.
       while (720 + (walls.length / 2) * 204 < reach) {
         const offset = 924 + (walls.length / 2) * 204;
@@ -325,6 +334,7 @@ class Diner extends Phaser.Scene {
       .setDepth(1.2);
 
     type Waiting = {
+      id: number;
       img: Phaser.GameObjects.Image;
       character: string;
       waited: number;
@@ -332,6 +342,7 @@ class Diner extends Phaser.Scene {
       bar: Phaser.GameObjects.Graphics;
       count: Phaser.GameObjects.Text;
     };
+    let nextGuest = 1;
     const queue: Waiting[] = [];
     let arrivals = 0,
       sinceArrival = 0,
@@ -346,8 +357,16 @@ class Diner extends Phaser.Scene {
       "4": "dark hair with a pink clip and a purple shirt",
       "5": "green cap and a blue shirt",
     };
-    service.lineup = () => queue.map((g) => looks[g.character]);
-    const meterAt = (k: number): [number, number] => [lineX(k) - 84, lineY(k) - 52];
+    service.lineup = () =>
+      queue.map((g) => ({
+        id: g.id,
+        looks: looks[g.character],
+        secondsLeft: Math.ceil(patience(35) - g.waited),
+      }));
+    const meterAt = (k: number): [number, number] => [
+      lineX(k) - 84,
+      lineY(k) - 52,
+    ];
     const stepTo = (
       img: Phaser.GameObjects.Image,
       x: number,
@@ -407,7 +426,8 @@ class Diner extends Phaser.Scene {
       const img = pic("stand" + character, doorX, 300, 0.84)
         .setAlpha(reduce || already ? 1 : 0)
         .setDepth(1.03);
-      if (already) img.setPosition(lineX(k), lineY(k)).setDepth(1 + lineY(k) / 10000);
+      if (already)
+        img.setPosition(lineX(k), lineY(k)).setDepth(1 + lineY(k) / 10000);
       else {
         this.tweens.add({ targets: img, alpha: 1, duration: reduce ? 0 : 300 });
         stepTo(img, lineX(k), lineY(k));
@@ -419,7 +439,15 @@ class Diner extends Phaser.Scene {
         .container(mx, my, [bar, count])
         .setScale(0.66)
         .setDepth(2);
-      queue.push({ img, character, waited: 0, meter, bar, count });
+      queue.push({
+        id: nextGuest++,
+        img,
+        character,
+        waited: 0,
+        meter,
+        bar,
+        count,
+      });
       drawLine();
       if (!already) ding();
       service.refresh();
@@ -485,8 +513,6 @@ class Diner extends Phaser.Scene {
       started = true;
       const g = queue.splice(guest, 1)[0];
       g.meter.destroy();
-      const side = i % 2 ? 1 : -1;
-      const tableSpot: [number, number] = [720 + side * 85, i < 2 ? 462 : 684];
       // Rizel greets the guest at the host stand, then leads them to the table.
       const start: [number, number][] =
         Math.abs(player.y - aisle[1]) > 20 ? [[player.x, aisle[1]]] : [];
@@ -495,26 +521,40 @@ class Diner extends Phaser.Scene {
         g.img.setDepth(7);
         leading = g.img;
         shuffle();
-        route([aisle, [tableSpot[0], aisle[1]], tableSpot], () => {
-          leading = undefined;
-          player.setScale(side, 1);
-          const [sx, sy] = seats[i].spot;
-          g.img.setDepth(0).setBelow(seats[i].table).setFlipX(side > 0);
-          this.tweens.add({
-            targets: g.img,
-            x: sx,
-            y: sy,
-            duration: reduce
-              ? 0
-              : Phaser.Math.Distance.Between(g.img.x, g.img.y, sx, sy) * 1.8,
-            ease: "Sine.inOut",
-            onComplete: () => {
-              g.img.destroy();
-              seats[i].sit("person" + g.character);
-              done();
-            },
+        const approach = () => {
+          i = service.escort!.target;
+          const side = i % 2 ? 1 : -1;
+          const tableSpot: [number, number] = [
+            720 + side * 85,
+            i < 2 ? 462 : 684,
+          ];
+          route([aisle, [tableSpot[0], aisle[1]], tableSpot], () => {
+            if (i !== service.escort!.target) return approach();
+            service.escort!.locked = true;
+            leading = undefined;
+            player.setScale(side, 1);
+            const [sx, sy] = seats[i].spot;
+            g.img
+              .setDepth(0)
+              .setBelow(seats[i].table)
+              .setFlipX(side > 0);
+            this.tweens.add({
+              targets: g.img,
+              x: sx,
+              y: sy,
+              duration: reduce
+                ? 0
+                : Phaser.Math.Distance.Between(g.img.x, g.img.y, sx, sy) * 1.8,
+              ease: "Sine.inOut",
+              onComplete: () => {
+                g.img.destroy();
+                seats[i].sit("person" + g.character);
+                done();
+              },
+            });
           });
-        });
+        };
+        approach();
       });
     };
 
@@ -566,6 +606,7 @@ class Diner extends Phaser.Scene {
       };
       // The guest leaves and the table is free for the next one in line.
       const clear = () => {
+        service.occupants.delete(i);
         guest.setVisible(false);
         ask.setVisible(false);
         tag.setVisible(false);

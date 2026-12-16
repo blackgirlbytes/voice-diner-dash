@@ -26,7 +26,9 @@ export class Service {
   seat: (table: number, done: () => void, guest: number) => void = (_, done) =>
     done();
   // How each guest in line looks, front first, so voice players can describe one.
-  lineup = (): string[] => [];
+  lineup = (): { id: number; looks: string; secondsLeft: number }[] => [];
+  occupants = new Map<number, { id: number; looks: string }>();
+  escort?: { id: number; looks: string; target: number; locked: boolean };
   private button = document.querySelector<HTMLButtonElement>("#kitchen")!;
   private caption = document.getElementById("caption")!;
   constructor(
@@ -79,7 +81,9 @@ export class Service {
     // Announce a waiting guest once, when seating becomes possible.
     const seatable = !held && !notes.length && !next && this.canSeat();
     if (seatable && !this.couldSeat && this.listening())
-      this.message("A guest is waiting · Say “Seat table " + this.freeTable() + "”");
+      this.message(
+        "A guest is waiting · Say “Seat table " + this.freeTable() + "”",
+      );
     this.couldSeat = seatable;
     b.dataset.action = action;
     b.disabled = this.moving;
@@ -149,7 +153,7 @@ export class Service {
   }
   table(
     i: number,
-    speak: () => void,
+    speak: (table: number) => void,
     serveOnly = false,
     replay = false,
     guest = 0,
@@ -169,16 +173,25 @@ export class Service {
       this.moving = true;
       this.button.disabled = true;
       this.message("");
-      this.seat(i, () => {
-        this.moving = false;
-        const order = booth.food();
-        if (order >= 0) {
-          this.notes.push({ table: i, food: order, remaining: 3 });
-          booth.reveal(true);
-          speak();
-        }
-        this.render();
-      }, Math.min(guest, this.queue() - 1));
+      const { id, looks } = this.lineup()[guest];
+      const escort = (this.escort = { id, looks, target: i, locked: false });
+      this.seat(
+        i,
+        () => {
+          i = escort.target;
+          this.escort = undefined;
+          this.occupants.set(i, { id, looks });
+          this.moving = false;
+          const order = this.booths[i].food();
+          if (order >= 0) {
+            this.notes.push({ table: i, food: order, remaining: 3 });
+            this.booths[i].reveal(true);
+            speak(i);
+          }
+          this.render();
+        },
+        guest,
+      );
       return;
     }
     if (food < 0) return this.message("Table " + (i + 1) + " is eating");
@@ -200,7 +213,7 @@ export class Service {
       (t) => t.table === i,
     );
     if (ticket) {
-      if (replay) return speak();
+      if (replay) return speak(i);
       return this.message(
         describe(ticket) +
           (this.notes.includes(ticket)
@@ -214,7 +227,7 @@ export class Service {
       if (booth.food() !== food) return;
       this.notes.push({ table: i, food, remaining: 3 });
       booth.reveal(true);
-      speak();
+      speak(i);
     });
   }
 }

@@ -114,6 +114,8 @@ async def session(socket):
                     kind = message.get("type") if isinstance(message, dict) else None
                     if kind == "state" and isinstance(message.get("state"), dict):
                         waiter.state = message["state"]
+                    elif kind == "resume":
+                        waiter.restore(message.get("turns"))
                     elif kind == "order" and str(message.get("id")) in ORDER_IDS:
                         i = int(message["id"])
                         food = i - int(menu) * len(waiter.menu)
@@ -130,7 +132,7 @@ async def session(socket):
 
 async def main():
     origins = ["http://127.0.0.1:5173", "http://localhost:5173"]
-    async with serve(session, "127.0.0.1", 8765, origins=origins, max_size=8192):
+    async with serve(session, "127.0.0.1", 8765, origins=origins, max_size=16384):
         print("Voice ready on 127.0.0.1:8765", flush=True)
         await asyncio.Future()
 

@@ -11,7 +11,7 @@ from pipecat.processors.frame_processor import FrameProcessor
 from pipecat.services.openai.llm import OpenAILLMService
 
 MODEL = os.getenv("BITE_BLITZ_MODEL", "gpt-6.3-astra")
-ACTIONS = ["seat", "take_order", "send_to_chef", "pick_up", "serve", "repeat"]
+ACTIONS = ["seat", "redirect", "take_order", "send_to_chef", "pick_up", "serve", "repeat"]
 SEAT_WORDS = {"seat", "sit", "seated", "host", "table", "number", "the", "next", "guest", "customer",
               "them", "at", "a", "please", "someone", "one", "in", "line", "first"}
 NUMBERS = {"one": 1, "won": 1, "two": 2, "to": 2, "too": 2, "three": 3,
@@ -38,6 +38,12 @@ def quick(text):
     words = normalize(text)
     if not words or len(words) > 5:
         return None
+    if words in (["grab", "it"], ["say", "that"]):
+        return [{"do": "pick_up" if words[0] == "grab" else "repeat", "table": 0, "guest": 0}]
+    # Corrections, references and negations need the conversation.
+    if set(words) & {"actually", "instead", "her", "him", "them", "that", "there", "same",
+                     "his", "their", "it", "no", "not", "don", "never", "stop", "cancel", "except"}:
+        return None
     joined = " ".join(words)
     table = None
     seat = re.search(r"\b(seat|sit|seated|host)\b", joined)
@@ -48,19 +54,22 @@ def quick(text):
         return None
     # "Seat table two" or just "Seat": the front of the line, first free table.
     if seat:
-        if set(words) <= SEAT_WORDS | set(NUMBERS):
+        if (table or not set(words) & (set(NUMBERS) - {"one"})) and set(words) <= SEAT_WORDS | set(NUMBERS):
             return [{"do": "seat", "table": table or 0, "guest": 0}]
         return None
     intents = [
-        ("pick_up", r"\b(pick ?up|collect|grab it)\b"),
+        ("pick_up", r"\b(pick ?up|collect)\b"),
         ("send_to_chef", r"\b(send|chef|kitchen)\b"),
         ("serve", r"\b(serve|deliver)\b"),
-        ("repeat", r"\b(repeat|again|say that)\b"),
+        ("repeat", r"\b(repeat|again)\b"),
     ]
     found = [name for name, pattern in intents if re.search(pattern, joined)]
     if len(found) > 1:
         return None
-    if found:
+    if found and set(words) <= set(NUMBERS) | {
+        "pick", "up", "pickup", "collect", "send", "chef", "kitchen", "serve", "deliver",
+        "repeat", "again", "table", "number", "the", "please", "orders", "order", "food",
+    }:
         return [{"do": found[0], "table": table or 0, "guest": 0}]
     # "Table two" on its own, or with a few filler words.
     if table and set(words) <= {"table", "number", "go", "to", "take", "the", "order", "at", "please"} | set(NUMBERS):
@@ -78,7 +87,7 @@ ACTION_SCHEMA = {
                 "properties": {
                     "do": {"type": "string", "enum": ACTIONS},
                     "table": {"type": "integer", "description": "1 to 4, or 0 when no table was named"},
-                    "guest": {"type": "integer", "description": "For seat: the guest's place in line, 1 is the front; 0 when not described"},
+                    "guest": {"type": "integer", "description": "Stable guest id from state, never line position. 0 for no specific guest."},
                 },
                 "required": ["do", "table", "guest"],
                 "additionalProperties": False,
@@ -123,8 +132,18 @@ class Waiter(FrameProcessor):
         self.menu = [dish[0] for dish in level["menu"]]
         self.llm = llm
         self.state = {}
+        self.context = LLMContext()
+        self.history = []
         self.customers = []
         self.lock = asyncio.Lock()
+
+    def restore(self, turns):
+        if self.history or not isinstance(turns, list):
+            return
+        self.history = [t for t in turns[-6:] if isinstance(t, dict)
+                        and isinstance(t.get("said"), str)
+                        and isinstance(t.get("requested"), list)
+                        and isinstance(t.get("reply"), str)]
 
     async def send(self, message):
         try:
@@ -140,37 +159,61 @@ class Waiter(FrameProcessor):
 
     async def understand(self, text):
         async with self.lock:
+            state = self.state
             actions = quick(text)
+            escort = state.get("escort")
+            correction = re.fullmatch(
+                r"(?:actually |no )?(?:(?:put|take|seat|bring|move) (?:her|him|them) (?:at |to )?)?table (\w+)(?: instead)?",
+                " ".join(normalize(text)),
+            )
+            if escort and correction and actions is None and correction[1] in NUMBERS:
+                actions = [{"do": "redirect", "guest": escort["id"], "table": NUMBERS[correction[1]]}]
             reply = ""
             if actions is None and self.llm:
                 await self.send({"type": "thinking"})
-                actions, reply = await self.ask(text)
+                actions, reply = await self.ask(text, state)
             if actions is None:
                 actions, reply = [], "Say a table number"
-            await self.send({"type": "actions", "heard": text, "actions": actions, "reply": reply})
+            # Include shortcuts too. These are requests, not proof of execution.
+            requested = [dict(action) for action in actions[:6]]
+            if len(requested) == 1 and requested[0]["do"] == "seat":
+                seat = requested[0]
+                if not seat["guest"] and state.get("line"):
+                    seat["guest"] = state["line"][0]["id"]
+                if not seat["table"]:
+                    seat["table"] = next((t["table"] for t in state.get("tables", [])
+                                          if t["status"] == "empty"), 0)
+            self.history.append({"said": text[:240], "requested": requested, "reply": reply})
+            self.history = self.history[-6:]
+            await self.send({"type": "actions", "heard": text, "actions": actions, "reply": reply,
+                             "turn": self.history[-1]})
 
-    async def ask(self, text):
+    async def ask(self, text, state):
         system = (
-            "You run the waiter in a cozy diner game. Turn what the player said into game actions, in order.\n"
-            "Actions: seat (show a guest waiting in line to an empty table; Rizel takes their order there), "
-            "take_order (walk to a table and hear its order), send_to_chef (hand all taken orders to the chef), "
-            "pick_up (collect the next ready dish), serve (bring the carried dish to its table), "
-            "repeat (hear a table's order again).\n"
-            f"Tables are 1 to 4. Menu: {', '.join(self.menu)}.\n"
-            "Use the game state to fill in tables the player implies, such as the table that ordered a dish. "
-            "The state lists the guests waiting in line with how they look. When the player describes a guest "
-            "(for example 'the kid with glasses' or 'the one in purple'), seat that guest by setting guest to their "
-            "place in line. Without a named table, seat at table 0 and the game picks a free one. "
-            "Use table 0 when no table applies. If the request makes no sense in the game, return no actions "
-            "and a reply of at most 8 words telling the player what they can say."
+            "Interpret only the latest request in this diner game. Prior requests may have failed. "
+            "Use history to resolve pronouns and corrections, but current state overrides history. "
+            "Never replay old actions or execute a negated command. "
+            f"Tables 1-4. Menu: {', '.join(self.menu)}. "
+            "seat leads a waiting guest to an empty table and takes the order. Use table 0 for first free. "
+            "Use guest 0 for next in line, otherwise copy the stable id from line based on looks, place or secondsLeft. "
+            "redirect changes only the current escort's destination; use their id and the new table. "
+            "Never seat another guest as a correction. Seated guests cannot move. "
+            "take_order visits a table, send_to_chef sends all notes, pick_up collects next ready dish, "
+            "serve delivers carried food, repeat repeats a seated guest's order. Use their table and id. "
+            "Use 0 for irrelevant fields. If ambiguous or impossible, return no actions and a short hint."
         )
-        context = LLMContext(messages=[{"role": "user", "content": json.dumps({"said": text, "state": self.state})}])
+        messages = []
+        for turn in self.history:
+            messages.extend([
+                {"role": "user", "content": turn["said"]},
+                {"role": "assistant", "content": json.dumps({"actions": turn["requested"], "reply": turn["reply"]})},
+            ])
+        messages.append({"role": "user", "content": json.dumps({"said": text, "state": state})})
+        self.context.set_messages(messages)
         try:
-            raw = await self.llm.run_inference(context, system_instruction=system, response_schema=ACTION_SCHEMA)
+            raw = await self.llm.run_inference(self.context, system_instruction=system, response_schema=ACTION_SCHEMA)
             data = json.loads(raw or "{}")
             actions = [a for a in data.get("actions", []) if a.get("do") in ACTIONS and 0 <= a.get("table", 0) <= 4]
-            if actions:
-                print("Waiter heard:", text, "->", actions, flush=True)
             return actions, str(data.get("reply", ""))[:80]
         except Exception as error:
             print("Waiter model error:", type(error).__name__, flush=True)
