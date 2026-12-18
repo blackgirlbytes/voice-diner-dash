@@ -1,5 +1,6 @@
 """The waiter's brain: turns what the player said into game actions, and gives
-each customer a personality. Pipecat's OpenAI service runs every model call."""
+each customer a personality. Jev 1.16 reads commands the shortcuts miss;
+Pipecat's OpenAI service writes customers and stands in when Jev fails."""
 import asyncio
 import json
 import os
@@ -9,6 +10,8 @@ from pipecat.frames.frames import TranscriptionFrame
 from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.frame_processor import FrameProcessor
 from pipecat.services.openai.llm import OpenAILLMService
+
+from decide import DECISION_DEADLINE
 
 MODEL = os.getenv("BITE_BLITZ_MODEL", "gpt-6.3-astra")
 ACTIONS = ["seat", "redirect", "take_order", "send_to_chef", "pick_up", "serve", "repeat"]
@@ -125,8 +128,9 @@ class Waiter(FrameProcessor):
     """Sits after speech-to-text. Every final transcript becomes game actions,
     sent to the browser, which only carries them out."""
 
-    def __init__(self, socket, level, llm):
+    def __init__(self, socket, level, llm, decider=None):
         super().__init__()
+        self.decider = decider
         self.socket = socket
         self.level = level
         self.menu = [dish[0] for dish in level["menu"]]
@@ -169,9 +173,9 @@ class Waiter(FrameProcessor):
             if escort and correction and actions is None and correction[1] in NUMBERS:
                 actions = [{"do": "redirect", "guest": escort["id"], "table": NUMBERS[correction[1]]}]
             reply = ""
-            if actions is None and self.llm:
+            if actions is None and (self.decider or self.llm):
                 await self.send({"type": "thinking"})
-                actions, reply = await self.ask(text, state)
+                actions, reply = await self.interpret(text, state)
             if actions is None:
                 actions, reply = [], "Say a table number"
             # Include shortcuts too. These are requests, not proof of execution.
@@ -188,8 +192,25 @@ class Waiter(FrameProcessor):
             await self.send({"type": "actions", "heard": text, "actions": actions, "reply": reply,
                              "turn": self.history[-1]})
 
-    async def ask(self, text, state):
-        system = (
+    async def interpret(self, text, state):
+        """Jev first; the LLM only if Jev is missing or fails."""
+        if self.decider:
+            try:
+                steps, hint = await asyncio.wait_for(
+                    self.decider.decide(self.rules(), self.messages(), text, state, ACTIONS),
+                    timeout=DECISION_DEADLINE,
+                )
+                if any(not 0 <= a["table"] <= 4 for a in steps):
+                    raise ValueError("Invalid table")
+                return steps, hint
+            except Exception as error:
+                print("Decision model error:", type(error).__name__, flush=True)
+        if self.llm:
+            return await self.ask(text, state)
+        return None, ""
+
+    def rules(self):
+        return (
             "Interpret only the latest request in this diner game. Prior requests may have failed. "
             "Use history to resolve pronouns and corrections, but current state overrides history. "
             "Never replay old actions or execute a negated command. "
@@ -202,12 +223,20 @@ class Waiter(FrameProcessor):
             "serve delivers carried food, repeat repeats a seated guest's order. Use their table and id. "
             "Use 0 for irrelevant fields. If ambiguous or impossible, return no actions and a short hint."
         )
+
+    def messages(self):
+        """Earlier turns as chat messages, oldest first."""
         messages = []
         for turn in self.history:
             messages.extend([
                 {"role": "user", "content": turn["said"]},
                 {"role": "assistant", "content": json.dumps({"actions": turn["requested"], "reply": turn["reply"]})},
             ])
+        return messages
+
+    async def ask(self, text, state):
+        system = self.rules()
+        messages = self.messages()
         messages.append({"role": "user", "content": json.dumps({"said": text, "state": state})})
         self.context.set_messages(messages)
         try:

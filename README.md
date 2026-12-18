@@ -1,6 +1,6 @@
 # Bite Blitz
 
-Run from a terminal with DEEPGRAM_API_KEY exported. The browser never needs the key.
+Run from a terminal with DEEPGRAM_API_KEY exported. Export TYPESAFE_API_KEY for voice commands and OPENAI_API_KEY for customer personalities. The browser never needs the keys.
 
 ```sh
 npm ci
@@ -44,4 +44,4 @@ Edit the route in `chapters.json`. Keep restaurant indices stable by appending n
 
 While Rizel is walking a guest to a table, try “Actually, put her at table four.” Corrections must arrive before the guest starts sitting. After the order, try “Repeat her order.”
 
-The game keeps up to six recent command transcripts and requested actions in memory. When a command needs interpretation, Pipecat sends that history and the current restaurant state to OpenAI if OPENAI_API_KEY is configured. Simple shortcuts and common seating corrections work without that model. Pause disconnects the mic. Re-enable it to restore recent turns. Restarting, reloading or switching stops clears the history.
+The game keeps up to six recent command transcripts and requested actions in memory. When a command needs interpretation, the server sends that history and the current restaurant state to Jev 1.16, TypeSafe AI's decision model, if TYPESAFE_API_KEY is configured. Jev picks up to six ordered actions in one request. A separate count distinguishes intentional repeats like “seat the next customer, then seat another one” from extra predictions. If Jev reports more than six steps, the game asks you to split the command. If Jev returns no action, a reason code selects a short hint. If Jev fails, exceeds its 500 ms deadline or has no key, OpenAI interprets the command when OPENAI_API_KEY is configured. OpenAI still writes the customers. Simple shortcuts and common seating corrections work without either model. See server/eval_claude for the comparison. Pause disconnects the mic. Re-enable it to restore recent turns. Restarting, reloading or switching stops clears the history.

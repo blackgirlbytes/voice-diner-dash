@@ -1,0 +1,3339 @@
+[
+ {
+  "id": "shortcut-01",
+  "tag": "shortcut",
+  "said": "Seat table one",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-02",
+  "tag": "shortcut",
+  "said": "Seat",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-03",
+  "tag": "shortcut",
+  "said": "Table one",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-04",
+  "tag": "shortcut",
+  "said": "Send to chef",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-05",
+  "tag": "shortcut",
+  "said": "Pick up",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-06",
+  "tag": "shortcut",
+  "said": "Serve table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": "Pastrami on rye",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 25
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-07",
+  "tag": "shortcut",
+  "said": "Repeat table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "shortcut-08",
+  "tag": "shortcut",
+  "said": "Grab it",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-09",
+  "tag": "paraphrase",
+  "said": "Could you bring the next person to a table",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-10",
+  "tag": "paraphrase",
+  "said": "Go see what table one wants",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-11",
+  "tag": "paraphrase",
+  "said": "Fire those orders off to the kitchen",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-12",
+  "tag": "paraphrase",
+  "said": "Food's up, go get it",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-13",
+  "tag": "paraphrase",
+  "said": "Drop that off at table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": "Pastrami on rye",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 25
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-14",
+  "tag": "paraphrase",
+  "said": "Let's get someone sitting at table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-15",
+  "tag": "paraphrase",
+  "said": "What did table one order again",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-16",
+  "tag": "paraphrase",
+  "said": "Hand the pastrami to its table",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": "Pastrami on rye",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 25
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "paraphrase-17",
+  "tag": "paraphrase",
+  "said": "Who ordered the egg cream, remind me",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-18",
+  "tag": "misheard",
+  "said": "Seat table won",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-19",
+  "tag": "misheard",
+  "said": "Table for please",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-20",
+  "tag": "misheard",
+  "said": "Sent to the chef",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-21",
+  "tag": "misheard",
+  "said": "Pickup the order",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-22",
+  "tag": "misheard",
+  "said": "Surf table to",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": "Pastrami on rye",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 25
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "misheard-23",
+  "tag": "misheard",
+  "said": "Seed the next guest",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "guest_by_looks-24",
+  "tag": "guest_by_looks",
+  "said": "Seat the kid with glasses at table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "guest_by_looks-25",
+  "tag": "guest_by_looks",
+  "said": "Seat the one in the yellow shirt",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 8
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "guest_by_looks-26",
+  "tag": "guest_by_looks",
+  "said": "Seat the second guest in line at table four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 8
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "guest_by_looks-27",
+  "tag": "guest_by_looks",
+  "said": "Seat whoever is about to leave first",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 8
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "guest_by_looks-28",
+  "tag": "guest_by_looks",
+  "said": "Take the order from the lady with the pink clip",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 3
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "multi_action-29",
+  "tag": "multi_action",
+  "said": "Send to chef and then seat the next guest",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 9
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "multi_action-30",
+  "tag": "multi_action",
+  "said": "Pick up and serve it",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "multi_action-31",
+  "tag": "multi_action",
+  "said": "Seat the kid at two and the yellow shirt at three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 7
+    },
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 8
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "multi_action-32",
+  "tag": "multi_action",
+  "said": "Take table one's order and send it in",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    },
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "correction-33",
+  "tag": "correction",
+  "said": "Actually, put her at table four",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "correction-34",
+  "tag": "correction",
+  "said": "No, table three",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 3,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "correction-35",
+  "tag": "correction",
+  "said": "Wait, make that the booth by the window, table three",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 3,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "correction-36",
+  "tag": "correction",
+  "said": "Sorry I meant four",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "correction-37",
+  "tag": "correction",
+  "said": "Move him to table one",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Table 1 is taken, so the redirect should not be requested"
+ },
+ {
+  "id": "history-38",
+  "tag": "history",
+  "said": "Repeat her order",
+  "history": [
+   {
+    "said": "Table one",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 1,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 3
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "history-39",
+  "tag": "history",
+  "said": "Do the same for table three",
+  "history": [
+   {
+    "said": "Take table one's order",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 1,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "history-40",
+  "tag": "history",
+  "said": "Serve it",
+  "history": [
+   {
+    "said": "Pick up",
+    "requested": [
+     {
+      "do": "pick_up",
+      "table": 0,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": "Pastrami on rye",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 25
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "history-41",
+  "tag": "history",
+  "said": "Say that again",
+  "history": [
+   {
+    "said": "Repeat table three",
+    "requested": [
+     {
+      "do": "repeat",
+      "table": 3,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "history-42",
+  "tag": "history",
+  "said": "Now send them",
+  "history": [
+   {
+    "said": "Table three",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 3,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "negation-43",
+  "tag": "negation",
+  "said": "Don't send it to the chef yet",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": "Bagel and lox",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Egg cream",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 28
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "negation-44",
+  "tag": "negation",
+  "said": "Never mind, don't seat anyone",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "negation-45",
+  "tag": "negation",
+  "said": "Cancel that",
+  "history": [
+   {
+    "said": "Seat table two",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 2,
+      "guest": 7
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 7,
+    "looks": "kid with red hair, round glasses and a teal shirt",
+    "table": 2,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "No cancel action exists; doing nothing is safest"
+ },
+ {
+  "id": "negation-46",
+  "tag": "negation",
+  "said": "Not table one, table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 7
+    }
+   ]
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Every table is empty, so this can only mean seat the next guest at table two"
+ },
+ {
+  "id": "impossible-47",
+  "tag": "impossible",
+  "said": "Seat the next guest",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "green cap and a blue shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "green cap and a blue shirt",
+     "customer": "Priya",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 4,
+     "id": 6,
+     "looks": "green cap and a blue shirt",
+     "customer": "Walt",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Every table is full"
+ },
+ {
+  "id": "impossible-48",
+  "tag": "impossible",
+  "said": "Seat table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Nobody is waiting"
+ },
+ {
+  "id": "impossible-49",
+  "tag": "impossible",
+  "said": "Table seven",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Only tables 1 to 4 exist"
+ },
+ {
+  "id": "ambiguous-50",
+  "tag": "ambiguous",
+  "said": "Do the thing",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ },
+ {
+  "id": "ambiguous-51",
+  "tag": "ambiguous",
+  "said": "Bring me a coffee",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 3,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Rosa",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 4,
+     "looks": "green cap and a blue shirt",
+     "customer": "Marcus",
+     "order": "Pastrami on rye",
+     "status": "cooking"
+    },
+    {
+     "table": 3,
+     "id": 5,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Priya",
+     "order": "Cheesecake",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 9,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 18
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ],
+  "note": "Not on the menu and not a game action"
+ },
+ {
+  "id": "off_topic-52",
+  "tag": "off_topic",
+  "said": "How's your day going",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 7,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 30
+    },
+    {
+     "place": 2,
+     "id": 8,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 22
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bagel and lox",
+   "Pastrami on rye",
+   "Cheesecake",
+   "Egg cream"
+  ]
+ }
+]

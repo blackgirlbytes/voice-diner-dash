@@ -20,6 +20,7 @@ from pipecat.processors.frame_processor import FrameProcessor
 from pipecat.services.deepgram.stt import DeepgramSTTService
 from pipecat.services.deepgram.flux.tts import DeepgramFluxHttpTTSService
 from pipecat.workers.runner import WorkerRunner
+from decide import decider
 from waiter import Waiter, brain
 
 KEY = os.getenv("DEEPGRAM_API_KEY")
@@ -69,7 +70,7 @@ async def session(socket):
             processors.append(DeepgramSTTService(api_key=KEY, settings=DeepgramSTTService.Settings(
                 model="nova-3", keyterm=terms, endpointing=350, interim_results=True, smart_format=True,
             )))
-            waiter = Waiter(socket, LEVELS[int(menu)], brain())
+            waiter = Waiter(socket, LEVELS[int(menu)], brain(), decider())
             processors.append(waiter)
         tts = DeepgramFluxHttpTTSService(api_key=KEY, aiohttp_session=http,
             settings=DeepgramFluxHttpTTSService.Settings(
@@ -127,6 +128,8 @@ async def session(socket):
                     await socket.close(1008, "Invalid message")
         finally:
             await worker.cancel()
+            if waiter and waiter.decider:
+                await waiter.decider.client.aclose()
             await task
 
 

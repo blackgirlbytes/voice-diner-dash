@@ -1,0 +1,4327 @@
+[
+ {
+  "id": "h01-shortcut",
+  "tag": "shortcut",
+  "said": "seat table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h02-shortcut",
+  "tag": "shortcut",
+  "said": "table one",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h03-shortcut",
+  "tag": "shortcut",
+  "said": "send to chef",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h04-shortcut",
+  "tag": "shortcut",
+  "said": "pick up",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 40,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": "Mandu",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 2,
+     "id": 41,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Bulgogi",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 3,
+     "id": 42,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Bibimbap",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 43,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 31
+    },
+    {
+     "place": 2,
+     "id": 44,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bulgogi",
+   "Bibimbap",
+   "Tteokbokki",
+   "Mandu"
+  ],
+  "restaurant": "Korean BBQ",
+  "place": "Seoul"
+ },
+ {
+  "id": "h05-shortcut",
+  "tag": "shortcut",
+  "said": "serve table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h06-shortcut",
+  "tag": "shortcut",
+  "said": "repeat table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h07-paraphrase",
+  "tag": "paraphrase",
+  "said": "go ahead and show our next guest to table four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h08-paraphrase",
+  "tag": "paraphrase",
+  "said": "can you check on table one, I think they're ready to order",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h09-paraphrase",
+  "tag": "paraphrase",
+  "said": "okay let's get those tickets to the kitchen",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h10-paraphrase",
+  "tag": "paraphrase",
+  "said": "the food's ready, grab it from the pass",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 40,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": "Mandu",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 2,
+     "id": 41,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Bulgogi",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 3,
+     "id": 42,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Bibimbap",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 43,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 31
+    },
+    {
+     "place": 2,
+     "id": 44,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bulgogi",
+   "Bibimbap",
+   "Tteokbokki",
+   "Mandu"
+  ],
+  "restaurant": "Korean BBQ",
+  "place": "Seoul"
+ },
+ {
+  "id": "h11-paraphrase",
+  "tag": "paraphrase",
+  "said": "bring that matcha over to them",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h12-paraphrase",
+  "tag": "paraphrase",
+  "said": "what was table two having again",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h13-paraphrase",
+  "tag": "paraphrase",
+  "said": "let's get the person at the front of the line a seat",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h14-paraphrase",
+  "tag": "paraphrase",
+  "said": "head over to table four and see what they'd like",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h15-speech",
+  "tag": "speech",
+  "said": "um uh seat table uh four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h16-speech",
+  "tag": "speech",
+  "said": "okay so yeah send it to the kitchen",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h17-speech",
+  "tag": "speech",
+  "said": "sir table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "Likely a mishearing of serve; table 3 is occupied, so seating there is impossible"
+ },
+ {
+  "id": "h18-speech",
+  "tag": "speech",
+  "said": "pickup pickup",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 40,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": "Mandu",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 2,
+     "id": 41,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Bulgogi",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 3,
+     "id": 42,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Bibimbap",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 43,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 31
+    },
+    {
+     "place": 2,
+     "id": 44,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ],
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bulgogi",
+   "Bibimbap",
+   "Tteokbokki",
+   "Mandu"
+  ],
+  "restaurant": "Korean BBQ",
+  "place": "Seoul"
+ },
+ {
+  "id": "h19-speech",
+  "tag": "speech",
+  "said": "seat tibble two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 25
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h20-speech",
+  "tag": "speech",
+  "said": "tape table one's order",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h21-speech",
+  "tag": "speech",
+  "said": "sent the orders to the chef please",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h22-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the person in the green cap",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h23-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the kid at table three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 23
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h24-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "the lady with the pink clip looks like she's about to leave, seat her first",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 22
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h25-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat whoever has the least patience left",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 22
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h26-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the last person in line at table four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 23
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h27-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "take the kid's order",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h28-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "repeat the order for the guy in the cap",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h29-multi_action",
+  "tag": "multi_action",
+  "said": "pick up and serve it",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "serve",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h30-multi_action",
+  "tag": "multi_action",
+  "said": "send the orders in, then take table four's order",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h31-multi_action",
+  "tag": "multi_action",
+  "said": "seat the next guest at four and the kid at three",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    },
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 23
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h32-multi_action",
+  "tag": "multi_action",
+  "said": "take table one's order and repeat it back to me",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    },
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h33-multi_action",
+  "tag": "multi_action",
+  "said": "serve the matcha and then seat the next guest",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    },
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 25
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h34-multi_action",
+  "tag": "multi_action",
+  "said": "take table four's order and send everything to the chef",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    },
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h35-correction",
+  "tag": "correction",
+  "said": "actually table two",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 2,
+     "guest": 31
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h36-correction",
+  "tag": "correction",
+  "said": "wait no, four instead",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h37-correction",
+  "tag": "correction",
+  "said": "hmm put her somewhere closer, table two",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 2,
+     "guest": 31
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h38-correction",
+  "tag": "correction",
+  "said": "no not three, the one by the door, table four",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h39-correction",
+  "tag": "correction",
+  "said": "actually seat her at table one",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos",
+  "note": "Table 1 is occupied"
+ },
+ {
+  "id": "h40-correction",
+  "tag": "correction",
+  "said": "change of plans, take them to table 4",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h41-history",
+  "tag": "history",
+  "said": "what did she want",
+  "history": [
+   {
+    "said": "table one",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 1,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ],
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "The state still says waiting to order, so doing nothing is also right"
+ },
+ {
+  "id": "h42-history",
+  "tag": "history",
+  "said": "take it to them",
+  "history": [
+   {
+    "said": "pick up",
+    "requested": [
+     {
+      "do": "pick_up",
+      "table": 0,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h43-history",
+  "tag": "history",
+  "said": "great, now send all of it",
+  "history": [
+   {
+    "said": "table four",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 4,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h44-history",
+  "tag": "history",
+  "said": "do the same with the next one at table four",
+  "history": [
+   {
+    "said": "seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 21
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "customer": "Minji",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 14
+    },
+    {
+     "place": 2,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 32
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 22
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h45-history",
+  "tag": "history",
+  "said": "one more time",
+  "history": [
+   {
+    "said": "repeat table one",
+    "requested": [
+     {
+      "do": "repeat",
+      "table": 1,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 40,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": "Mandu",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 2,
+     "id": 41,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Bulgogi",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 3,
+     "id": 42,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Bibimbap",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 43,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 31
+    },
+    {
+     "place": 2,
+     "id": 44,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "menu": [
+   "Bulgogi",
+   "Bibimbap",
+   "Tteokbokki",
+   "Mandu"
+  ],
+  "restaurant": "Korean BBQ",
+  "place": "Seoul"
+ },
+ {
+  "id": "h46-history",
+  "tag": "history",
+  "said": "now tell me what she ordered",
+  "history": [
+   {
+    "said": "table one",
+    "requested": [
+     {
+      "do": "take_order",
+      "table": 1,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   },
+   {
+    "said": "send to chef",
+    "requested": [
+     {
+      "do": "send_to_chef",
+      "table": 0,
+      "guest": 0
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ],
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "The state still says waiting to order, so doing nothing is also right"
+ },
+ {
+  "id": "h47-negation",
+  "tag": "negation",
+  "said": "don't pick that up yet",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 40,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": "Mandu",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 2,
+     "id": 41,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Bulgogi",
+     "status": "ready to pick up"
+    },
+    {
+     "table": 3,
+     "id": 42,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Bibimbap",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 43,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 31
+    },
+    {
+     "place": 2,
+     "id": 44,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 12
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Bulgogi",
+   "Bibimbap",
+   "Tteokbokki",
+   "Mandu"
+  ],
+  "restaurant": "Korean BBQ",
+  "place": "Seoul"
+ },
+ {
+  "id": "h48-negation",
+  "tag": "negation",
+  "said": "no wait, don't send anything",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ },
+ {
+  "id": "h49-negation",
+  "tag": "negation",
+  "said": "don't seat the kid",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h50-negation",
+  "tag": "negation",
+  "said": "never mind",
+  "history": [
+   {
+    "said": "Seat table three",
+    "requested": [
+     {
+      "do": "seat",
+      "table": 3,
+      "guest": 31
+     }
+    ],
+    "reply": ""
+   }
+  ],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": {
+    "id": 31,
+    "looks": "dark hair with a pink clip and a purple shirt",
+    "table": 3,
+    "locked": false
+   },
+   "line": [
+    {
+     "place": 1,
+     "id": 32,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 26
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos",
+  "note": "No cancel action exists; doing nothing is safest"
+ },
+ {
+  "id": "h51-negation",
+  "tag": "negation",
+  "said": "not table three, seat them at table four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h52-negation",
+  "tag": "negation",
+  "said": "hold off on serving",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h53-impossible",
+  "tag": "impossible",
+  "said": "seat the next guest",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 51,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "id": 52,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "id": 53,
+     "looks": "green cap and a blue shirt",
+     "customer": "Minji",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 4,
+     "id": 54,
+     "looks": "green cap and a blue shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "eating"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 55,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 5
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Pizza",
+   "Carbonara",
+   "Ravioli",
+   "Tiramisu"
+  ],
+  "restaurant": "Italian Trattoria",
+  "place": "Naples",
+  "note": "Every table is full"
+ },
+ {
+  "id": "h54-impossible",
+  "tag": "impossible",
+  "said": "seat table one",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Pizza",
+   "Carbonara",
+   "Ravioli",
+   "Tiramisu"
+  ],
+  "restaurant": "Italian Trattoria",
+  "place": "Naples",
+  "note": "Nobody is waiting"
+ },
+ {
+  "id": "h55-impossible",
+  "tag": "impossible",
+  "said": "pick up",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos",
+  "note": "Nothing is cooking or ready"
+ },
+ {
+  "id": "h56-impossible",
+  "tag": "impossible",
+  "said": "serve table two",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Pizza",
+   "Carbonara",
+   "Ravioli",
+   "Tiramisu"
+  ],
+  "restaurant": "Italian Trattoria",
+  "place": "Naples",
+  "note": "Not carrying anything"
+ },
+ {
+  "id": "h57-impossible",
+  "tag": "impossible",
+  "said": "table six",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "Only tables 1 to 4 exist"
+ },
+ {
+  "id": "h58-impossible",
+  "tag": "impossible",
+  "said": "serve the ramen",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 2,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Matcha",
+     "status": "carried by the waiter"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "cooking"
+    }
+   ],
+   "carrying": "Matcha",
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 25,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 9
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "Carrying matcha, not ramen"
+ },
+ {
+  "id": "h59-impossible",
+  "tag": "impossible",
+  "said": "repeat table four",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto",
+  "note": "Table 4 is empty"
+ },
+ {
+  "id": "h60-off_topic",
+  "tag": "off_topic",
+  "said": "this game is so fun",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 2,
+     "id": 11,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": null,
+     "status": "eating"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "order": null,
+     "status": "empty"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 21,
+     "looks": "green cap and a blue shirt",
+     "secondsLeft": 40
+    },
+    {
+     "place": 2,
+     "id": 22,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "secondsLeft": 15
+    },
+    {
+     "place": 3,
+     "id": 23,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "secondsLeft": 33
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h61-off_topic",
+  "tag": "off_topic",
+  "said": "how much money do I have",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h62-off_topic",
+  "tag": "off_topic",
+  "said": "the usual",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 12,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Aiko",
+     "order": null,
+     "status": "waiting to order"
+    },
+    {
+     "table": 2,
+     "id": 13,
+     "looks": "green cap and a blue shirt",
+     "customer": "Tunde",
+     "order": "Ramen",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "id": 14,
+     "looks": "dark hair with a pink clip and a purple shirt",
+     "customer": "Minji",
+     "order": "Nigiri",
+     "status": "cooking"
+    },
+    {
+     "table": 4,
+     "id": 15,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Gio",
+     "order": "Dango",
+     "status": "ready to pick up"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": [
+    {
+     "place": 1,
+     "id": 24,
+     "looks": "curly black hair and a yellow shirt",
+     "secondsLeft": 20
+    }
+   ]
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Ramen",
+   "Matcha",
+   "Nigiri",
+   "Dango"
+  ],
+  "restaurant": "Japanese Izakaya",
+  "place": "Kyoto"
+ },
+ {
+  "id": "h63-off_topic",
+  "tag": "off_topic",
+  "said": "help",
+  "history": [],
+  "state": {
+   "tables": [
+    {
+     "table": 1,
+     "id": 30,
+     "looks": "green cap and a blue shirt",
+     "customer": "Aiko",
+     "order": "Suya",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 2,
+     "id": 33,
+     "looks": "curly black hair and a yellow shirt",
+     "customer": "Tunde",
+     "order": "Egusi",
+     "status": "taken, not sent to chef"
+    },
+    {
+     "table": 3,
+     "order": null,
+     "status": "empty"
+    },
+    {
+     "table": 4,
+     "id": 34,
+     "looks": "kid with red hair, round glasses and a teal shirt",
+     "customer": "Gio",
+     "order": null,
+     "status": "waiting to order"
+    }
+   ],
+   "carrying": null,
+   "escort": null,
+   "line": []
+  },
+  "expect": [
+   []
+  ],
+  "menu": [
+   "Jollof rice",
+   "Suya",
+   "Egusi",
+   "Puff-puff"
+  ],
+  "restaurant": "Nigerian Kitchen",
+  "place": "Lagos"
+ }
+]

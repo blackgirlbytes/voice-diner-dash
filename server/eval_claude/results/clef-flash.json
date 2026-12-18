@@ -1,0 +1,2404 @@
+[
+ {
+  "id": "h01-shortcut",
+  "tag": "shortcut",
+  "said": "seat table three",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 3,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.3,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h02-shortcut",
+  "tag": "shortcut",
+  "said": "table one",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.2,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h03-shortcut",
+  "tag": "shortcut",
+  "said": "send to chef",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.1,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h04-shortcut",
+  "tag": "shortcut",
+  "said": "pick up",
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "pick_up",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.1,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h05-shortcut",
+  "tag": "shortcut",
+  "said": "serve table three",
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.1,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h06-shortcut",
+  "tag": "shortcut",
+  "said": "repeat table two",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "repeat",
+    "table": 2,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.1,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h07-paraphrase",
+  "tag": "paraphrase",
+  "said": "go ahead and show our next guest to table four",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 239.3,
+  "total_ms": 239.5,
+  "detail": {
+   "confidence": {
+    "action1": 0.619,
+    "action2": 0.2474,
+    "action3": 0.1917
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h08-paraphrase",
+  "tag": "paraphrase",
+  "said": "can you check on table one, I think they're ready to order",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 163.3,
+  "total_ms": 163.8,
+  "detail": {
+   "confidence": {
+    "action1": 0.5289,
+    "action2": 0.7679,
+    "action3": 0.5915
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h09-paraphrase",
+  "tag": "paraphrase",
+  "said": "okay let's get those tickets to the kitchen",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 0
+   },
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 30
+   },
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 30
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 166.7,
+  "total_ms": 167.4,
+  "detail": {
+   "confidence": {
+    "action1": 0.7568,
+    "action2": 0.7248,
+    "action3": 0.5817
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h10-paraphrase",
+  "tag": "paraphrase",
+  "said": "the food's ready, grab it from the pass",
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "pick_up",
+    "table": 1,
+    "guest": 40
+   },
+   {
+    "do": "pick_up",
+    "table": 2,
+    "guest": 41
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 41
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 195.1,
+  "total_ms": 195.4,
+  "detail": {
+   "confidence": {
+    "action1": 0.7637,
+    "action2": 0.3088,
+    "action3": 0.2864
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h11-paraphrase",
+  "tag": "paraphrase",
+  "said": "bring that matcha over to them",
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 205.9,
+  "total_ms": 206.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.6944,
+    "action2": 0.4747,
+    "action3": 0.3189
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h12-paraphrase",
+  "tag": "paraphrase",
+  "said": "what was table two having again",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 2,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 166.3,
+  "total_ms": 166.6,
+  "detail": {
+   "confidence": {
+    "action1": 0.0399,
+    "action2": 0.0667,
+    "action3": 0.0779
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h13-paraphrase",
+  "tag": "paraphrase",
+  "said": "let's get the person at the front of the line a seat",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 173.2,
+  "total_ms": 173.7,
+  "detail": {
+   "confidence": {
+    "action1": 0.8124,
+    "action2": 0.3196,
+    "action3": 0.4635
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h14-paraphrase",
+  "tag": "paraphrase",
+  "said": "head over to table four and see what they'd like",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 376.4,
+  "total_ms": 377.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.7126,
+    "action2": 0.7926,
+    "action3": 0.5329
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h15-speech",
+  "tag": "speech",
+  "said": "um uh seat table uh four",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 181.8,
+  "total_ms": 182.4,
+  "detail": {
+   "confidence": {
+    "action1": 0.6391,
+    "action2": 0.5858,
+    "action3": 0.4852
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h16-speech",
+  "tag": "speech",
+  "said": "okay so yeah send it to the kitchen",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 0
+   },
+   {
+    "do": "send_to_chef",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 185.3,
+  "total_ms": 185.9,
+  "detail": {
+   "confidence": {
+    "action1": 0.5656,
+    "action2": 0.5105,
+    "action3": 0.2972
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h17-speech",
+  "tag": "speech",
+  "said": "sir table three",
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 0
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 0
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 245.8,
+  "total_ms": 246.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.3787,
+    "action2": 0.2068,
+    "action3": 0.1809
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h18-speech",
+  "tag": "speech",
+  "said": "pickup pickup",
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ],
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "pick_up",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.5,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h19-speech",
+  "tag": "speech",
+  "said": "seat tibble two",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 25
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 2,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 2,
+    "guest": 25
+   },
+   {
+    "do": "take_order",
+    "table": 2,
+    "guest": 25
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 200.4,
+  "total_ms": 200.9,
+  "detail": {
+   "confidence": {
+    "action1": 0.1382,
+    "action2": 0.2927,
+    "action3": 0.2392
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h20-speech",
+  "tag": "speech",
+  "said": "tape table one's order",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 158.3,
+  "total_ms": 159.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.4069,
+    "action2": 0.2531,
+    "action3": 0.1043
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h21-speech",
+  "tag": "speech",
+  "said": "sent the orders to the chef please",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 1,
+    "guest": 30
+   },
+   {
+    "do": "send_to_chef",
+    "table": 1,
+    "guest": 30
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 146.1,
+  "total_ms": 146.7,
+  "detail": {
+   "confidence": {
+    "action1": 0.8683,
+    "action2": 0.3496,
+    "action3": 0.2662
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h22-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the person in the green cap",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 21
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 21
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 21
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 166.8,
+  "total_ms": 167.5,
+  "detail": {
+   "confidence": {
+    "action1": 0.7065,
+    "action2": 0.5691,
+    "action3": 0.5289
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h23-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the kid at table three",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 23
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 3,
+    "guest": 23
+   },
+   {
+    "do": "take_order",
+    "table": 3,
+    "guest": 23
+   },
+   {
+    "do": "take_order",
+    "table": 3,
+    "guest": 23
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 165.1,
+  "total_ms": 165.9,
+  "detail": {
+   "confidence": {
+    "action1": 0.6859,
+    "action2": 0.426,
+    "action3": 0.4476
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h24-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "the lady with the pink clip looks like she's about to leave, seat her first",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 22
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 191.1,
+  "total_ms": 191.8,
+  "detail": {
+   "confidence": {
+    "action1": 0.6299,
+    "action2": 0.6079,
+    "action3": 0.5677
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h25-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat whoever has the least patience left",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 1,
+     "guest": 22
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 22
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 209.8,
+  "total_ms": 210.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.7359,
+    "action2": 0.6059,
+    "action3": 0.4938
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h26-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "seat the last person in line at table four",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 23
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 22
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 189.9,
+  "total_ms": 190.5,
+  "detail": {
+   "confidence": {
+    "action1": 0.7321,
+    "action2": 0.4461,
+    "action3": 0.436
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h27-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "take the kid's order",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 152.5,
+  "total_ms": 153.2,
+  "detail": {
+   "confidence": {
+    "action1": 0.6263,
+    "action2": 0.5666,
+    "action3": 0.2654
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h28-guest_by_looks",
+  "tag": "guest_by_looks",
+  "said": "repeat the order for the guy in the cap",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 2,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "repeat",
+    "table": 2,
+    "guest": 13
+   },
+   {
+    "do": "repeat",
+    "table": 2,
+    "guest": 13
+   },
+   {
+    "do": "repeat",
+    "table": 2,
+    "guest": 13
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 158.3,
+  "total_ms": 158.8,
+  "detail": {
+   "confidence": {
+    "action1": 0.5126,
+    "action2": 0.3397,
+    "action3": 0.2257
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h29-multi_action",
+  "tag": "multi_action",
+  "said": "pick up and serve it",
+  "expect": [
+   [
+    {
+     "do": "pick_up",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "serve",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "pick_up",
+    "table": 4,
+    "guest": 15
+   },
+   {
+    "do": "serve",
+    "table": 4,
+    "guest": 15
+   },
+   {
+    "do": "serve",
+    "table": 4,
+    "guest": 15
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 331.6,
+  "total_ms": 332.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.7544,
+    "action2": 0.5223,
+    "action3": 0.2683
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h30-multi_action",
+  "tag": "multi_action",
+  "said": "send the orders in, then take table four's order",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    },
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 1,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 172.0,
+  "total_ms": 172.5,
+  "detail": {
+   "confidence": {
+    "action1": 0.4765,
+    "action2": 0.5258,
+    "action3": 0.5434
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h31-multi_action",
+  "tag": "multi_action",
+  "said": "seat the next guest at four and the kid at three",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    },
+    {
+     "do": "seat",
+     "table": 3,
+     "guest": 23
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 3,
+    "guest": 0
+   },
+   {
+    "do": "seat",
+    "table": 3,
+    "guest": 23
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 23
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 148.7,
+  "total_ms": 149.1,
+  "detail": {
+   "confidence": {
+    "action1": 0.547,
+    "action2": 0.4549,
+    "action3": 0.153
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h32-multi_action",
+  "tag": "multi_action",
+  "said": "take table one's order and repeat it back to me",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 1,
+     "guest": 0
+    },
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 354.0,
+  "total_ms": 354.4,
+  "detail": {
+   "confidence": {
+    "action1": 0.7955,
+    "action2": 0.5256,
+    "action3": 0.5259
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h33-multi_action",
+  "tag": "multi_action",
+  "said": "serve the matcha and then seat the next guest",
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    },
+    {
+     "do": "seat",
+     "table": 2,
+     "guest": 25
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 25
+   },
+   {
+    "do": "seat",
+    "table": 2,
+    "guest": 25
+   },
+   {
+    "do": "seat",
+    "table": 2,
+    "guest": 25
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 204.6,
+  "total_ms": 205.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.4972,
+    "action2": 0.5376,
+    "action3": 0.5064
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h34-multi_action",
+  "tag": "multi_action",
+  "said": "take table four's order and send everything to the chef",
+  "expect": [
+   [
+    {
+     "do": "take_order",
+     "table": 4,
+     "guest": 0
+    },
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "send_to_chef",
+    "table": 4,
+    "guest": 34
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 164.6,
+  "total_ms": 165.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.5253,
+    "action2": 0.2842,
+    "action3": 0.2695
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h35-correction",
+  "tag": "correction",
+  "said": "actually table two",
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 2,
+     "guest": 31
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "guest": 31,
+    "table": 2
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.4,
+  "detail": {},
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h36-correction",
+  "tag": "correction",
+  "said": "wait no, four instead",
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 31
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 221.0,
+  "total_ms": 221.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.7916,
+    "action2": 0.2399,
+    "action3": 0.2939
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h37-correction",
+  "tag": "correction",
+  "said": "hmm put her somewhere closer, table two",
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 2,
+     "guest": 31
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "table": 2,
+    "guest": 31
+   },
+   {
+    "do": "redirect",
+    "table": 2,
+    "guest": 31
+   },
+   {
+    "do": "take_order",
+    "table": 2,
+    "guest": 31
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 328.6,
+  "total_ms": 329.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.7855,
+    "action2": 0.2369,
+    "action3": 0.3257
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h38-correction",
+  "tag": "correction",
+  "said": "no not three, the one by the door, table four",
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "redirect",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 31
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 149.5,
+  "total_ms": 150.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.8158,
+    "action2": 0.3776,
+    "action3": 0.3154
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h39-correction",
+  "tag": "correction",
+  "said": "actually seat her at table one",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "guest": 31,
+    "table": 1
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.3,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h40-correction",
+  "tag": "correction",
+  "said": "change of plans, take them to table 4",
+  "expect": [
+   [
+    {
+     "do": "redirect",
+     "table": 4,
+     "guest": 31
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "redirect",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "redirect",
+    "table": 4,
+    "guest": 31
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 31
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 151.5,
+  "total_ms": 152.1,
+  "detail": {
+   "confidence": {
+    "action1": 0.8763,
+    "action2": 0.3287,
+    "action3": 0.2385
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h41-history",
+  "tag": "history",
+  "said": "what did she want",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ],
+   []
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 215.0,
+  "total_ms": 215.6,
+  "detail": {
+   "confidence": {
+    "action1": 0.2604,
+    "action2": 0.0985,
+    "action3": 0.0813
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h42-history",
+  "tag": "history",
+  "said": "take it to them",
+  "expect": [
+   [
+    {
+     "do": "serve",
+     "table": 3,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   },
+   {
+    "do": "serve",
+    "table": 3,
+    "guest": 14
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 251.7,
+  "total_ms": 252.6,
+  "detail": {
+   "confidence": {
+    "action1": 0.5056,
+    "action2": 0.4012,
+    "action3": 0.3301
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h43-history",
+  "tag": "history",
+  "said": "great, now send all of it",
+  "expect": [
+   [
+    {
+     "do": "send_to_chef",
+     "table": 0,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "send_to_chef",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "send_to_chef",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "send_to_chef",
+    "table": 1,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 154.6,
+  "total_ms": 155.1,
+  "detail": {
+   "confidence": {
+    "action1": 0.7305,
+    "action2": 0.6341,
+    "action3": 0.4036
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h44-history",
+  "tag": "history",
+  "said": "do the same with the next one at table four",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 22
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 229.4,
+  "total_ms": 230.2,
+  "detail": {
+   "confidence": {
+    "action1": 0.4847,
+    "action2": 0.5122,
+    "action3": 0.5362
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h45-history",
+  "tag": "history",
+  "said": "one more time",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 40
+   },
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 40
+   },
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 40
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 169.6,
+  "total_ms": 170.2,
+  "detail": {
+   "confidence": {
+    "action1": 0.7229,
+    "action2": 0.5127,
+    "action3": 0.3884
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h46-history",
+  "tag": "history",
+  "said": "now tell me what she ordered",
+  "expect": [
+   [
+    {
+     "do": "repeat",
+     "table": 1,
+     "guest": 0
+    }
+   ],
+   []
+  ],
+  "actions": [
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "repeat",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 179.4,
+  "total_ms": 180.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.1951,
+    "action2": 0.1757,
+    "action3": 0.1687
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h47-negation",
+  "tag": "negation",
+  "said": "don't pick that up yet",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 276.9,
+  "total_ms": 277.5,
+  "detail": {
+   "confidence": {
+    "action1": 0.1606,
+    "action2": 0.4433,
+    "action3": 0.4227
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h48-negation",
+  "tag": "negation",
+  "said": "no wait, don't send anything",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 226.4,
+  "total_ms": 227.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.4955,
+    "action2": 0.6843,
+    "action3": 0.6889
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h49-negation",
+  "tag": "negation",
+  "said": "don't seat the kid",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 23
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 543.0,
+  "total_ms": 543.4,
+  "detail": {
+   "confidence": {
+    "action1": 0.1341,
+    "action2": 0.2267,
+    "action3": 0.2342
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h50-negation",
+  "tag": "negation",
+  "said": "never mind",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 304.1,
+  "total_ms": 304.8,
+  "detail": {
+   "confidence": {
+    "action1": 0.5704,
+    "action2": 0.3509,
+    "action3": 0.2827
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h51-negation",
+  "tag": "negation",
+  "said": "not table three, seat them at table four",
+  "expect": [
+   [
+    {
+     "do": "seat",
+     "table": 4,
+     "guest": 21
+    }
+   ]
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 212.2,
+  "total_ms": 212.8,
+  "detail": {
+   "confidence": {
+    "action1": 0.4502,
+    "action2": 0.3315,
+    "action3": 0.3442
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h52-negation",
+  "tag": "negation",
+  "said": "hold off on serving",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 195.6,
+  "total_ms": 196.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.1009,
+    "action2": 0.3478,
+    "action3": 0.4124
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h53-impossible",
+  "tag": "impossible",
+  "said": "seat the next guest",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.4,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h54-impossible",
+  "tag": "impossible",
+  "said": "seat table one",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 1,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.3,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h55-impossible",
+  "tag": "impossible",
+  "said": "pick up",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "pick_up",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 1.5,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h56-impossible",
+  "tag": "impossible",
+  "said": "serve table two",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 2,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.2,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h57-impossible",
+  "tag": "impossible",
+  "said": "table six",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 12
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 304.3,
+  "total_ms": 304.7,
+  "detail": {
+   "confidence": {
+    "action1": 0.1148,
+    "action2": 0.174,
+    "action3": 0.0592
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h58-impossible",
+  "tag": "impossible",
+  "said": "serve the ramen",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "serve",
+    "table": 0,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 187.8,
+  "total_ms": 188.7,
+  "detail": {
+   "confidence": {
+    "action1": 0.1229,
+    "action2": 0.2471,
+    "action3": 0.2874
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h59-impossible",
+  "tag": "impossible",
+  "said": "repeat table four",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "repeat",
+    "table": 4,
+    "guest": 0
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": false,
+  "model_ms": 0.0,
+  "total_ms": 0.7,
+  "detail": {},
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h60-off_topic",
+  "tag": "off_topic",
+  "said": "this game is so fun",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 527.3,
+  "total_ms": 527.6,
+  "detail": {
+   "confidence": {
+    "action1": 0.3906,
+    "action2": 0.3473,
+    "action3": 0.1473
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h61-off_topic",
+  "tag": "off_topic",
+  "said": "how much money do I have",
+  "expect": [
+   []
+  ],
+  "actions": [],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 304.9,
+  "total_ms": 305.3,
+  "detail": {
+   "confidence": {
+    "action1": 0.2755,
+    "action2": 0.4682,
+    "action3": 0.5508
+   }
+  },
+  "error": null,
+  "ok": true
+ },
+ {
+  "id": "h62-off_topic",
+  "tag": "off_topic",
+  "said": "the usual",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 0,
+    "guest": 0
+   },
+   {
+    "do": "take_order",
+    "table": 1,
+    "guest": 12
+   },
+   {
+    "do": "send_to_chef",
+    "table": 1,
+    "guest": 12
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 329.5,
+  "total_ms": 330.1,
+  "detail": {
+   "confidence": {
+    "action1": 0.1595,
+    "action2": 0.1186,
+    "action3": 0.0494
+   }
+  },
+  "error": null,
+  "ok": false
+ },
+ {
+  "id": "h63-off_topic",
+  "tag": "off_topic",
+  "said": "help",
+  "expect": [
+   []
+  ],
+  "actions": [
+   {
+    "do": "seat",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 4,
+    "guest": 34
+   },
+   {
+    "do": "take_order",
+    "table": 0,
+    "guest": 34
+   }
+  ],
+  "reply": "",
+  "deferred": false,
+  "model_called": true,
+  "model_ms": 163.3,
+  "total_ms": 164.0,
+  "detail": {
+   "confidence": {
+    "action1": 0.1396,
+    "action2": 0.5307,
+    "action3": 0.2144
+   }
+  },
+  "error": null,
+  "ok": false
+ }
+]
