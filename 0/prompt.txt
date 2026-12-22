@@ -1,0 +1,260 @@
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+1. Primary Request and Intent
+
+The project is "Bite Blitz", a voice-ordered diner game. It has two copies that must stay in sync:
+- 2D: Phaser, at `/Users/rizelscarlett/Documents/agent-experiments/voice-experiments/voice-diner-dash`, port 5173.
+- 3D: three.js, at `../voice-diner-blender`, port 5174.
+
+Earlier in the session (before the previous compaction) I redesigned the map, the HUD, the restaurant list and the win screen. All of that was finished and tested.
+
+Requests since then, in order:
+- Add US states / other places. The user approved a route of Brooklyn → Chicago → Nashville → New Orleans → Austin → Honolulu, plus Puerto Rico, plus a new Brooklyn menu. All of this is done.
+- "it makes no sense the us is part of the americas." I regrouped the regions into North America and South America. Done.
+- Voice was unavailable. I restarted both voice servers. Later both were killed (exit 143), and new copies started at 17:38 by someone else, so voice is up.
+- The user asked why there are separate voice servers and said "I never want to run it myself." I proposed one combined server that starts itself and restarts itself. The user did not approve it yet. It is not implemented.
+- Brainstorm on voice speed. Then the user said: "this isnt using an LLM yet..correct. I think we should probably incorporate that ..and then also figure out customer personalities".
+- "Let's use a GPT model. Can we use GPT 6.3 Astra? I have an OpenAI API key in my ZSHRC file." The user fixed the key ("You can use it now"). `gpt-6.3-astra` exists and was latency-tested.
+- "Make sure that PipeCat is managing the LLM and customer personality process as well." This is design only; nothing is implemented.
+- "https://docs.pipecat.ai/api-reference/context-hub/overview#mcp-server Let's set up the PipeCat MCP server." Done.
+- **Current request:** "Let's make the time longer if you're using voice mode. I'm thinking 60 seconds Before the NPCs run away. Let's also not have the users or the NPC people already sitting down. We need to bring them to their table."
+
+Security and privacy constraints:
+- The system privacy rule applies: never put the user's email or personal details into external requests.
+- The OpenAI key lives in `~/.zshrc` line 20 (`export OPENAI_API_KEY=REDACTED Never print it. I told the user "Please don't paste the key into this chat." Read it with ``KEY=$(zsh -ic 'print -r -- $OPENAI_API_KEY')`` and only ever show its prefix.
+- `DEEPGRAM_API_KEY` is set in the shell environment.
+- The user rejected the AskUserQuestion tool once. Ask questions in plain text instead.
+
+2. Key Technical Concepts
+- **Progress and routing:**
+  - Progress is stored in cookies `sunnyWin<id>=1`, where id is the index in `levels.json`. New levels were appended so existing ids stay stable.
+  - `chapters.json` (region → level names) sets the route order. The sales goal is 100 + 25 × the stop's index within its region.
+- **Map (`tour.ts`):**
+  - `frames` is per-region `[west, north, east, south]`.
+  - `stickers` sets each region's label position on the world view.
+  - `drawnAt` nudges a stop's drawn position.
+  - The Hawaii inset is the `#inset` element.
+- **Dishes:**
+  - Dishes come from recipes `[name, kind, colorA, colorB]`.
+  - `kitchen.ts` `cook()` builds them from primitives (ball, disc, cone, box, triangle). It is used by 2D `drawDish` and 3D `restaurant.ts`.
+  - The burger, shake, fries, coffee and poutine kinds are special cases: in 2D they use built-in drawings, and in 3D they come from the glb.
+- **Voice:**
+  - Deepgram STT/TTS runs through a Pipecat Python server (`server/voice.py`). The 2D server is on ws 8765 and the 3D server on 8766.
+  - It reads `levels.json` and `stories.json` only at startup, so it must be restarted after data changes.
+  - The browser `voice.ts` uses regex aliases. It acts only on final transcripts. The mic is muted while TTS plays. Commands are dropped while Rizel is moving.
+- **Service (shared `service.ts`):**
+  - Tickets live in `notes`, `line` and `ready`. `carried` is the dish on the tray. `moving` is true while Rizel walks.
+  - `booth.food()` returns ≥0 for an order, -1 while eating, -2 when empty.
+- **OpenAI:**
+  - `gpt-6.3-astra` responds in about 1.6–2.0 s even at `reasoning_effort` "low".
+  - It only accepts low, medium, high and xhigh; "none" and "minimal" return 400.
+  - Design recommendation: a hybrid. Keep regex for simple commands, send unclear sentences to the LLM, and pre-generate customer lines when a level loads. Pipecat should run the LLM and the personalities.
+- **Pipecat Context Hub MCP server:**
+  - Command: `claude mcp add pipecat-context-hub -- uvx pipecat-ai-context-hub serve`. Scope is local to this project.
+  - Index refresh: `uvx pipecat-ai-context-hub refresh`.
+- **Phaser:** version 3.90.0. `GameObject.setBelow(obj)` / `setAbove(obj)` exist and can reorder sprites (for example, to put a walking guest under a table image).
+
+3. Files and Code Sections
+
+- **levels.json (both copies)**
+  - Brooklyn (index 0, name "American") changed:
+    - restaurant is now "New York Deli", featured 0
+    - menu: `["Bagel and lox","bagel","d99a4e","ff8f70"]`, `["Pastrami on rye","sandwich","b88a5a","b2453a"]`, `["Cheesecake","cake","e7b36a","fff3d6"]`, `["Egg cream","juice","7a4a32","fff6e6"]`
+  - Six levels appended at indexes 25–30:
+
+    | Index | Name | Place | Restaurant | Scene | Featured | Point |
+    |---|---|---|---|---|---|---|
+    | 25 | Chicago | Chicago | Chicago Pizza Parlor | city | 0 | [-87.6, 41.9] |
+    | 26 | Nashville | Nashville | Nashville Hot Chicken Shack | plaza | 0 | |
+    | 27 | Creole | New Orleans | Creole Kitchen | plaza | 3 | |
+    | 28 | Texan | Austin | Texas Smokehouse | hills | 0 | |
+    | 29 | Hawaiian | Honolulu | Hawaiian Plate Lunch | coast | 1 | [-157.9, 21.3] |
+    | 30 | Puerto Rican | San Juan | Puerto Rican Kitchen | bay | 0 | [-66.1, 18.5] |
+
+    Puerto Rican has country "Puerto Rico" and flag "pr".
+  - Menus:
+    - Chicago: Deep-dish pizza (tart), Chicago dog (hotdog), Italian beef (roll), Rainbow cone (rainbow)
+    - Nashville: Hot chicken (grill), Biscuits (rolls), Mac and cheese (rice), Banana pudding (layer)
+    - Creole: Gumbo (stew), Jambalaya (rice), Po'boy (roll), Beignets (rolls)
+    - Texan: Brisket (slices), Sausage (sticks), Ribs (ribs), Peach cobbler (tart)
+    - Hawaiian: Poke (stew), Spam musubi (sushi), Plate lunch (mound), Shave ice (shave, ff5a7a/7fd3f0)
+    - Puerto Rican: Mofongo (mound), Pernil (slices), Tostones (coins), Flan (flan)
+- **chapters.json (both copies), current version:**
+  - "North America": American, Canadian, Chicago, Nashville, Creole, Texan, Hawaiian, Mexican, Puerto Rican
+  - "South America": Peruvian, Brazilian
+  - Caribbean, Europe, Africa and Asia are unchanged.
+- **kitchen.ts (both copies):** new recipe kinds `bagel`, `sandwich`, `roll`, `hotdog`, `slices` (fanned slices with a crust edge), `ribs`, `cake`, `rainbow` (a cup plus 5 stacked slabs), `shave`, `flan`.
+- **3D main.ts:** the tall-dish list `["shake","juice","skewer"]` became `["shake","juice","skewer","rainbow","shave"]`. It appears twice.
+- **stories.json (both copies):** removed Burger, Milkshake, Fries and Coffee. Added 28 two-sentence stories. There are now 124 stories in total.
+- **voice.ts (both copies; they differ only in the ws port):**
+  - Aliases for the new dishes replaced the Burger/Milkshake/Fries aliases.
+  - Just added for the current task:
+    ```ts
+    // Guests wait longer while the mic is on.
+    get active() { return this.ready; }
+    ```
+  - Ready message is now "Say “Seat table one” or tap a table".
+  - `const seat = /\b(seat|sit|seated|host)\b/.test(words);`
+  - `const open = this.booths.findIndex((b) => b.food() === -2); if (seat && !table && open < 0) return this.message("No tables are free");`
+  - i is now chosen as: `table ? numbers[table[1]] : seat ? open : (carried?.table ?? selected)`.
+  - The early-exit condition now includes `!seat`.
+- **service.ts (both copies identical; just changed for the current task):**
+  ```ts
+  // Guests waiting at the door, and how the scene leads one to a table.
+  queue = () => 0;
+  seat: (table: number, done: () => void) => void = (_, done) => done();
+  refresh() { this.render(); }
+  private canSeat() { return this.queue() > 0 && this.booths.some((b) => b.food() === -2); }
+  ```
+  - `render`: the idle state shows "Seat a guest" / "Tap an empty table" when `canSeat()` is true. Otherwise it shows "Take an order" / "Tap a table".
+  - The kitchen idle message is now "Tap an empty table to seat a guest".
+  - `table()` for an empty booth (`food === -2`):
+    - If something is carried: "That dish is for table N". This keeps `check.mjs` passing.
+    - If the command was serve-only: "Pick up the dish from the chef before serving".
+    - If no one is waiting: "No one is waiting to be seated".
+    - Otherwise it sets `moving` and calls `this.seat(i, () => {...})`. That callback clears `moving`; if `booth.food() >= 0` it pushes a note, calls `booth.reveal(true)` and `speak()`; then it renders.
+  - A table that is eating now gives "Table N is eating".
+- **tour.ts (both copies):**
+  - Frames: `"North America": [-126, 52, -58, 13]`, `"South America": [-90, 5, -30, -35]`.
+  - Stickers: North America [-100, 42], South America [-60, -24], Caribbean [-68, 13].
+  - `drawnAt = { Honolulu: [-119,24], Montréal: [-66,47.5], Chicago: [-88,44.5], Nashville: [-82,36.5], "New Orleans": [-90.5,29.5], Austin: [-100.5,30.5] }`
+  - Added the `#inset` div ("Hawaii") and `place(el("inset"), drawnAt.Honolulu)`.
+- **tour.css (both copies):**
+  - `#inset` styles: a dashed box shown only when `#atlas[data-view="North America"]`.
+  - Reduced-motion rule changed to `#atlas.ready #world, #atlas.ready :is(.stop, .sticker, #rizel, #inset) { transition: none; }`.
+- **public/flags/pr.svg (both copies):** hand-made Puerto Rico flag.
+- **Tests (2D):**
+  - `check-levels.mjs`: asserts `levels.length` 31; the route-set size equals `levels.length`; checks `/31 of 31/`; waits for `**/?level=canadian` after Brooklyn; mode-switch waits for a URL predicate whose port is 5174 and whose level is `levels.at(-1).name.toLowerCase()`.
+  - `check-stories.mjs`: disabled count 30, cookies for 31 levels, 124 cards.
+  - `voice-check.mjs` (both copies) now says "Serve the pastrami."
+- **Docs:** `TOUR-NOTES.md` says 124 cards. Both READMEs say “Serve the pastrami”.
+- **`.claude.json`** (via `claude mcp add`): pipecat-context-hub is registered locally for this project.
+- **Backups before the seating change:** `/private/tmp/claude-501/s/743567253771/scratchpad/seat-backup/2d` and `/3d`. They contain service.ts, voice.ts, main.ts, style.css and check*.mjs as they were before the service/voice seating edits.
+- **2D main.ts (read; not yet modified), the booth loop at lines 246–389:**
+  - `limit = [30,36,24,42][i]`
+  - `food: () => (ask.visible ? order : guest.visible ? -1 : -2)`
+  - after serving, `delayedCall(6500, nextOrder)`; a walkout calls `nextOrder` after 3 s
+  - player home is (720, 559)
+  - move targets: counter (720, 457); tables `720 ± 85`, y 462 (top row) or 684 (bottom row)
+  - booth x = 720 ± 407; y 483 or 747; guest drawn at `(x + side*151, y - 48)` with scale 0.89 and flipX when `side > 0`
+  - characters are "person2".."person5", plus "impatient" and "angry" mood textures
+  - `started` is set on the first move
+  - `walkouts` count
+- **3D main.ts (read; not yet modified):**
+  - `booths` are created with an `actor(i+1, side*5.97, 0.625, z)` guest whose rotation y is `-side*0.52`
+  - states: waiting, serving, eating, gone
+  - `limit = [30,36,24,42][i]`
+  - `food: state === "waiting" ? order : state === "gone" ? -2 : -1`
+  - eating lasts 6.5 s, then the same guest re-orders
+  - movement uses a `walk(x, z, end)` action queue; `homeZ` is 1.98; `approachZ(i)`; rows at z = [0.25, 5.25]
+  - booth buttons are `.booth` with `data-state`; CSS hides `.order` and `.meter` unless the state is "waiting"
+  - `anchor(element, x, y, z)` positions HTML over 3D points
+
+4. Errors and fixes
+- **Overlapping US storefronts** were fixed with `drawnAt` nudges. The route crossed itself between Oaxaca and Honolulu, fixed by putting Honolulu before Oaxaca. The Caribbean and South America labels touched, fixed by moving them.
+- **Dishes that didn't read well:**
+  - cheesecake, rainbow cone and shave ice got new kinds (cake, rainbow, shave)
+  - brisket became fanned slices
+  - bun proportions were fixed
+- **Test fixes:** `check-stories` expected 100 cards (now 124). `check-levels` was hardcoded to "filipino" as the last level (now a predicate).
+- **zsh globbing:** `grep --include=*.ts` failed under zsh; I listed the files explicitly instead.
+- **User feedback:** the user rejected AskUserQuestion, so ask in text. They said "it makes no sense the us is part of the americas", which led to North America / South America.
+
+5. Problem Solving and checks run
+- After the US stops (31 levels), and again after the North America / South America regroup, these all passed:
+  - `npm run build` in both copies
+  - `check.mjs` (check-ok)
+  - `check-modes.mjs` (modes-ok)
+  - `check-stories` (5173 and 5174 passed)
+  - `check-levels` (exit 0, every level `[]` errors, both ports)
+- Visually checked:
+  - the North America map with the Hawaii inset
+  - the South America view
+  - the world stickers
+  - the new dishes
+  - Austin in 2D
+  - Brooklyn deli in 3D
+  - Hawaiian in 3D
+- Test cookies were cleared and the viewport was reset afterwards.
+- Voice diagnosis: the 2D server wasn't running and the 3D one was stale. I restarted both. They were later killed (exit 143), and new copies came up at 17:38, started by someone else, with current data.
+- OpenAI checks:
+  - The first key was a placeholder ("your_ope…"); the user fixed it.
+  - `/v1/models` lists `gpt-6.3-astra`.
+  - The test command "grab the pastrami and take it over to the guy at table three" correctly returned pick_up then serve on table 3.
+- Pipecat index refresh: 27,184 records in 233 s, 0 errors. `claude mcp get` shows it Connected.
+- The seating changes in service.ts and voice.ts are not built or tested yet.
+
+6. All user messages
+- "I feel like we need to add other countries, other states in America. Maybe New Orleans, New Louisiana, someplace that does BBQ things like that. Let's chat about the states first before we add."
+- "ooklyn → Chicago → Nashville → New Orleans → Austin → Honolulu \n\ndo puerto rico too..i feel like the brooklyn food can change"
+- (After the AskUserQuestion was rejected) "The app was quit while you were working. Please continue from where you left off."
+- "yes"
+- "did u add the countries on the map"
+- (screenshot of the Americas tab) "why the states not on the map"
+- "it makes no sense the us is part of the americas"
+- "is the server down? when i try to use the voice order mode..it tells me that voice is unavailable"
+- "Why do they have separate ones? And I never want to run it myself. Is there any way to have it combined, or that wouldn't work?"
+- "lets talk through this This right now it is a little slow to get the orders and just play the game by voice. So I want to brainstorm how to make this a better user experience."
+- "this isnt using an LLM yet..correct. I think we should probably incorporate that ..and then also figure out customer personalities..i think that might make this easier cuz The voice thing. Right now it's using an interpreter that the a custom interpreter.\"
+- "Let's use a GPT model. Can we use GPT 6.3 Astra? I have an OpenAI API key in my ZSHRC file."
+- "You can use it now."
+- (sent mid-turn) "Make sure that PipeCat is managing the LLM and customer personality process as well."
+- "https://docs.pipecat.ai/api-reference/context-hub/overview#mcp-server Let's set up the PipeCat MCP server."
+- "Let's make the time longer if you're using voice mode. I'm thinking 60 seconds Before the NPCs run away.\n\nLet's also not have the users or the NPC people already sitting down. We need to bring them to their table."
+
+7. Pending Tasks
+- **Current:** voice-mode patience of 60 s, and seating guests from a waiting line, in both 2D and 3D, then tests and a visual check.
+- **Not started, awaiting the user's go:**
+  - one combined, self-starting voice server
+  - LLM integration with `gpt-6.3-astra` through Pipecat (hybrid command interpretation and customer personalities)
+  - the voice-speed quick wins (act on partial transcripts, queue commands said while walking, pre-generate TTS)
+- **Last wrap_up question:** "Should I time your other GPT models to see if any are faster?" Not answered.
+
+8. Current Work
+
+I was implementing the seating and voice-patience feature. The plan announced to the user:
+- **The door:** guests arrive at a spot at the bottom of the diner, three at the start, then one more every 8 seconds, with at most four in line. Guests in line lose patience too and leave if they wait too long; this counts as a walkout.
+- **Seating:** tap an empty table, or say "Seat table two" or just "Seat". Rizel walks to the door, leads the first guest to that table, and takes their order there in the same trip.
+- **Leaving:** after eating (6.5 s), the guest leaves and the table is free. There is no re-order loop.
+- **60 seconds with voice on:** while the mic is on (`voice.active`), patience is 60 s both in line and at the table. Otherwise use the base limits [30,36,24,42]. A queue base of about 35 was suggested. Compute it dynamically as remaining = limit() - waited, so turning the mic on takes effect immediately.
+
+Done so far: the service.ts seating hooks (copied to 3D) and the voice.ts changes in both copies.
+
+Next is 2D `main.ts`:
+- **Queue:** a waiting line near (600 + k*80, ~842) at the bottom center, with sprites `person2..5` at scale 0.89 and small patience meters. Possibly a "Please wait to be seated" sign.
+- **`service.queue`:** set it to return the line length.
+- **`service.seat`:**
+  - Walk the player to the door, then to the table approach point.
+  - Tween the guest sprite to `(x + side*151, y - 48)`, using `setBelow(tableImage)` to keep it under the table.
+  - On arrival, set the booth guest's texture to that character and make it visible, destroy the queue sprite, shift the line forward, assign the order, and call `done`.
+- **Booths:** start empty (guest, ask bubble, tag and meter all hidden).
+- **After eating, or after a walkout:** the table becomes empty, then call `service.refresh()`.
+- **Arrivals:** a timer that only runs once `started`.
+
+Then 3D `main.ts`:
+- queue actors at the front center (around x = -1.1..1.1, z ≈ 6.5; check visually; the actors may need legs via `part("StepL"/"StepR")`)
+- a "leading" guest that follows the player
+- the booth's `guest` becomes a variable
+- states gain "empty"
+- HTML patience meters for guests in line, plus CSS
+
+Tests to update:
+- `check-queue.mjs` waits for "Take an order" initially; it will now show "Seat a guest".
+- `check.mjs`, `check-levels.mjs` and the 3D `check.mjs` should still work, because a click on an empty table seats a guest and takes the order, provided enough guests are waiting.
+
+9. Optional Next Step
+
+Continue the current task in 2D `main.ts`. Rework the booth loop and add the door queue, seating animation, empty-table state, leave-after-eating and the voice-dependent 60-second patience. Then do the same in 3D `main.ts`, update `check-queue.mjs`, build both copies, run `check.mjs`, `check-modes.mjs`, `check-queue.mjs`, `check-stories.mjs` and `check-levels.mjs`, and check it visually in the browser pane.
+
+The user's request: "Let's make the time longer if you're using voice mode. I'm thinking 60 seconds Before the NPCs run away. Let's also not have the users or the NPC people already sitting down. We need to bring them to their table."
+
+I left off having just confirmed that Phaser has `setBelow` / `setAbove` (`node_modules/phaser/types/phaser.d.ts` lines 11293/11305) for layering the guest under the table while walking.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /Users/rizelscarlett/.claude/projects/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/7b9057ea-be5b-402c-9dcc-a5130192102b.jsonl
+
+Of the tools listed above, you can't call these directly unless your tool list has them: WebFetch.
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
