@@ -482,6 +482,7 @@ export class Voice {
         );
         if (!this.active || this.speaking) return;
         this.focus(index);
+        if (!replay) return;
         this.speaking = true;
         this.until = 0;
         this.socket?.send(

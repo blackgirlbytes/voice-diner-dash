@@ -74,7 +74,6 @@ class Diner extends Phaser.Scene {
     add("doormat", 180, 40, doormat);
     add("hostStand", 150, 180, hostStand);
     add("post", 40, 110, post);
-    add("question", 160, 140, bubble);
     add("menu", 80, 100, menuCard);
     add("dirty", 130, 70, dirtyPlate);
     add("tip", 80, 50, tipCash);
@@ -649,9 +648,13 @@ class Diner extends Phaser.Scene {
       const menu = pic("menu", guest.x - side * 46, guest.y + 8, 0.62)
         .setAngle(side * -12)
         .setVisible(false);
-      const ask = pic("question", x, y - 114, 0.74).setVisible(false);
+      const ask = pic(bubbleKey + order, x, y - 114, 0.74).setVisible(false);
       const tag = label(x, y - 122, "Order?", 24)
         .setStroke("#492630", 6)
+        .setVisible(false);
+      const readyBadge = label(x, y - 172, "Ready!", 25)
+        .setStroke("#492630", 6)
+        .setColor("#ffdf54")
         .setVisible(false);
       ask.setAngle([2, -2, -3, 1][i]);
       const plate = pic("food" + order, x + side * 57, y, 0.66).setVisible(
@@ -686,8 +689,7 @@ class Diner extends Phaser.Scene {
       const stopWave = () => {
         wave?.stop();
         wave = undefined;
-        ask.setY(y - 114);
-        tag.setY(y - 122);
+        readyBadge.setVisible(false).setY(y - 172);
       };
       // Everything that marks a guest at this table goes away.
       const clear = () => {
@@ -720,14 +722,19 @@ class Diner extends Phaser.Scene {
           service.left(i);
         });
       };
-      const showReady = () => {
-        phase = "ready";
+      const showOrder = () => {
         menu.setVisible(false);
-        ask.setTexture("question").setVisible(true);
-        tag.setText("Ready!").setFontSize(24).setVisible(true);
+        ask.setTexture(bubbleKey + order).setVisible(true);
+        tag
+          .setText(names[order])
+          .setY(y - 71)
+          .setFontSize(21)
+          .setVisible(true);
+        if (phase !== "ready") return;
+        readyBadge.setVisible(true);
         if (!reduce)
           wave = this.tweens.add({
-            targets: [ask, tag],
+            targets: readyBadge,
             y: "-=10",
             duration: 320,
             yoyo: true,
@@ -739,7 +746,8 @@ class Diner extends Phaser.Scene {
         const seated = visitId;
         timer = scene.time.delayedCall(ms, () => {
           if (phase !== "deciding" || visitId !== seated) return;
-          showReady();
+          phase = "ready";
+          showOrder();
           ding();
           service.raised(i);
         });
@@ -772,15 +780,7 @@ class Diner extends Phaser.Scene {
             .setFontSize(30)
             .setVisible(true);
           decide(this, t.remaining);
-        } else if (phase === "ready") showReady();
-        else {
-          ask.setTexture(bubbleKey + order).setVisible(true);
-          tag
-            .setText(names[order])
-            .setY(y - 71)
-            .setFontSize(21)
-            .setVisible(true);
-        }
+        } else showOrder();
       };
       seats.push({
         table: tableImage,
@@ -860,11 +860,6 @@ class Diner extends Phaser.Scene {
           // Taking the order cheers them up a little.
           waited = Math.max(0, waited - Math.round(patience(base) / 4));
           drawPatience();
-          ask.setTexture(bubbleKey + order);
-          tag
-            .setText(names[order])
-            .setY(y - 71)
-            .setFontSize(21);
         },
         serve: (arrived) => {
           if (busy || phase !== "waiting") return;

@@ -62,6 +62,29 @@ try {
   await page.keyboard.press("Space");
   assert.equal(await mic.getAttribute("aria-pressed"), "true");
   assert.deepEqual(await trackStates(), ["ended", "ended", "live"]);
+  const say = (text) => server.send(JSON.stringify({ type: "final", text }));
+  say("Seat table one");
+  await page
+    .locator("#caption", { hasText: "ready to order" })
+    .waitFor({ timeout: 16000 });
+  if (process.env.SHOTS)
+    await page.screenshot({ path: process.env.SHOTS + "/ready.png" });
+  say("Table one");
+  await page
+    .locator('#kitchen[data-action="Send to chef"]:enabled')
+    .waitFor({ timeout: 8000 });
+  const orders = () => frames.filter((data) => typeof data === "string");
+  assert.deepEqual(orders(), [], "Taking an order should leave the mic open");
+  say("Send to chef");
+  await page.locator('#kitchen[data-action="Cooking"]').waitFor();
+  say("Repeat table one");
+  await page.waitForTimeout(300);
+  assert.equal(
+    orders().length,
+    1,
+    "Only an explicit repeat should request speech",
+  );
+  server.send(JSON.stringify({ type: "done" }));
   await mic.click();
   await state(false);
   await page.keyboard.press("Space");

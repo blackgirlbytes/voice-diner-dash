@@ -279,7 +279,7 @@ export class Service {
   }
   table(
     i: number,
-    speak: (table: number) => void,
+    onOrder: (table: number) => void,
     serveOnly = false,
     replay = false,
     guest = 0,
@@ -364,7 +364,7 @@ export class Service {
       (t) => t.table === i,
     );
     if (ticket) {
-      if (replay) return speak(i);
+      if (replay) return onOrder(i);
       return this.message(
         describe(ticket) +
           (this.notes.includes(ticket)
@@ -382,7 +382,7 @@ export class Service {
         if (booth.phase() !== "ready" || booth.food() !== food) return;
         this.notes.push({ table: i, food, remaining: COOK_SECONDS });
         booth.reveal(true);
-        speak(i);
+        onOrder(i);
       },
       PAUSE.order,
     );
