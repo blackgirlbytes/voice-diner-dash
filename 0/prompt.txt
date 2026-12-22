@@ -1,0 +1,1 @@
+I think for both, I want to remove a lot of the AI smells in the visuals
