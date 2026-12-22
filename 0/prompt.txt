@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>bt31ahhh9</task-id>
+<tool-use-id>toolu_01XxKTzdkN5ymkQfAaGCy7sx</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/7b9057ea-be5b-402c-9dcc-a5130192102b/tasks/bt31ahhh9.output</output-file>
+<status>failed</status>
+<summary>Background command "Start the 3D voice server" failed with exit code 143</summary>
+</task-notification>
