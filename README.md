@@ -23,13 +23,19 @@ While voice is enabled, microphone audio streams to the local Pipecat worker and
 
 Before your first game you pick one of eight named characters, then change their face, hair, clothes and extras. The browser remembers it, and an opponent sees it in the live view of your diner. **Change your look** on the title screen or the invite card brings the choices back. `look.ts` holds every option and how it's drawn.
 
+## Guest saves
+
+Single Player opens the map on your first visit. After you start playing, **Continue game** returns to the active restaurant or the next unlocked stop. The 2D game saves one active shift per site and browser profile. Starting play at a different restaurant replaces it. The browser autosaves locally every half second and sends a copy to the lobby when available. Voice stays off until you enable it again.
+
+**Restart** resets the current shift. **Save & quit** keeps it. **Quit without saving** discards that shift. Revisit stamped restaurants from the world map to improve your personal bests. **New game** asks before clearing solo stamps and the active shift. Personal bests and multiplayer tours survive. Browser storage holds the anonymous IDs needed to find saves. There is no sign-in or cross-device recovery.
+
 ## Playing a friend
 
 Run `npm run match` in another terminal and choose **Challenge a Friend** on the title screen. Create a match and share the four-character code or invite link. Each new pair starts in Brooklyn. Both players see the same tour map. The match begins when both players press **I'm ready**, lasts three minutes and goes to whoever makes the most money. Your friend's diner shows in the corner. Click it to compare both diners side by side.
 
 Finishing a round together unlocks the next restaurant, even on a tie. Both players choose **Next stop** to advance or **Rematch** to play again. Each completed win counts toward your rivalry score. Leaving early forfeits the round without changing the saved tour. To resume together, use the same names and browser profiles on the same site. Either player can host. Clearing browser storage starts a new identity. The server saves each pair’s progress in `~/.bite-blitz-tours.sqlite3` by default. Set `BITE_BLITZ_TOURS` to choose a different database path.
 
-The match server (`server/match.py`) keeps the clock and decides the winner. Both players get the same guests and 75 seconds of patience, with or without voice. There's no pausing. A player who drops out has 20 seconds to return before losing, and a reload restarts their diner from $0. Matches don't earn stamps. Takings are reported by each browser, so this is for friends rather than prizes.
+The match server (`server/match.py`) keeps the clock and decides the winner. Both players get the same guests and 75 seconds of patience, with or without voice. Choose **Pause match** to stop both diners and the clock. Both players must agree to resume, restart the shift or save and quit. A disconnect pauses play for up to 20 seconds. After that the lobby saves the match and releases both player Sprites. To continue, choose the rivalry under **Challenge a Friend** and send a fresh invite. The lobby restores the clock and each player's diner when both are ready. Matches don't earn stamps. Takings are reported by each browser, so this is for friends rather than prizes.
 
 Locally, both players need to be on this computer. The dev server listens on localhost only.
 
@@ -45,7 +51,7 @@ To update the lobby, run `npm run build`, copy `dist`, `server` and `chapters.js
 
 ## Checks
 
-`npm run test:match` plays a short match between two browsers on its own ports.
+`npm run test:match` plays a short match between two browsers on its own ports and verifies recovery with reversed hosts. Run `npm run test:saves` with the dev server running to test solo recovery.
 
 
 With the game running, use `npm test` for click controls and resizing. With both services running, use `npm run test:voice` for a live Deepgram test using synthesized microphone input. This uses billable API calls and needs macOS say, ffmpeg and Chrome. Run `npm run build` to check types and build the frontend.

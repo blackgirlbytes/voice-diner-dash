@@ -1,3 +1,4 @@
+import { best, savedShift } from "./saves";
 import { route, current, count, available } from "./progress";
 import stories from "./stories.json";
 import { drawDish } from "./dish-art";
@@ -266,15 +267,25 @@ function select(i: number) {
     .join("");
   el("check-goal").textContent = "$" + stop.goal;
   el("check-note").textContent = stop.won
-    ? "You earned this stamp. Play again any time."
+    ? best(stop.name)
+      ? "Personal best · $" + best(stop.name)
+      : "You earned this stamp. Play again any time."
     : "Reach the goal in three minutes to earn this stamp and open the next stop.";
   el("check-stamp").innerHTML = stop.won ? `<span>${stop.place}</span>` : "";
   el("check").classList.toggle("stamped", stop.won);
-  el("start").textContent = (stop.won ? "Revisit " : "Visit ") + stop.place;
+  const saved = savedShift();
+  const active = route.find((l) => l.name === saved?.level);
+  if (active && active !== stop)
+    el("check-note").textContent =
+      "Playing here replaces your saved shift in " + active.place + ".";
+  el("start").textContent =
+    (active === stop ? "Resume " : stop.won ? "Revisit " : "Visit ") + stop.place;
 }
 
 function openStory() {
   const stop = route[chosen];
+  if (savedShift()?.level === stop.name)
+    return location.assign("/?level=" + stop.name.toLowerCase());
   el("restaurant").textContent = "Rizel’s " + stop.restaurant;
   el("begin").setAttribute("href", "/?level=" + stop.name.toLowerCase());
   el("choices").replaceChildren();

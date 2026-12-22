@@ -1,3 +1,4 @@
+import { recoverSolo, soloMenu } from "./saves";
 import { booth, g, lamp, person, svg, table, tray, windowArt } from "./art";
 import { burger } from "./dish-art";
 import { customize } from "./customize";
@@ -89,11 +90,11 @@ title
   .querySelector("#look")!
   .addEventListener("click", () => customize("Save", repaint));
 title.querySelector("#solo")!.addEventListener("click", (event) => {
-  if (chosen()) return;
   event.preventDefault();
-  dressed(() => location.assign("/?tour"));
+  dressed(soloMenu);
 });
 title
   .querySelector("#challenge")!
   .addEventListener("click", () => dressed(() => challenge()));
 if (invited) dressed(() => challenge(invited));
+if (!invited) recoverSolo();

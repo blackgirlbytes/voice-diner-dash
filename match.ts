@@ -1,9 +1,11 @@
 /// <reference types="vite/client" />
 import "./match.css";
+import type { Shift } from "./saves";
 import { route } from "./progress";
 // Two players, each in their own diner, racing for the most money.
 type Seat = { code: string; token: string };
 type Side = {
+  vote?: "resume" | "restart" | "save";
   ready: boolean;
   advance: boolean;
   wins: number;
@@ -12,7 +14,11 @@ type Side = {
 };
 type Entry = { name: string; score: number; walkouts: number };
 type State = {
-  phase: "waiting" | "countdown" | "playing" | "over";
+  phase:
+    "waiting" | "countdown" | "playing" | "over" | "paused" | "away" | "saved";
+  shift?: Shift;
+  remaining: number;
+  resuming: boolean;
   you: 0 | 1;
   code: string;
   round: number;
@@ -30,7 +36,8 @@ type State = {
   players: Record<number, Entry & Side>;
 };
 type Scene = {
-  begin: (seed: string) => void;
+  begin: (seed: string, saved: Shift | undefined, fresh: boolean) => void;
+  freeze: () => Shift;
   end: () => void;
   restart: () => void;
 };
@@ -204,8 +211,51 @@ export function challenge(invite = "") {
     }
     send({ type: "join", code: code.value });
   };
+  const rivalries = make("div");
+  rivalries.className = "rivalries";
+  if (!invite) form.after(rivalries);
+  let lookup: WebSocket | undefined;
+  const list = () => {
+    lookup?.close();
+    rivalries.replaceChildren();
+    const profile = localStorage.getItem(
+      "bite-blitz-player:" + name.value.trim().toLowerCase(),
+    );
+    if (!profile || invite || !hosting) return;
+    const ws = (lookup = connect());
+    ws.onopen = () => ws.send(JSON.stringify({ type: "history", profile }));
+    ws.onmessage = ({ data }) => {
+      if (ws !== lookup) return;
+      const { games } = JSON.parse(data);
+      if (!games?.length) return;
+      rivalries.append(make("b", "Resume a rivalry"));
+      for (const game of games) {
+        const button = make("button", "", {
+          type: "button",
+          className: "quiet",
+        });
+        button.append(
+          make("b", game.name + " · " + game.mine + " – " + game.theirs),
+          make(
+            "span",
+            route[game.stop].place +
+              (game.left ? " · " + Math.ceil(game.left) + "s left" : ""),
+          ),
+        );
+        button.onclick = () => {
+          if (!submit.disabled) send({ type: "create", rival: game.id });
+        };
+        rivalries.append(button);
+      }
+    };
+  };
+  name.oninput = list;
+  host.addEventListener("click", list);
+  guest.addEventListener("click", list);
+  list();
   close.onclick = () => dialog.close();
   dialog.onclose = () => {
+    lookup?.close();
     if (socket) socket.onmessage = socket.onclose = null;
     socket?.close();
     dialog.remove();
@@ -263,10 +313,11 @@ class Match {
     this.played = 0;
     this.sync();
   }
-  report(score: number, walkouts: number) {
+  report(score: number, walkouts: number, shift: Shift) {
     if (!this.running || this.state?.phase !== "playing") return;
     const line = JSON.stringify({
       type: "score",
+      shift,
       round: this.state.round,
       score,
       walkouts,
@@ -301,7 +352,7 @@ class Match {
       0.6,
     );
   }
-  // Leaving is the only option mid-match; the clock can't pause for one player.
+
   menu(open = true) {
     this.menuOpen = open;
     this.draw();
@@ -332,12 +383,17 @@ class Match {
         );
         return;
       }
+      if (this.tries && this.running && state.phase === "playing") {
+        this.running = false;
+      }
       this.tries = 0;
       this.state = state;
       this.deadline = performance.now() + state.left;
       this.sync();
     };
     ws.onclose = ({ code }) => {
+      if (this.state?.phase === "saved") return;
+      if (this.running) this.scene?.freeze();
       if (code === 4001) return this.stop("This match is open in another tab.");
       if (code === 4004 || ++this.tries > 20)
         return this.stop("This match has ended.");
@@ -376,7 +432,18 @@ class Match {
     if (this.running && (phase !== "playing" || round !== this.played)) {
       this.running = false;
       this.menuOpen = false;
-      scene.end();
+      if (phase === "paused" || phase === "away") {
+        const shift = scene.freeze();
+        this.send(
+          JSON.stringify({
+            type: "score",
+            round,
+            shift,
+            score: shift.score,
+            walkouts: shift.walkouts,
+          }),
+        );
+      } else scene.end();
     }
     // A diner that has already been played needs a fresh start for a rematch.
     if (
@@ -387,9 +454,10 @@ class Match {
       return scene.restart();
     if (phase === "playing" && !this.running) {
       this.running = true;
+      const fresh = this.played !== round;
       this.played = round;
       this.sent = "";
-      scene.begin(state.seed);
+      scene.begin(state.seed, state.shift, fresh);
     }
     this.draw();
   }
@@ -452,10 +520,73 @@ class Match {
       if (!this.menuOpen) return this.dialog.close();
       const stay = make("button", "Keep playing");
       stay.onclick = () => this.menu(false);
+      const pause = make("button", "Pause match");
+      pause.onclick = () =>
+        this.send(JSON.stringify({ type: "pause", round: state.round }));
       return this.fill(
-        "Leave the match?",
-        [make("p", "The clock is still running. Leaving gives up the win.")],
-        [stay, this.leaving()],
+        "Match menu",
+        [
+          make(
+            "p",
+            "Pause for both players to restart or save together. Leaving forfeits the round.",
+          ),
+        ],
+        [pause, stay, this.leaving()],
+      );
+    }
+    if (phase === "saved") {
+      sessionStorage.removeItem(KEY);
+      const home = make("button", "Back to menu");
+      home.onclick = () => location.replace("/");
+      return this.fill(
+        "Match saved",
+        [
+          make(
+            "p",
+            "Choose Challenge a Friend and invite your rival to finish this shift.",
+          ),
+        ],
+        [home],
+      );
+    }
+    if (phase === "away")
+      return this.fill(
+        "Match paused",
+        [
+          make(
+            "p",
+            "Waiting for your friend to reconnect. If they stay offline, we’ll save the shift for you both.",
+          ),
+        ],
+        [],
+      );
+    if (phase === "paused") {
+      const choices = {
+        resume: "Resume",
+        restart: "Restart shift",
+        save: "Save & quit",
+      };
+      const actions = Object.entries(choices).map(([choice, label]) => {
+        const b = make("button", label, { disabled: me.vote === choice });
+        b.onclick = () =>
+          this.send(
+            JSON.stringify({ type: "vote", choice, round: state.round }),
+          );
+        return b;
+      });
+      return this.fill(
+        "Match paused",
+        [
+          make(
+            "p",
+            rival.vote
+              ? rival.name + " chose “" + choices[rival.vote] + "”."
+              : me.vote
+                ? "Waiting for " + rival.name + " to choose."
+                : "Choose the same option to continue together.",
+          ),
+        ],
+        [...actions, this.leaving()],
       );
     }
     if (phase === "countdown") {
@@ -463,7 +594,7 @@ class Match {
       big.className = "count";
       return this.fill(
         `${me.name} vs ${rival.name}`,
-        [big, make("p", "Most money in three minutes wins.")],
+        [big, make("p", "Most money at the end of the shift wins.")],
         [],
       );
     }
@@ -585,6 +716,19 @@ class Match {
       `${me.name} vs ${rival.name}`,
       [
         standings,
+        ...(state.resuming
+          ? [
+              make(
+                "p",
+                "Saved shift · " +
+                  state.remaining +
+                  " seconds left · $" +
+                  me.score +
+                  " vs $" +
+                  rival.score,
+              ),
+            ]
+          : []),
         map,
         destination,
         make(

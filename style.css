@@ -329,3 +329,10 @@ dialog .more button {
 dialog:is(.tour, .switching) .more {
   display: none;
 }
+dialog.ended :is(#save-quit, #discard) {
+  display: none;
+}
+main dialog:not(.tour, .ended, .switching) {
+  width: min(96vw, 520px);
+  padding: 1.4em;
+}

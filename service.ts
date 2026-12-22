@@ -39,6 +39,9 @@ export class Service {
   hands: Ticket[] = [];
   plates = 0;
   moving = false;
+  // Save the destination until the errand commits. A restored shift can
+  // replay the unfinished walk without charging for the same dish twice.
+  pending?: number | "send" | "pickup" | "drop";
   // Guests waiting at the door, and how the scene leads one to a table.
   queue = () => 0;
   // True while the mic is on, so prompts name the words to say.
@@ -171,6 +174,7 @@ export class Service {
     this.render();
   }
   returned() {
+    this.pending = undefined;
     this.moving = false;
     this.render();
   }
@@ -196,11 +200,13 @@ export class Service {
     this.moving = true;
     this.button.disabled = true;
     this.message("");
+    if (i >= 0) this.pending = i;
     this.move(
       i,
       () => {
         this.moving = false;
         done();
+        if (!this.moving) this.pending = undefined;
         this.render();
       },
       pause,
@@ -224,6 +230,7 @@ export class Service {
   drop() {
     if (this.moving) return;
     if (!this.plates) return this.message("No dishes to drop");
+    this.pending = "drop";
     this.viaTub();
   }
   kitchen(intent: "send" | "pickup" | "auto" | "drop" = "auto") {
@@ -235,6 +242,7 @@ export class Service {
       intent !== "send" &&
       this.ready.length > 0 &&
       this.free + this.plates > 0;
+    if (send || pickup) this.pending = send ? "send" : "pickup";
     if (send)
       this.viaTub(() =>
         this.go(
@@ -325,7 +333,9 @@ export class Service {
       this.moving = true;
       this.button.disabled = true;
       this.message("");
+      this.pending = i;
       booth.bus(() => {
+        this.pending = undefined;
         this.plates++;
         this.render();
       });
@@ -335,7 +345,9 @@ export class Service {
     if (mine && phase === "waiting") {
       this.message("");
       this.moving = true;
+      this.pending = i;
       booth.serve(() => {
+        this.pending = undefined;
         this.hands = this.hands.filter((t) => t !== mine);
         this.render();
       });

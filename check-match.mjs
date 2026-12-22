@@ -139,6 +139,48 @@ try {
   assert.equal(await ann.innerText("#money"), "$0");
   console.log("winner and rematch passed");
 
+  // A restart needs matching votes and preserves the tour.
+  const pauseBoth = async () => {
+    await ann.click("#pause");
+    await ann.getByText("Pause match", { exact: true }).click();
+    await card(bo, "Match paused");
+  };
+  const vote = (page, name) =>
+    page
+      .locator("dialog.match")
+      .getByRole("button", { name, exact: true })
+      .click();
+  await pauseBoth();
+  await vote(ann, "Restart shift");
+  await vote(bo, "Resume");
+  await ann.getByText("Bo chose", { exact: false }).waitFor();
+  await vote(bo, "Restart shift");
+  await Promise.all([playing(ann), playing(bo)]);
+  await order(ann, table);
+  await step("Send to chef").click();
+  await step("Cooking").waitFor();
+  await pauseBoth();
+  await vote(ann, "Save & quit");
+  await vote(bo, "Save & quit");
+  for (const page of [ann, bo]) {
+    await card(page, "Match saved");
+    await vote(page, "Back to menu");
+    await page.waitForURL(home);
+  }
+  await bo.click("#challenge");
+  await bo.locator(".rivalries button").click();
+  await card(bo, "Invite a friend");
+  await ann.goto(home + "?match=" + (await bo.innerText(".big-code")));
+  await vote(ann, "Join match");
+  await bo.getByText(/Saved shift/).waitFor();
+  for (const page of [ann, bo]) await vote(page, "I’m ready");
+  await Promise.all([playing(ann), playing(bo)]);
+  await step("Cooking").waitFor();
+  await step("Pick up").waitFor();
+  console.log(
+    "shared restart, saved clock, rivalry list and kitchen recovery passed",
+  );
+
   // A reload keeps the seat; leaving hands over the win.
   await bo.reload();
   await playing(bo);

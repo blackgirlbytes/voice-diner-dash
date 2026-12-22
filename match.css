@@ -274,3 +274,48 @@ dialog.match .standings {
   color: #1e504c;
   overflow-wrap: anywhere;
 }
+dialog.match .receipt {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 18px 0;
+  padding: 15px 0;
+  border-block: 2px dashed #d6bb92;
+}
+.receipt img {
+  width: 44px;
+  aspect-ratio: 4/3;
+  border-radius: 4px;
+}
+.receipt b {
+  font: 28px "Lilita One";
+  color: #1e504c;
+}
+.receipt small {
+  font: 18px "Lilita One";
+  color: #a8261f;
+}
+dialog.save-card button {
+  width: 90%;
+  justify-content: center;
+}
+.rivalries:not(:empty) {
+  border-top: 2px dashed #d6bb92;
+  margin-top: 14px;
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+  max-height: 190px;
+  overflow: auto;
+}
+dialog.match .rivalries button {
+  display: grid;
+  height: auto;
+  padding: 10px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.rivalries span {
+  font-size: 15px;
+  color: #843135;
+}
