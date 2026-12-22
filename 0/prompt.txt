@@ -1,0 +1,1 @@
+Using fly-mcp tools, read-only: call get_fly_context, then list_sprites. Report organization, granted scopes and restrictions, and each sprite's name and its generation/version (Sprites 1 or 2) if the results show it. Do not create, change, wake or delete anything. Do not print tokens.
