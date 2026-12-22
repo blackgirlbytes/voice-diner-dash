@@ -1,0 +1,1 @@
+Instead of using an LLM like gpt astra..do you think it would be valuable to use a decision model like jev or clef..lets analyze..dont act just yet
