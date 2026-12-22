@@ -1,0 +1,1 @@
+This is the direction I want us to go in with PipeCat managing the different LLMs. Is this how the architecture is currently set up?
