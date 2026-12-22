@@ -36,6 +36,7 @@ type State = {
   players: Record<number, Entry & Side>;
 };
 type Scene = {
+  backdrop: (ctx: CanvasRenderingContext2D, image: HTMLImageElement) => void;
   begin: (seed: string, saved: Shift | undefined, fresh: boolean) => void;
   freeze: () => Shift;
   end: () => void;
@@ -279,6 +280,7 @@ class Match {
   private dialog = card();
   private view = make("button");
   private picture = make("img", "", { alt: "" });
+  private expanded = document.createElement("canvas");
   private who = make("b");
   private money = make("span");
   private film = document.createElement("canvas");
@@ -290,7 +292,16 @@ class Match {
     this.view.hidden = true;
     const bar = make("div");
     bar.append(this.who, this.money);
-    this.view.append(bar, this.picture);
+    this.view.append(bar, this.picture, this.expanded);
+    const paint = () => {
+      const { clientWidth: width, clientHeight: height } = this.expanded;
+      if (!width || !height || !this.picture.naturalWidth) return;
+      if (this.expanded.width !== width) this.expanded.width = width;
+      if (this.expanded.height !== height) this.expanded.height = height;
+      this.scene?.backdrop(this.expanded.getContext("2d")!, this.picture);
+    };
+    this.picture.onload = paint;
+    new ResizeObserver(paint).observe(this.expanded);
     this.view.onclick = () => this.split();
     document.body.append(this.view);
     this.dialog.oncancel = (event) => {

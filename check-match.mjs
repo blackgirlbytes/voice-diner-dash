@@ -108,6 +108,17 @@ try {
   await shot(bo, "playing");
   await bo.click("#rival");
   await bo.waitForTimeout(700);
+  await bo.waitForFunction(() => {
+    const panel = document.querySelector("#rival canvas");
+    if (!panel || panel.getBoundingClientRect().bottom !== innerHeight)
+      return false;
+    // The floor at the bottom should contain alternating light and dark tiles.
+    const row = panel
+      .getContext("2d")
+      .getImageData(0, panel.height - 20, 150, 1).data;
+    const green = row.filter((_, i) => i % 4 === 1);
+    return Math.max(...green) - Math.min(...green) > 25;
+  });
   await shot(bo, "split");
   const width = await bo.evaluate(
     () => document.querySelector("#rival img").naturalWidth,
@@ -119,6 +130,16 @@ try {
     ),
   );
   assert.ok(Math.abs(clocks[0] - clocks[1]) <= 1, "Clocks differ: " + clocks);
+  for (const width of [390, 1440, 1152]) {
+    await bo.setViewportSize({ width, height: 720 });
+    await bo.waitForFunction(() => {
+      const canvas = document.querySelector("#rival canvas");
+      return (
+        canvas.width === canvas.clientWidth &&
+        canvas.width === document.querySelector("#rival").clientWidth
+      );
+    });
+  }
   console.log("live view, scores and shared clock passed");
 
   await ann.waitForFunction(

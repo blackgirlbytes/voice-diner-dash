@@ -1049,6 +1049,52 @@ class Diner extends Phaser.Scene {
     this.events.once("create", () => {
       this.scene.pause();
       match!.attach({
+        backdrop: (ctx, image) => {
+          const { width, height } = ctx.canvas;
+          // Match the game camera, discarding only surplus wall or floor.
+          const zoom = Math.min(width / viewWidth, height / 900);
+          const sourceZoom = Math.min(
+            image.naturalWidth / viewWidth,
+            image.naturalHeight / 900,
+          );
+          const w = (image.naturalWidth * zoom) / sourceZoom;
+          const h = (image.naturalHeight * zoom) / sourceZoom;
+          ctx.drawImage(image, (width - w) / 2, 0, w, h);
+          if (h >= height) return;
+
+          // Continue the same checkerboard under the feed. Replace the old
+          // corner plant with one anchored to the bottom of this viewport.
+          ctx.save();
+          ctx.scale(zoom, zoom);
+          const right = width / zoom,
+            bottom = height / zoom;
+          const cut = h / zoom - 1;
+          ctx.beginPath();
+          ctx.rect(0, cut, right, bottom - cut);
+          // On a short source screen the plant can overlap table four.
+          const movePlant = cut > 1050;
+          if (movePlant) ctx.rect(right - 190, cut - 225, 190, 226);
+          ctx.clip();
+          const texture = (key: string) =>
+            this.textures.get(key).getSourceImage() as HTMLImageElement;
+          const tiles = ctx.createPattern(texture("floor"), "repeat")!;
+          tiles.setTransform(
+            new DOMMatrix().translate(right / 2 - viewCenter, 304).scale(0.5),
+          );
+          ctx.fillStyle = tiles;
+          ctx.fillRect(0, 0, right, bottom);
+          if (movePlant)
+            ctx.drawImage(
+              texture("plant"),
+              right - 24 - 130 * 1.23,
+              bottom - 52 - 160 * 1.23,
+              260 * 1.23,
+              320 * 1.23,
+            );
+          ctx.fillStyle = ctx.createPattern(texture("paper"), "repeat")!;
+          ctx.fillRect(0, 0, right, bottom);
+          ctx.restore();
+        },
         begin: (seed, saved, fresh) => {
           if (fresh) dice = new Phaser.Math.RandomDataGenerator([seed]);
           if (fresh) restoreShift(saved);

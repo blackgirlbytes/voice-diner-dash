@@ -174,7 +174,8 @@ dialog.match .count {
   border-radius: 0;
   box-shadow: none;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .split #rival[hidden] {
   display: none;
@@ -186,12 +187,14 @@ dialog.match .count {
   padding: 12px 16px;
   font-size: 22px;
 }
+#rival canvas,
 .split #rival img {
-  height: 100%;
+  display: none;
+}
+.split #rival canvas {
+  display: block;
+  min-width: 0;
   min-height: 0;
-  aspect-ratio: auto;
-  object-fit: contain;
-  background: #ecd6ab;
 }
 @media (max-width: 1100px) {
   .split.in-match :is(.hud, main > button) {
