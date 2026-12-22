@@ -1,0 +1,1 @@
+aura 2 is old. we should be using flex
