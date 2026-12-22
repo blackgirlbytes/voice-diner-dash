@@ -1,0 +1,3 @@
+i think i more wanted it to be more around that..that i first tried to prompt my game multiple steps like go seat this person, this person, this person..now go get the order from the guy with glasses and i noticed th results were inconcsistent..so then i asked this question..then we discovred this..then we uncovered a memory issue..heres how the memory issue happens..then we talk about how this is an issue in other voice agents..heres why blah blah..then solutioning..
+
+And we begin by explaining what Bite blitz is..its my take on diner dash..an old game i used to play but it features food from various cuisines
