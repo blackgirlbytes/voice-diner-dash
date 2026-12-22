@@ -1,0 +1,1 @@
+What do I want to say? Let's not make it read the foods out loud or the descriptions of the food, the history of the food out loud immediately. Let's wait until the user presses read aloud or something like that. We need to have that option. That way you don't just click into a state or a country and then it immediately starts reading it out loud.
