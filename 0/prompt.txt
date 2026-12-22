@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>b6cugyy7z</task-id>
+<tool-use-id>toolu_01Bspkw6PVe7Y1CDLsA4LqqW</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/9bb0b71e-7f94-4cab-b0d8-a04dc158b82c/tasks/b6cugyy7z.output</output-file>
+<status>failed</status>
+<summary>Background command "Start the 3D voice server with the OpenAI key" failed with exit code 143</summary>
+</task-notification>
