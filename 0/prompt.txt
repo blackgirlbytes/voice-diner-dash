@@ -1,0 +1,20 @@
+wait give me a diagram of what the architecture looks like..is it like this?
+
+
+<pasted_content id="2d2c">
+             🎙️ Player
+                  ↓
+          Deepgram Nova-3
+                  ↓
+              Pipecat
+                  ↓
+          Local shortcuts
+                  ↓
+              Jev 1.16
+             ↙        ↘
+       Confident     Uncertain
+           ↓             ↓
+      Game engine     GPT Astra
+                         ↓
+                    Game engine
+</pasted_content id="2d2c">
