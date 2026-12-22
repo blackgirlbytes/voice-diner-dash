@@ -1,0 +1,3 @@
+explain more ..this is linkedin social post
+
+One way to manage conversational memory in a voice agent is to use Pipecat’s LLMContext to retain conversation history across turns.
