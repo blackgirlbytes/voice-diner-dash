@@ -1,0 +1,18 @@
+i think not too wordy. 
+
+first sentence: voice agents struggle to something/something [something really clear for a newbie] when people change their minds. 
+
+Why does this happen? 
+
+one liner explanation
+
+here's an example
+
+shows the video.. we can make it be little voice bubbles of them saying something then changing their mind.
+
+then we saysomething that suggests it can be fixed with Pipecats LLM context 
+short explanation of what LLM context is..and a diagram of the thing communicating.
+
+maybe short code snippets that matter..in terminal style.
+
+Then we show the result..of changing mind with voice bubbles..working.
