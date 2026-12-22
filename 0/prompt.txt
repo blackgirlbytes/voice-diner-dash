@@ -1,0 +1,25 @@
+<bash-input>.venv/bin/python server/eval_claude/run_eval.py jev-1.16</bash-input><bash-stdout>2026-12-18 00:35:04.373 | INFO     | pipecat:&lt;module&gt;:54 - ᓚᘏᗢ Pipecat 1.18.0 (Python 3.12.16 (main, Nov 11 2026, 00:09:12) [Clang 23.1.3 ]) ᓚᘏᗢ
+......x...............................x.............xxxx..x....
+
+jev-1.16: 56/63 correct; model called on 49, right on 48
+
+tag               correct
+shortcut              6/6
+paraphrase            7/8
+speech                7/7
+guest_by_looks        7/7
+multi_action          6/6
+correction            5/6
+history               6/6
+negation              6/6
+impossible            2/7
+off_topic             4/4
+
+Model latency: median 88 ms, p95 113 ms
+  h07-paraphrase: "go ahead and show our next guest to table four" -&gt; [{'do': 'seat', 'table': 4, 'guest': 0}, {'do': 'take_order', 'table': 4, 'guest': 0}], expected [[{'do': 'seat', 'table': 4, 'guest': 21}]]
+  h39-correction: "actually seat her at table one" -&gt; [{'do': 'redirect', 'guest': 31, 'table': 1}], expected [[]]
+  h53-impossible: "seat the next guest" -&gt; [{'do': 'seat', 'table': 0, 'guest': 0}], expected [[]]
+  h54-impossible: "seat table one" -&gt; [{'do': 'seat', 'table': 1, 'guest': 0}], expected [[]]
+  h55-impossible: "pick up" -&gt; [{'do': 'pick_up', 'table': 0, 'guest': 0}], expected [[]]
+  h56-impossible: "serve table two" -&gt; [{'do': 'serve', 'table': 2, 'guest': 0}], expected [[]]
+  h59-impossible: "repeat table four" -&gt; [{'do': 'repeat', 'table': 4, 'guest': 0}], expected [[]]</bash-stdout><bash-stderr></bash-stderr>
