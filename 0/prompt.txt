@@ -1,0 +1,6 @@
+# Files pasted by the user:
+
+## "How many of you remember the game Diner Dash? I love that game, and I've been r…": /Users/rizelscarlett/.codex/attachments/59c43ef1-3a51-4e75-bee3-960b140fa99c/Pasted text.txt
+
+## My request:
+turn this into a blog post in markdown and the graphs we have..i want animations instead..and make it look more sophisticated.like dont change the flow but get rid of the blockiness..i want to appear as a principal engineer who is really thinking through things in that animation..keep it simple but the design should indicate sophistication
