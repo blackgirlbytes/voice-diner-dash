@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>buv02x7c8</task-id>
+<tool-use-id>toolu_01NqjWpwzQ7ub9qBmA3JKujT</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/7b9057ea-be5b-402c-9dcc-a5130192102b/tasks/buv02x7c8.output</output-file>
+<status>failed</status>
+<summary>Background command "Start the 2D voice server" failed with exit code 143</summary>
+</task-notification>
