@@ -1,0 +1,1 @@
+Sometimes the paragraphs break for no reason. I think that makes it look ugly generated. Let's combine sentences that are more naturally to be paragraphs instead of having so much new lines.
