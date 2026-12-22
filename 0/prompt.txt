@@ -1,0 +1,1 @@
+Give me the command for the OpenAI API key and the type safe API key.
