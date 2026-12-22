@@ -1,0 +1,5 @@
+<environment_context>
+  <current_date>2026-12-15</current_date>
+  <timezone>America/New_York</timezone>
+  <filesystem><workspace_roots><root>/Users/rizelscarlett/Documents/agent-experiments/voice-experiments/voice-diner-dash</root><root>/Users/rizelscarlett/.codex/visualizations/2026/12/16/01a27c46-5b66-7ba1-b067-1873b6528f2d</root></workspace_roots><permission_profile type="disabled"><file_system type="unrestricted" /></permission_profile></filesystem>
+</environment_context>
