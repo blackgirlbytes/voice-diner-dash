@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>b45px3ahx</task-id>
+<tool-use-id>toolu_01TE6pqZ67Ao7mKp9GYCWpcm</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/e5165a9a-e8d1-4330-9366-422022540769/tasks/b45px3ahx.output</output-file>
+<status>completed</status>
+<summary>Background command "Play a full three-minute match with voice over the internet" completed (exit code 0)</summary>
+</task-notification>
