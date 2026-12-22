@@ -1,0 +1,1 @@
+How does my voice determine who should be seated? Do I have to say certain keywords or does it just process all my words? And if it's certain keywords, why does it do that? Help me understand the architecture.
