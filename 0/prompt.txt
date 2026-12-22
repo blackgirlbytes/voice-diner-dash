@@ -1,0 +1,14 @@
+I'm still figuring out whether Bite Blitz is actually fun to play, but building it has been a pretty fun way to learn about the challenges of developing voice agents.
+
+
+
+I've also discovered two things:
+
+1. I'm definitely not a game developer lol.
+2. We're a lot more forgiving of text-based agents than we are of voice agents.
+
+When we're chatting with an AI agent, we don't necessarily mind waiting a few seconds for a response or repeating ourselves. But when we're speaking to one, we expect the conversation to flow as naturally as it would with another person.
+
+
+
+It's interesting how much engineering goes into making something that comes so naturally to us.
