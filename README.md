@@ -13,19 +13,40 @@ In another terminal run `npm run dev -- --host 127.0.0.1 --strictPort` and open 
 
 ## Playing
 
-Guests wait in line at the door. Tap an empty table and Rizel leads the next guest there and takes their order. Guests leave after eating, which frees the table. With the mic on, every guest waits 60 seconds before leaving. Take several orders if you like, then click **Send to chef** to hand in all tickets. The chef prepares one dish every three seconds. Click **Pick up** and tap the matching table to earn $25. A walkout cancels that customer's ticket, including a dish on the tray.
+Guests wait in line at the door. Tap an empty table and Rizel leads the next guest there. They read the menu for four to seven seconds, then a bouncing **Ready!** bubble and a bell show they want to order. Tap the table again to take the order. Take several orders if you like, then click **Send to chef** to hand in all tickets. The chef prepares one dish every five seconds. Rizel has two hands, each holding one dish or one table's dirty plates. Click **Pick up** to grab as many ready dishes as she has free hands, then tap the matching tables to earn $25 each. She stays where she finishes, so you can chain errands. Guests eat for eight seconds, then leave a dirty plate and a tip behind. The tip depends on their mood when served: $10 happy, $5 impatient, nothing when angry. Tap the table to bus it. Rizel collects the tip and holds the plates in a free hand. They go in the dish tub on her next kitchen trip, or click **Drop dishes**. The table can't seat anyone until it's cleared. Rizel pauses briefly at each stop. A walkout cancels that customer's ticket, including a dish on the tray.
 
-With voice enabled, try “Seat table one”, “Table one”, “Send to chef”, “Pick up”, and “Serve table one”. After pickup you can also say “Serve the pastrami” if it matches the dish. Patience starts with the first visit and continues until delivery is dispatched.
+With voice enabled, try “Seat table one”, “Table one” (once they're ready), “Send to chef”, “Pick up”, “Serve table one”, “Clear table one” and “Drop the dishes”. After pickup you can also say “Serve the pastrami” if it matches the dish. Patience starts with the first visit and continues until delivery is dispatched.
 
 While voice is enabled, microphone audio streams to the local Pipecat worker and Deepgram Nova-3. The browser suspends audio transmission during customer speech. Deepgram Flux Sienna (`flux-sienna-en`) reads the current restaurant’s orders. Click **Mic on** to disconnect. Pausing or ending the shift also disconnects. Re-enable voice after resuming.
 
+## Playing a friend
+
+Run `npm run match` in another terminal, then choose **Play a friend** on the world map. Start a match and share the four-character code or the invite link. The match begins when both players press **I'm ready**, lasts three minutes and goes to whoever makes the most money. Your friend's diner shows in the corner. Click it to compare both diners side by side.
+
+The match server (`server/match.py`) keeps the clock and decides the winner. Both players get the same guests and 75 seconds of patience, with or without voice. There's no pausing. A player who drops out has 20 seconds to return before losing, and a reload restarts their diner from $0. Matches don't earn stamps. Takings are reported by each browser, so this is for friends rather than prizes.
+
+Locally, both players need to be on this computer. The dev server listens on localhost only.
+
+## Running on Fly Sprites
+
+`mcp-bite-blitz` is the lobby. It serves the built game and runs matches (`server/lobby.py`). `mcp-bite-blitz-p1` to `-p4` are player Sprites running `server/voice.py`. Each player in a match gets one, so two matches fit at once. Solo players borrow a spare while their mic is on.
+
+- **No keys on any Sprite.** Fly connectors for Deepgram, OpenAI and TypeSafe add them. The connectors only accept Sprites named `mcp-bite-blitz*`.
+- **Only the lobby needs a public address.** The `bite-blitz-lobby-to-voice` service grant lets it reach the players' `voice` service.
+- **Voice is recorded, then sent.** The Deepgram connector can't stream, so setting `DEEPGRAM_BASE_URL` switches `voice.py` to `server/recorded.py`, which sends each phrase when it ends.
+
+To update the lobby, run `npm run build`, copy `dist` and `server` into `~/bite-blitz` on it, then run `sprite-env services restart http` there. For voice changes, update the four player Sprites and restart `voice`. Test a running lobby with `SITE=<address> npm run test:match`. The lobby needs `BITE_BLITZ_MATCH_SECONDS=32` for that test.
+
 ## Checks
+
+`npm run test:match` plays a short match between two browsers on its own ports.
+
 
 With the game running, use `npm test` for click controls and resizing. With both services running, use `npm run test:voice` for a live Deepgram test using synthesized microphone input. This uses billable API calls and needs macOS say, ffmpeg and Chrome. Run `npm run build` to check types and build the frontend.
 
 ## Patience
 
-The patience meter shows seconds left to send a delivery. Tables 1–4 wait 30, 36, 24 and 42 seconds respectively. The meters start with the shift, freeze on pause and clear when you dispatch a delivery. At zero the guest leaves without paying. A new guest arrives three seconds later. The shift summary counts walkouts.
+The patience meter shows seconds left to send a delivery. Tables 1–4 wait 40, 46, 34 and 52 seconds respectively, or 75 seconds with the mic on. The meters only drain while the guest is waiting on you, so they hold while guests read the menu. Taking the order gives back a quarter of the meter. The meters freeze on pause and clear when you dispatch a delivery. At zero the guest leaves without paying. A new guest arrives three seconds later. The shift summary counts walkouts.
 
 ## Switching views
 

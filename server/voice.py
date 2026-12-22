@@ -12,7 +12,7 @@ from websockets.exceptions import ConnectionClosed
 logger.remove()
 from pipecat.frames.frames import (
     InputAudioRawFrame, InterimTranscriptionFrame, TranscriptionFrame,
-    TTSAudioRawFrame, TTSSpeakFrame, TTSStoppedFrame,
+    TTSAudioRawFrame, TTSSpeakFrame, TTSStoppedFrame, VADUserStartedSpeakingFrame,
 )
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.worker import PipelineParams, PipelineWorker
@@ -23,8 +23,12 @@ from pipecat.workers.runner import WorkerRunner
 from decide import decider
 from waiter import Waiter, brain
 
-KEY = os.getenv("DEEPGRAM_API_KEY")
-if not KEY:
+KEY = os.getenv("DEEPGRAM_API_KEY", "")
+# On a Sprite, a Fly connector stands in for Deepgram and holds the key.
+CONNECTOR = os.getenv("DEEPGRAM_BASE_URL")
+HOST = os.getenv("BITE_BLITZ_VOICE_HOST", "127.0.0.1")
+PORT = int(os.getenv("BITE_BLITZ_VOICE_PORT", "8765"))
+if not KEY and not CONNECTOR:
     raise SystemExit("Export DEEPGRAM_API_KEY before starting the voice server.")
 RATE = 16000
 
@@ -46,6 +50,8 @@ class Browser(FrameProcessor):
             if isinstance(frame, (InterimTranscriptionFrame, TranscriptionFrame)):
                 final = isinstance(frame, TranscriptionFrame)
                 await self.socket.send(json.dumps({"type": "final" if final else "partial", "text": frame.text}))
+            elif isinstance(frame, VADUserStartedSpeakingFrame):
+                await self.socket.send('{"type":"partial","text":"Listening…"}')
             elif isinstance(frame, TTSAudioRawFrame):
                 await self.socket.send(frame.audio)
             elif isinstance(frame, TTSStoppedFrame):
@@ -58,6 +64,8 @@ class Browser(FrameProcessor):
 async def session(socket):
     # Only boost the four names currently on the menu.
     menu = socket.request.path.strip("/") or "0"
+    if menu == "wake":
+        return
     story = menu == "story"
     if not story and menu not in {str(i) for i in range(len(LEVELS))}:
         await socket.close(1008, "Unknown restaurant")
@@ -67,12 +75,18 @@ async def session(socket):
         waiter = None
         if not story:
             terms = [dish[0] for dish in LEVELS[int(menu)]["menu"]]
-            processors.append(DeepgramSTTService(api_key=KEY, settings=DeepgramSTTService.Settings(
-                model="nova-3", keyterm=terms, endpointing=350, interim_results=True, smart_format=True,
-            )))
+            if CONNECTOR:
+                from recorded import RecordedSTT, endpointing
+                processors += [endpointing(), RecordedSTT(
+                    base_url=CONNECTOR, api_key=KEY, session=http, terms=terms)]
+            else:
+                processors.append(DeepgramSTTService(api_key=KEY, settings=DeepgramSTTService.Settings(
+                    model="nova-3", keyterm=terms, endpointing=350, interim_results=True, smart_format=True,
+                )))
             waiter = Waiter(socket, LEVELS[int(menu)], brain(), decider())
             processors.append(waiter)
-        tts = DeepgramFluxHttpTTSService(api_key=KEY, aiohttp_session=http,
+        tts = DeepgramFluxHttpTTSService(api_key=KEY or "connector", aiohttp_session=http,
+            base_url=CONNECTOR or "https://api.deepgram.com",
             settings=DeepgramFluxHttpTTSService.Settings(
                 voice="flux-sienna-en", expressivity=1 if story else 0,
             ))
@@ -135,8 +149,10 @@ async def session(socket):
 
 async def main():
     origins = ["http://127.0.0.1:5173", "http://localhost:5173"]
-    async with serve(session, "127.0.0.1", 8765, origins=origins, max_size=16384):
-        print("Voice ready on 127.0.0.1:8765", flush=True)
+    if HOST != "127.0.0.1":
+        origins = None  # Only the lobby can reach a player's Sprite.
+    async with serve(session, HOST, PORT, origins=origins, max_size=16384):
+        print(f"Voice ready on {HOST}:{PORT}", flush=True)
         await asyncio.Future()
 
 

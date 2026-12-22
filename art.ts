@@ -359,8 +359,8 @@ export function person(
     (standing
       ? legs
       : i > 1
-      ? e(-18, 80, 15, 14, ink) + e(18, 80, 15, 14, ink)
-      : e(-18, 99, 14, 21, ink) + e(18, 99, 14, 21, ink)) +
+        ? e(-18, 80, 15, 14, ink) + e(18, 80, 15, 14, ink)
+        : e(-18, 99, 14, 21, ink) + e(18, 99, 14, 21, ink)) +
     (i > 1
       ? p("M-40 67Q-35 22 0 19Q35 22 40 67Q0 82 -40 67", shirt)
       : p("M-44 94Q-33 17 0 19Q33 17 44 94Q0 109 -44 94", shirt)) +
@@ -508,3 +508,34 @@ export const post =
   e(0, 50, 17, 6, "#b88a32") +
   r(-4, -42, 8, 92, gold, 3, 3) +
   e(0, -44, 8, 8, gold, 3);
+
+// A closed menu card the guest reads while deciding.
+export const menuCard =
+  r(-30, -40, 60, 80, red, 6, 4) +
+  r(-21, -30, 42, 60, cream, 3, 3) +
+  repeat(4, (i) => p(`M-13 ${-18 + i * 12}H13`, "none", 3)) +
+  e(0, -40, 10, 4, gold, 3);
+// Empty plate with crumbs and a sauce smear, left behind after eating.
+export const dirtyPlate =
+  e(0, 0, 50, 17, "#fffdf3") +
+  e(0, -2, 33, 10, "#efe3c6", 3) +
+  p("M-18 -4Q-4 -12 14 -2", "none", 6, "#c0623f") +
+  e(10, 3, 3, 2, "#8a5a3a", 0) +
+  e(-12, 5, 3, 2, "#8a5a3a", 0) +
+  e(22, -6, 2, 2, "#8a5a3a", 0) +
+  p("M30 -22L52 6M38 -24L58 2", "none", 4, "#9aa4a6");
+// Cash and coins left as a tip.
+export const tipCash =
+  r(-28, -12, 46, 24, "#7cc47f", 4, 3) +
+  e(-5, 0, 7, 7, "#5aa063", 2) +
+  e(22, 8, 13, 5, gold, 3) +
+  e(22, 2, 13, 5, gold, 3);
+// A wash tub of soapy water for bused dishes.
+export const dishTub =
+  shadow(0, 46, 70, 10) +
+  p("M-64 -6H64L54 44H-54Z", "#7fb6c4", 4) +
+  e(0, -6, 64, 12, "#cde9ef", 4) +
+  repeat(5, (i) => e(-38 + i * 19, -10 + (i % 2) * 4, 9, 7, "#ffffff", 2)) +
+  e(-20, -18, 30, 9, "#fffdf3", 3) +
+  e(18, -14, 26, 8, "#fffdf3", 3) +
+  shine(-46, 6, 30);

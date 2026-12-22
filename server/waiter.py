@@ -14,7 +14,7 @@ from pipecat.services.openai.llm import OpenAILLMService
 from decide import DECISION_DEADLINE
 
 MODEL = os.getenv("BITE_BLITZ_MODEL", "gpt-6.3-astra")
-ACTIONS = ["seat", "redirect", "take_order", "send_to_chef", "pick_up", "serve", "repeat"]
+ACTIONS = ["seat", "redirect", "take_order", "send_to_chef", "pick_up", "serve", "repeat", "clear", "drop_dishes"]
 SEAT_WORDS = {"seat", "sit", "seated", "host", "table", "number", "the", "next", "guest", "customer",
               "them", "at", "a", "please", "someone", "one", "in", "line", "first"}
 NUMBERS = {"one": 1, "won": 1, "two": 2, "to": 2, "too": 2, "three": 3,
@@ -39,15 +39,20 @@ def normalize(text):
 def quick(text):
     """Short, plain commands skip the model so they act at once."""
     words = normalize(text)
-    if not words or len(words) > 5:
+    if not words or len(words) > 10:
         return None
     if words in (["grab", "it"], ["say", "that"]):
         return [{"do": "pick_up" if words[0] == "grab" else "repeat", "table": 0, "guest": 0}]
     # Corrections, references and negations need the conversation.
     if set(words) & {"actually", "instead", "her", "him", "them", "that", "there", "same",
-                     "his", "their", "it", "no", "not", "don", "never", "stop", "cancel", "except"}:
+                     "his", "their", "it", "no", "not", "don", "dont", "never", "stop", "cancel", "except"}:
         return None
     joined = " ".join(words)
+    cleanup = busing(words, joined)
+    if cleanup is not None:
+        return cleanup
+    if len(words) > 5:
+        return None
     table = None
     seat = re.search(r"\b(seat|sit|seated|host)\b", joined)
     m = re.search(r"\btable (?:number )?(one|won|two|to|too|three|four|for|[1-4])\b", joined)
@@ -65,6 +70,8 @@ def quick(text):
         ("send_to_chef", r"\b(send|chef|kitchen)\b"),
         ("serve", r"\b(serve|deliver)\b"),
         ("repeat", r"\b(repeat|again)\b"),
+        ("clear", r"\b(clear|clean|bus|wipe)\b"),
+        ("drop_dishes", r"\b(wash|tub|sink|drop)\b"),
     ]
     found = [name for name, pattern in intents if re.search(pattern, joined)]
     if len(found) > 1:
@@ -72,12 +79,30 @@ def quick(text):
     if found and set(words) <= set(NUMBERS) | {
         "pick", "up", "pickup", "collect", "send", "chef", "kitchen", "serve", "deliver",
         "repeat", "again", "table", "number", "the", "please", "orders", "order", "food",
+        "clear", "clean", "bus", "wipe", "plates", "dishes", "off",
+        "wash", "tub", "sink", "drop", "in",
     }:
         return [{"do": found[0], "table": table or 0, "guest": 0}]
     # "Table two" on its own, or with a few filler words.
     if table and set(words) <= {"table", "number", "go", "to", "take", "the", "order", "at", "please"} | set(NUMBERS):
         return [{"do": "take_order", "table": table, "guest": 0}]
     return None
+
+
+def busing(words, joined):
+    """Clearing a table, however it's phrased: "clean up the table from the plates",
+    "bus table two", "pick up the plates". "Wash the dishes" means the tub."""
+    said = set(words)
+    if said & {"seat", "sit", "serve", "deliver", "order", "chef", "kitchen"}:
+        return None
+    plates = said & {"plate", "plates", "dish", "dishes", "mess"}
+    if said & {"wash", "tub", "sink", "drop"}:
+        return [{"do": "drop_dishes", "table": 0, "guest": 0}] if plates or len(words) <= 3 else None
+    if not (said & {"clean", "clear", "bus", "wipe", "tidy"}
+            or (plates and said & {"pick", "take", "grab", "collect", "get", "remove"})):
+        return None
+    m = re.search(r"\btable (?:number )?(one|won|two|to|too|three|four|for|[1-4])\b", joined)
+    return [{"do": "clear", "table": NUMBERS[m.group(1)] if m else 0, "guest": 0}]
 
 
 ACTION_SCHEMA = {
@@ -215,12 +240,17 @@ class Waiter(FrameProcessor):
             "Use history to resolve pronouns and corrections, but current state overrides history. "
             "Never replay old actions or execute a negated command. "
             f"Tables 1-4. Menu: {', '.join(self.menu)}. "
-            "seat leads a waiting guest to an empty table and takes the order. Use table 0 for first free. "
+            "seat leads a waiting guest to an empty table. Use table 0 for first free. "
+            "Seated guests read the menu, then status becomes ready to order. "
             "Use guest 0 for next in line, otherwise copy the stable id from line based on looks, place or secondsLeft. "
             "redirect changes only the current escort's destination; use their id and the new table. "
             "Never seat another guest as a correction. Seated guests cannot move. "
-            "take_order visits a table, send_to_chef sends all notes, pick_up collects next ready dish, "
-            "serve delivers carried food, repeat repeats a seated guest's order. Use their table and id. "
+            "take_order visits a table that is ready to order, send_to_chef sends all notes, "
+            "The waiter has two hands; each holds one dish or one table's dirty plates. "
+            "pick_up collects ready dishes into free hands, serve delivers one carried dish to its table, "
+            "repeat repeats a seated guest's order, clear buses a table guests left, taking plates and tip into a free hand, "
+            "drop_dishes empties plates into the wash tub (kitchen trips also do this). "
+            "Use their table and id. "
             "Use 0 for irrelevant fields. If ambiguous or impossible, return no actions and a short hint."
         )
 

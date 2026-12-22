@@ -1,3 +1,4 @@
+import { voiceSocket } from "./match";
 const recordings = new Map<string, AudioBuffer>();
 let cancel: () => void = () => {};
 export function stopReading() {
@@ -99,7 +100,7 @@ export function readStory(name: string, text: string) {
       document.getElementById("switch-mode")!.dataset.port === "5174"
         ? 8765
         : 8766;
-    const ws = (socket = new WebSocket("ws://127.0.0.1:" + port + "/story"));
+    const ws = (socket = voiceSocket("story", port));
     ws.binaryType = "arraybuffer";
     ws.onopen = () => ws.send(name);
     timeout = window.setTimeout(fallback, 12000);

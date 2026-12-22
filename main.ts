@@ -1,7 +1,8 @@
-import { Service } from "./service";
+import { Service, TUB, type Phase } from "./service";
 import { setupLevels, finish, goal, names, level } from "./levels";
 import { setupMode } from "./mode";
 import { Voice } from "./voice";
+import { match } from "./match";
 import Phaser from "phaser";
 import "./style.css";
 import {
@@ -24,6 +25,10 @@ import {
   doormat,
   hostStand,
   post,
+  menuCard,
+  dirtyPlate,
+  tipCash,
+  dishTub,
 } from "./art";
 const el = (id: string) => document.getElementById(id)!;
 const dialog = document.querySelector("dialog")!;
@@ -60,6 +65,10 @@ class Diner extends Phaser.Scene {
     add("hostStand", 150, 180, hostStand);
     add("post", 40, 110, post);
     add("question", 160, 140, bubble);
+    add("menu", 80, 100, menuCard);
+    add("dirty", 130, 70, dirtyPlate);
+    add("tip", 80, 50, tipCash);
+    add("tub", 150, 110, dishTub);
     foods.forEach((food, i) => {
       const kind = level.menu[i][1];
       const tall = ["shake", "juice", "skewer"].includes(kind);
@@ -197,12 +206,19 @@ class Diner extends Phaser.Scene {
     bob(chef, -2, 1050);
     const player = this.add.container(720, 559).setDepth(8);
     const server = pic("person0", 0, 0, 1.12);
-    const carried = pic("food0", 87, 4, 0.69).setVisible(false);
+    // Two hands: the tray on the right, a plate held in the left.
+    const leftTray = pic("tray", -74, 44, 0.7).setVisible(false);
+    const hands = [
+      pic("food0", 87, 4, 0.69).setVisible(false),
+      pic("food0", -74, 18, 0.58).setVisible(false),
+    ];
     player.add([
       this.add.ellipse(0, 130, 143, 32, 0x612735, 0.25),
+      leftTray,
+      hands[1],
       server,
       pic("tray", 87, 36, 0.95),
-      carried,
+      hands[0],
     ]);
     bob(server, -3, 840);
     let busy = false,
@@ -211,21 +227,29 @@ class Diner extends Phaser.Scene {
       started = false;
     let walkouts = 0;
     const counter = pic("food0", 950, 189, 0.7).setVisible(false);
+    const tubSpot: [number, number] = [520, 457];
     const service = new Service(
-      (i, done) => {
+      (i, done, pause) => {
         started = true;
         const side = i % 2 ? 1 : -1;
-        walk(
-          i < 0 ? 720 : 720 + side * 85,
-          i < 0 ? 457 : i < 2 ? 462 : 684,
-          done,
-        );
+        const [tx, ty] =
+          i === TUB
+            ? tubSpot
+            : i < 0
+              ? [720, 457]
+              : [720 + side * 85, i < 2 ? 462 : 684];
+        walk(tx, ty, () => linger(pause, done));
       },
-      (ready, held) => {
+      (ready, held = []) => {
         counter.setVisible(ready !== undefined);
         if (ready !== undefined) counter.setTexture("food" + ready);
-        if (!busy) carried.setVisible(held !== undefined);
-        if (held !== undefined) carried.setTexture("food" + held);
+        hands.forEach((hand, k) => {
+          const item = held[k];
+          hand.setVisible(item !== undefined);
+          if (item !== undefined)
+            hand.setTexture(item === "plates" ? "dirty" : "food" + item);
+        });
+        leftTray.setVisible(held.length > 1);
       },
     );
     this.time.addEvent({
@@ -253,7 +277,7 @@ class Diner extends Phaser.Scene {
       delay: 1000,
       loop: true,
       callback: () => {
-        if (!started) return;
+        if (!started || match) return;
         seconds--;
         clock();
         if (!seconds) {
@@ -261,6 +285,22 @@ class Diner extends Phaser.Scene {
         }
       },
     });
+    // In a match the server keeps the clock, and both players get the same guests.
+    let dice = Phaser.Math.RND;
+    if (match)
+      this.time.addEvent({
+        delay: 200,
+        loop: true,
+        callback: () => {
+          seconds = match!.seconds;
+          clock();
+          match!.report(score, walkouts);
+          match!.share(this.game.canvas);
+        },
+      });
+    // A beat at each stop: writing the order, handing over a ticket, lifting plates.
+    const linger = (ms: number, done: () => void) =>
+      reduce || !ms ? done() : this.time.delayedCall(ms, done);
     const walk = (x: number, y: number, done: () => void) => {
       if (Math.abs(x - player.x) > 1) player.setScale(x < player.x ? -1 : 1, 1);
       this.tweens.add({
@@ -269,13 +309,14 @@ class Diner extends Phaser.Scene {
         y,
         duration: reduce
           ? 0
-          : Phaser.Math.Distance.Between(player.x, player.y, x, y) * 1.65,
+          : Phaser.Math.Distance.Between(player.x, player.y, x, y) * 1.85,
         ease: "Sine.inOut",
         onComplete: done,
       });
     };
-    // Patience counts down from 60 seconds while the mic is on.
-    const patience = (base: number) => (voice.active ? 60 : base);
+    // Patience counts down from 75 seconds while the mic is on. Matches give
+    // everyone that long, so voice and touch players compete evenly.
+    const patience = (base: number) => (voice.active || match ? 75 : base);
     const drawMeter = (
       bar: Phaser.GameObjects.Graphics,
       count: Phaser.GameObjects.Text,
@@ -332,6 +373,14 @@ class Diner extends Phaser.Scene {
       .setBackgroundColor("#fff4d3")
       .setPadding(10, 6)
       .setDepth(1.2);
+
+    // Bused dishes go in the wash tub at the end of the counter.
+    pic("tub", 470, 318, 0.9).setDepth(1 + 318 / 10000);
+    label(470, 362, "Dishes", 17)
+      .setColor("#492630")
+      .setBackgroundColor("#fff4d3")
+      .setPadding(8, 3)
+      .setDepth(1.04);
 
     type Waiting = {
       id: number;
@@ -458,7 +507,7 @@ class Diner extends Phaser.Scene {
       loop: true,
       callback: () => {
         if (!started || !seconds) return;
-        if (++sinceArrival >= 8) {
+        if (++sinceArrival >= 11) {
           sinceArrival = 0;
           arrive();
         }
@@ -558,6 +607,10 @@ class Diner extends Phaser.Scene {
       });
     };
 
+    // How long guests spend on each part of the visit, in seconds.
+    const DECIDE = [4, 7],
+      EAT = 8;
+    const TIPS = { happy: 10, impatient: 5, angry: 0 };
     for (let i = 0; i < 4; i++) {
       const side = i % 2 ? 1 : -1,
         x = 720 + side * 407,
@@ -572,7 +625,14 @@ class Diner extends Phaser.Scene {
       const tableImage = pic("table" + i, x, y);
       label(x, y + 51, String(i + 1), 24);
       let order = i;
+      let phase: Phase = "empty";
+      let tip = 0;
+      let visitId = 0;
       const bubbleKey = side === 1 ? "right" : "order";
+      // The open menu sits in front of the guest while they decide.
+      const menu = pic("menu", guest.x - side * 46, guest.y + 8, 0.62)
+        .setAngle(side * -12)
+        .setVisible(false);
       const ask = pic("question", x, y - 114, 0.74).setVisible(false);
       const tag = label(x, y - 122, "Order?", 24)
         .setStroke("#492630", 6)
@@ -581,6 +641,7 @@ class Diner extends Phaser.Scene {
       const plate = pic("food" + order, x + side * 57, y, 0.66).setVisible(
         false,
       );
+      const cash = pic("tip", x - side * 44, y + 2, 0.7).setVisible(false);
       const hit = this.add
         .zone(x, y - 32, 440, 240)
         .setInteractive({ useHandCursor: true });
@@ -591,9 +652,11 @@ class Diner extends Phaser.Scene {
         .ellipse(x, y + 3, 278, 130)
         .setStrokeStyle(7, 0xffed56)
         .setVisible(false);
-      const base = [30, 36, 24, 42][i];
+      const base = [40, 46, 34, 52][i];
       let waited = 0;
       let delivering = false;
+      let mood = "happy";
+      let wave: Phaser.Tweens.Tween | undefined;
       const bar = this.add.graphics();
       const count = label(47, 0, "", 20).setColor("#492630");
       const meter = this.add
@@ -601,17 +664,27 @@ class Diner extends Phaser.Scene {
         .setScale(0.88)
         .setVisible(false);
       const drawPatience = () => {
-        const mood = drawMeter(bar, count, waited, patience(base));
+        mood = drawMeter(bar, count, waited, patience(base));
         guest.setTexture(mood === "happy" ? character : character + mood);
       };
-      // The guest leaves and the table is free for the next one in line.
+      const stopWave = () => {
+        wave?.stop();
+        wave = undefined;
+        ask.setY(y - 114);
+        tag.setY(y - 122);
+      };
+      // Everything that marks a guest at this table goes away.
       const clear = () => {
         service.occupants.delete(i);
-        guest.setVisible(false);
+        phase = "empty";
+        stopWave();
+        guest.setVisible(false).setAlpha(1);
+        menu.setVisible(false);
         ask.setVisible(false);
         tag.setVisible(false);
         meter.setVisible(false);
         plate.setVisible(false);
+        cash.setVisible(false);
         service.refresh();
       };
       seats.push({
@@ -620,23 +693,49 @@ class Diner extends Phaser.Scene {
         sit: (c) => {
           character = c;
           order = dishes++ % foods.length;
-          guest.setTexture(c).setVisible(true);
+          phase = "deciding";
+          guest.setTexture(c).setVisible(true).setAlpha(1);
+          menu.setVisible(true);
           tag
-            .setText("Order?")
+            .setText("…")
             .setY(y - 122)
-            .setFontSize(24)
+            .setFontSize(30)
             .setVisible(true);
-          ask.setTexture("question").setVisible(true);
           waited = 0;
           drawPatience();
           meter.setVisible(true);
+          const seated = ++visitId;
+          // They read the menu for a few seconds, then wave for the waiter.
+          this.time.delayedCall(
+            dice.between(DECIDE[0], DECIDE[1]) * 1000,
+            () => {
+              if (phase !== "deciding" || visitId !== seated) return;
+              phase = "ready";
+              menu.setVisible(false);
+              ask.setTexture("question").setVisible(true);
+              tag.setText("Ready!").setFontSize(24);
+              if (!reduce)
+                wave = this.tweens.add({
+                  targets: [ask, tag],
+                  y: "-=10",
+                  duration: 320,
+                  yoyo: true,
+                  repeat: -1,
+                  ease: "Sine.inOut",
+                });
+              ding();
+              service.raised(i);
+            },
+          );
         },
       });
       this.time.addEvent({
         delay: 1000,
         loop: true,
         callback: () => {
-          if (!started || !seconds || delivering || !ask.visible) return;
+          // Patience only drains while the guest is waiting on Rizel.
+          if (!started || !seconds || delivering) return;
+          if (phase !== "ready" && phase !== "waiting") return;
           waited++;
           if (waited < patience(base)) return drawPatience();
           walkouts++;
@@ -650,51 +749,104 @@ class Diner extends Phaser.Scene {
         },
       });
       hit.on("pointerdown", () => voice.tap(i));
+      const visit = (done: () => void) =>
+        walk(720 + side * 85, i < 2 ? 462 : y - 63, done);
+      // Rizel stays where she is, ready for the next errand.
+      const free = () => {
+        busy = false;
+        service.returned();
+      };
+      const earn = (amount: number, text: string, at: number) => {
+        score += amount;
+        el("money").innerText = "$" + score;
+        el("fill").style.width = Math.min(100, (score / goal) * 100) + "%";
+        const shown = label(x, y - at, text, 36).setStroke("#512932", 8);
+        this.tweens.add({
+          targets: shown,
+          y: "-=42",
+          alpha: 0,
+          delay: 550,
+          duration: 950,
+          onComplete: () => shown.destroy(),
+        });
+        if (match) match.report(score, walkouts);
+        else if (score >= goal) finish(score, walkouts, pause);
+      };
       voice.booths.push({
-        food: () => (ask.visible ? order : guest.visible ? -1 : -2),
+        phase: () => phase,
+        food: () => (phase === "empty" || phase === "dirty" ? -1 : order),
         select: (active) => halo.setVisible(active),
         reveal: () => {
+          phase = "waiting";
+          stopWave();
+          // Taking the order cheers them up a little.
+          waited = Math.max(0, waited - Math.round(patience(base) / 4));
+          drawPatience();
           ask.setTexture(bubbleKey + order);
           tag
             .setText(names[order])
             .setY(y - 71)
             .setFontSize(21);
         },
-        serve: () => {
-          if (busy || !ask.visible) return;
+        serve: (arrived) => {
+          if (busy || phase !== "waiting") return;
           started = busy = delivering = true;
-          meter.setVisible(false);
-
-          walk(720 + side * 85, i < 2 ? 462 : y - 63, () => {
+          visit(() => {
+            arrived();
+            meter.setVisible(false);
+            tip = TIPS[mood as keyof typeof TIPS];
             guest.setTexture(character);
             delivering = false;
-            carried.setVisible(false);
+            phase = "eating";
             ask.setVisible(false);
             tag.setVisible(false);
-            plate.setTexture("food" + order).setVisible(true);
-            score += 25;
-            if (score >= goal) finish(score, walkouts, pause);
-            el("money").innerText = "$" + score;
-            el("fill").style.width = Math.min(100, (score / goal) * 100) + "%";
-            const tip = label(x, y - 99, "+$25", 36).setStroke("#512932", 8);
+            plate
+              .setTexture("food" + order)
+              .setScale(0.33)
+              .setVisible(true);
+            earn(25, "+$25", 99);
             const love = pic("heart", guest.x, guest.y - 90);
             this.tweens.add({
-              targets: [tip, love],
+              targets: love,
               y: "-=42",
               alpha: 0,
               delay: 550,
               duration: 950,
-              onComplete: () => {
-                tip.destroy();
-                love.destroy();
-              },
+              onComplete: () => love.destroy(),
             });
-            this.time.delayedCall(6500, clear);
-            walk(720, 559, () => {
-              busy = false;
-              service.returned();
+            // When they finish, they leave their plate and a tip behind.
+            const eating = visitId;
+            this.time.delayedCall(EAT * 1000, () => {
+              if (phase !== "eating" || visitId !== eating) return;
+              phase = "dirty";
+              plate.setTexture("dirty").setScale(0.48);
+              cash.setVisible(tip > 0);
+              this.tweens.add({
+                targets: guest,
+                alpha: 0,
+                duration: reduce ? 0 : 400,
+                onComplete: () => guest.setVisible(false).setAlpha(1),
+              });
+              service.left(i);
             });
+            linger(250, free);
           });
+        },
+        bus: (arrived) => {
+          if (busy || phase !== "dirty") return;
+          started = busy = true;
+          // Plates and tip go into a free hand; the tub comes later.
+          visit(() =>
+            linger(600, () => {
+              plate.setVisible(false);
+              cash.setVisible(false);
+              if (tip) earn(tip, "+$" + tip + " tip", 70);
+              tip = 0;
+              phase = "empty";
+              arrived();
+              linger(150, free);
+            }),
+          );
         },
       });
     }
@@ -728,6 +880,31 @@ class Diner extends Phaser.Scene {
       this.scene.resume();
       this.scene.restart();
     };
+    if (!match) return;
+    el("pause").onclick = () => match!.menu();
+    el("pause").setAttribute("aria-label", "Leave match");
+    this.events.once("create", () => {
+      this.scene.pause();
+      match!.attach({
+        begin: (seed) => {
+          dice = new Phaser.Math.RandomDataGenerator([seed]);
+          started = true;
+          seconds = match!.seconds;
+          clock();
+          this.scene.resume();
+        },
+        end: () => {
+          voice.stop();
+          seconds = 0;
+          clock();
+          this.scene.pause();
+        },
+        restart: () => {
+          this.scene.resume();
+          this.scene.restart();
+        },
+      });
+    });
   }
 }
 document.fonts.load('28px "Lilita One"').then(
