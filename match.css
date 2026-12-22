@@ -28,13 +28,14 @@ dialog.match button:disabled {
   opacity: 0.6;
   cursor: default;
 }
+dialog.match button[aria-pressed="false"],
 dialog.match button.quiet {
   background: #fff4d9;
   color: #1e504c;
   border-color: #43312b;
   box-shadow: 0 0.14em 0 #43312b;
 }
-dialog.match :is(button, input):focus-visible {
+dialog.match :is(button, select, input):focus-visible {
   outline: 3px solid #c9302c;
   outline-offset: 2px;
 }
@@ -44,6 +45,10 @@ dialog.match label {
   margin: 12px 0;
   text-align: left;
 }
+dialog.match label[hidden] {
+  display: none;
+}
+dialog.match select,
 dialog.match input {
   width: 100%;
   padding: 9px 12px;
@@ -223,4 +228,49 @@ dialog.match .count {
 }
 .online :is(#switch-mode, .mast a) {
   display: none !important;
+}
+.match-modes {
+  display: flex;
+  gap: 8px;
+}
+dialog.match .match-modes button {
+  flex: 1;
+  font-size: clamp(14px, 4vw, 18px);
+  padding: 0 4px;
+  margin: 0;
+}
+dialog.match .note:empty {
+  display: none;
+}
+dialog.match label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tour-map {
+  background: #b9e2ef url(/tour.svg) center / contain no-repeat;
+  border: 2px solid #492630;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tour-map svg {
+  display: block;
+  width: 100%;
+}
+.destination {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.destination img {
+  width: 34px;
+  border-radius: 3px;
+}
+.destination b {
+  font: normal 28px/1 "Lilita One";
+}
+dialog.match .standings {
+  font: normal 18px/1.25 "Lilita One";
+  color: #1e504c;
+  overflow-wrap: anywhere;
 }

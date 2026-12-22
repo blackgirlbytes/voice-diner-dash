@@ -3,7 +3,6 @@ import stories from "./stories.json";
 import { drawDish } from "./dish-art";
 import { readStory, stopReading } from "./read-story";
 import { storefront } from "./storefront";
-import { challenge, invited } from "./match";
 
 type Stop = (typeof route)[number];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
@@ -54,7 +53,7 @@ atlas.innerHTML = `
 <header class="mast">
   <h1>Bite Blitz</h1>
   <p id="stamps">${count} of ${route.length} stamps</p>
-  <button id="challenge">Play a friend</button>
+  <button id="home">Main menu</button>
   <a href="${location.protocol}//${location.hostname}:${port}/">Play in ${port === "5174" ? "3D" : "2D"}</a>
 </header>
 <div id="board">
@@ -323,10 +322,7 @@ requestAnimationFrame(() =>
   requestAnimationFrame(() => atlas.classList.add("ready")),
 );
 el("start").onclick = openStory;
-const rally = () =>
-  challenge(route[chosen].name.toLowerCase(), route[chosen].place);
-el("challenge").onclick = rally;
-if (invited) rally();
+el("home").onclick = () => location.assign("/");
 el("back-map").onclick = () => intro.close();
 intro.onclose = stopReading;
 el("begin").onclick = () => {

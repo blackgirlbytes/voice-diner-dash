@@ -22,10 +22,14 @@
       <div class="voice">
         <button
           id="mic"
+          aria-labelledby="mic-label"
+          aria-describedby="mic-hint"
+          aria-keyshortcuts="Space"
           aria-pressed="false"
           title="Stream microphone audio to Deepgram"
         >
-          Enable voice
+          <span id="mic-label">Enable voice</span>
+          <small id="mic-hint">or hold <kbd>Space</kbd></small>
         </button>
         <output id="caption" aria-live="polite"></output>
       </div>
@@ -37,7 +41,7 @@
           </header>
           <nav id="chapters" aria-label="Regional chapters"></nav>
           <div id="list"></div>
-          <p id="hint"></p><a href="/" class="map-link">Open the world map</a>
+          <p id="hint"></p><a href="/?tour" class="map-link">Open the world map</a>
         </section>
         <div id="passport" aria-hidden="true"></div>
         <h1>Shift paused</h1>

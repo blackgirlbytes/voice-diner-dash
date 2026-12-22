@@ -9,6 +9,8 @@ import json
 import os
 import secrets
 import time
+import sqlite3
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from websockets.asyncio.server import serve
@@ -28,13 +30,23 @@ LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 # On Fly, each player gets one of these Sprites. Empty when running locally.
 PLAYERS = os.getenv("BITE_BLITZ_PLAYERS", "").split()
 
+chapters = json.loads((Path(__file__).resolve().parents[1] / "chapters.json").read_text())
+ROUTE = [name.lower() for stops in chapters.values() for name in stops]
+tours = sqlite3.connect(os.getenv("BITE_BLITZ_TOURS", str(Path.home() / ".bite-blitz-tours.sqlite3")))
+tours.execute("""CREATE TABLE IF NOT EXISTS tours (
+    pair TEXT PRIMARY KEY, completed INTEGER, wins0 INTEGER, wins1 INTEGER
+)""")
+
 rooms = {}
 free = list(PLAYERS)
 on_seat = None
 
 
 class Player:
-    def __init__(self, name):
+    def __init__(self, name, profile):
+        self.profile = profile
+        self.advance = False
+        self.wins = 0
         self.name = name
         self.token = secrets.token_urlsafe(16)
         self.socket = None
@@ -59,9 +71,9 @@ def full():
 
 
 class Room:
-    def __init__(self, code, level):
+    def __init__(self, code):
         self.code = code
-        self.level = level
+        self.stop = self.completed = 0
         self.players = {}
         self.phase = "waiting"
         self.until = 0
@@ -70,22 +82,52 @@ class Room:
         self.result = None
         self.touched = time.monotonic()
 
-    def add(self, name):
+    @property
+    def level(self):
+        return ROUTE[self.stop]
+
+    def pair(self):
+        return sorted(self.players.values(), key=lambda p: p.profile)
+
+    def add(self, name, profile):
         slot = 0 if 0 not in self.players else 1
-        self.players[slot] = Player(name)
-        if self.phase == "over":
-            self.phase, self.result = "waiting", None
-            for player in self.players.values():
-                player.ready = False
+        self.players[slot] = Player(name, profile)
+        if len(self.players) == 2:
+            first, second = self.pair()
+            self.key = json.dumps([first.profile, second.profile])
+            saved = tours.execute("SELECT completed, wins0, wins1 FROM tours WHERE pair=?", (self.key,)).fetchone()
+            self.completed, first.wins, second.wins = saved or (0, 0, 0)
+            self.stop = min(self.completed, len(ROUTE) - 1)
+            self.wait()
         return slot
+
+    def wait(self):
+        self.phase, self.result = "waiting", None
+        for player in self.players.values():
+            player.ready = player.advance = False
+            player.score = player.walkouts = 0
+
+    def choose(self, player, advance):
+        if len(self.players) != 2 or self.phase not in ("waiting", "over"):
+            return
+        if advance and (self.phase != "over" or self.stop + 1 >= len(ROUTE)):
+            return
+        player.ready, player.advance = True, advance
+        if all(p.ready and p.socket and p.advance == advance for p in self.players.values()):
+            if advance:
+                self.stop += 1
+                self.wait()
+            else:
+                self.start()
 
     def view(self, slot):
         left = max(0, self.until - time.monotonic()) if self.phase in ("countdown", "playing") else 0
         return json.dumps({
             "type": "state", "phase": self.phase, "you": slot, "code": self.code, "level": self.level,
+            "completed": self.completed, "stop": self.stop,
             "round": self.round, "seed": self.seed, "left": round(left * 1000), "result": self.result,
             "large": any(p.large for s, p in self.players.items() if s != slot),
-            "players": {s: {"name": p.name, "ready": p.ready, "here": p.socket is not None,
+            "players": {s: {"name": p.name, "ready": p.ready, "advance": p.advance, "wins": p.wins, "here": p.socket is not None,
                             "score": p.score, "walkouts": p.walkouts, "sprite": p.sprite}
                         for s, p in self.players.items()},
         })
@@ -108,6 +150,19 @@ class Room:
             winner = 1 - quitter
         else:
             winner = None if scores.get(0) == scores.get(1) else max(scores, key=scores.get)
+        if quitter is None:
+            self.completed = max(self.completed, self.stop + 1)
+            first, second = self.pair()
+            # A rematch counts as a win but never skips a restaurant.
+            with tours:
+                tours.execute("""INSERT INTO tours VALUES (?, ?, ?, ?)
+                    ON CONFLICT(pair) DO UPDATE SET
+                    completed=max(completed, excluded.completed),
+                    wins0=wins0+excluded.wins0, wins1=wins1+excluded.wins1""",
+                    (self.key, self.completed, self.players.get(winner) is first,
+                     self.players.get(winner) is second))
+                _, first.wins, second.wins = tours.execute(
+                    "SELECT completed, wins0, wins1 FROM tours WHERE pair=?", (self.key,)).fetchone()
         self.result = {
             "winner": winner, "quit": quitter is not None,
             "players": {s: {"name": p.name, "score": p.score, "walkouts": p.walkouts}
@@ -190,7 +245,7 @@ async def enter(socket):
                 continue
             while (code := "".join(secrets.choice(LETTERS) for _ in range(4))) in rooms:
                 pass
-            room = rooms[code] = Room(code, str(message.get("level", ""))[:40])
+            room = rooms[code] = Room(code)
         elif kind != "join":
             await socket.close(1008, "Invalid message")
             return None
@@ -203,7 +258,11 @@ async def enter(socket):
         elif len(room.players) > 1:
             await send(socket, '{"type":"error","text":"That match already has two players."}')
             continue
-        slot = room.add(clean(message.get("name")))
+        profile = str(message.get("profile", ""))[:64] or secrets.token_hex(16)
+        if any(p.profile == profile for p in room.players.values()):
+            await send(socket, '{"type":"error","text":"Use a different player name on this browser."}')
+            continue
+        slot = room.add(clean(message.get("name")), profile)
         await send(socket, json.dumps({
             "type": "joined", "code": code, "level": room.level, "token": room.players[slot].token,
         }))
@@ -240,10 +299,8 @@ async def session(socket):
             if kind == "score" and room.phase == "playing" and message.get("round") == room.round:
                 player.score = min(9999, max(0, int(message.get("score", 0))))
                 player.walkouts = min(999, max(0, int(message.get("walkouts", 0))))
-            elif kind == "ready" and room.phase in ("waiting", "over"):
-                player.ready = True
-                if len(room.players) == 2 and all(p.ready and p.socket for p in room.players.values()):
-                    room.start()
+            elif kind in ("ready", "next") and message.get("round") == room.round and message.get("level") == room.level:
+                room.choose(player, kind == "next")
             elif kind == "large":
                 player.large = bool(message.get("on"))
             elif kind == "leave":
@@ -258,8 +315,8 @@ async def session(socket):
     finally:
         if player.socket is socket:
             player.socket, player.gone, player.large = None, time.monotonic(), False
-            if room.phase == "waiting":
-                player.ready = False
+            if room.phase in ("waiting", "over"):
+                player.ready = player.advance = False
             await room.tell()
 
 

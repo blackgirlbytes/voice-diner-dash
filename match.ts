@@ -1,14 +1,24 @@
 /// <reference types="vite/client" />
 import "./match.css";
+import { route } from "./progress";
 // Two players, each in their own diner, racing for the most money.
 type Seat = { code: string; token: string };
-type Side = { ready: boolean; here: boolean; sprite: string | null };
+type Side = {
+  ready: boolean;
+  advance: boolean;
+  wins: number;
+  here: boolean;
+  sprite: string | null;
+};
 type Entry = { name: string; score: number; walkouts: number };
 type State = {
   phase: "waiting" | "countdown" | "playing" | "over";
   you: 0 | 1;
   code: string;
   round: number;
+  level: string;
+  stop: number;
+  completed: number;
   seed: string;
   left: number;
   large: boolean;
@@ -88,8 +98,7 @@ function card() {
   return dialog;
 }
 
-// The world map's way in: start a match here, or join one with a code.
-export function challenge(level: string, place: string) {
+export function challenge(invite = "") {
   const dialog = card();
   const name = make("input", "", {
     maxLength: 16,
@@ -99,7 +108,7 @@ export function challenge(level: string, place: string) {
   const code = make("input", "", {
     maxLength: 4,
     autocomplete: "off",
-    value: invited,
+    value: invite,
   });
   code.className = "code";
   const field = (text: string, input: HTMLInputElement) => {
@@ -110,20 +119,45 @@ export function challenge(level: string, place: string) {
   const note = make("p");
   note.className = "note";
   note.setAttribute("role", "status");
-  const create = make("button", "Start a match in " + place);
-  const join = make("button", "Join match", { type: "submit" });
-  const close = make("button", "Back to map", { type: "button" });
+  const host = make("button", "Create match", { type: "button" });
+  const guest = make("button", "Join with code", { type: "button" });
+  const submit = make("button", "", { type: "submit" });
+  const close = make("button", "Back to menu", { type: "button" });
   close.className = "quiet";
-  create.type = "button";
   const form = make("form");
-  form.append(field("Match code", code), join);
+  const entry = field("Match code", code);
+  form.append(field("Your name", name), entry, submit);
   dialog.append(
-    make("h2", invited ? "You’re invited" : "Play a friend"),
-    make("p", "Three minutes, two diners. The most money wins."),
-    field("Your name", name),
+    make("h2", invite ? "You’re invited" : "Challenge a Friend"),
+    make(
+      "p",
+      "Start in Brooklyn together. Finish each round to unlock the next stop.",
+    ),
   );
-  if (!invited) dialog.append(create, make("p", "or join your friend"));
-  dialog.append(form, note, close);
+  if (!invite) {
+    const modes = make("div");
+    modes.className = "match-modes";
+    modes.append(host, guest);
+    dialog.append(modes);
+  }
+  // An invited friend lands here first, so they can dress up here too.
+  const dress = make("button", "Change your look", { type: "button" });
+  dress.className = "quiet";
+  dress.onclick = () =>
+    void import("./customize").then(({ customize }) => customize("Save"));
+  dialog.append(form, note, dress, close);
+  let hosting = !invite;
+  const choose = (create: boolean) => {
+    hosting = create;
+    entry.hidden = create;
+    host.setAttribute("aria-pressed", String(create));
+    guest.setAttribute("aria-pressed", String(!create));
+    submit.textContent = create ? "Start a match" : "Join match";
+    note.textContent = "";
+  };
+  host.onclick = () => choose(true);
+  guest.onclick = () => choose(false);
+  choose(hosting);
 
   let socket: WebSocket | undefined;
   const send = (message: object) => {
@@ -133,15 +167,18 @@ export function challenge(level: string, place: string) {
       return name.focus();
     }
     localStorage.setItem("bite-blitz-name", who);
-    create.disabled = join.disabled = true;
+    host.disabled = guest.disabled = submit.disabled = true;
     note.textContent = "Connecting…";
-    const line = JSON.stringify({ ...message, name: who });
+    const key = "bite-blitz-player:" + who.toLowerCase();
+    const profile = localStorage.getItem(key) ?? crypto.randomUUID();
+    localStorage.setItem(key, profile);
+    const line = JSON.stringify({ ...message, name: who, profile });
     if (socket?.readyState === WebSocket.OPEN) return socket.send(line);
     const ws = (socket = connect());
     ws.onopen = () => ws.send(line);
     ws.onmessage = (event) => {
       const reply = JSON.parse(event.data);
-      create.disabled = join.disabled = false;
+      host.disabled = guest.disabled = submit.disabled = false;
       if (reply.type === "error") return (note.textContent = reply.text);
       if (reply.type !== "joined") return;
       sessionStorage.setItem(
@@ -154,13 +191,13 @@ export function challenge(level: string, place: string) {
       );
     };
     ws.onclose = () => {
-      create.disabled = join.disabled = false;
+      host.disabled = guest.disabled = submit.disabled = false;
       note.textContent = "Couldn’t reach the match server. Try again.";
     };
   };
-  create.onclick = () => send({ type: "create", level });
   form.onsubmit = (event) => {
     event.preventDefault();
+    if (hosting) return send({ type: "create" });
     if (code.value.trim().length !== 4) {
       note.textContent = "Match codes have four characters.";
       return code.focus();
@@ -169,13 +206,13 @@ export function challenge(level: string, place: string) {
   };
   close.onclick = () => dialog.close();
   dialog.onclose = () => {
-    if (socket) socket.onclose = null;
+    if (socket) socket.onmessage = socket.onclose = null;
     socket?.close();
     dialog.remove();
-    if (invited) history.replaceState(null, "", "/");
+    if (invite) history.replaceState(null, "", "/");
   };
   dialog.showModal();
-  (name.value ? (invited ? join : create) : name).focus();
+  (name.value ? submit : name).focus();
 }
 
 class Match {
@@ -288,6 +325,13 @@ class Match {
       if (typeof data !== "string") return this.show(data);
       const state = JSON.parse(data);
       if (state.type !== "state") return;
+      if (state.level !== params.get("level")) {
+        location.replace(
+          "/?" +
+            new URLSearchParams({ level: state.level, match: this.seat.code }),
+        );
+        return;
+      }
       this.tries = 0;
       this.state = state;
       this.deadline = performance.now() + state.left;
@@ -423,16 +467,24 @@ class Match {
         [],
       );
     }
+    const choose = (type: "ready" | "next") =>
+      this.send(
+        JSON.stringify({ type, level: state.level, round: state.round }),
+      );
     const go = make(
       "button",
-      me.ready
-        ? "Waiting for " + (rival?.name ?? "your friend")
-        : phase === "over"
-          ? "Rematch"
-          : "I’m ready",
-      { disabled: me.ready },
+      phase === "over" ? "Rematch" : me.ready ? "Waiting…" : "I’m ready",
+      {
+        disabled: me.ready && !me.advance,
+      },
     );
-    go.onclick = () => this.send('{"type":"ready"}');
+    go.onclick = () => choose("ready");
+    const stop = route[state.stop];
+    const next = route[state.stop + 1];
+    const standings = make("p");
+    standings.className = "standings";
+    if (rival)
+      standings.textContent = `Tour wins · ${players[0].name} ${players[0].wins} – ${players[1].wins} ${players[1].name}`;
     if (phase === "over" && result) {
       const title =
         result.winner === null
@@ -456,14 +508,37 @@ class Match {
           );
           table.append(row);
         });
-      const notes: Node[] = [table];
+      const notes: Node[] = [make("p", stop.place), table];
+      const actions: HTMLElement[] = [];
       if (result.quit) notes.push(make("p", "Your opponent left the match."));
       else if (!rival) notes.push(make("p", "Your opponent has gone home."));
-      else if (rival.ready && !me.ready)
-        notes.push(make("p", rival.name + " wants a rematch."));
+      else {
+        notes.push(
+          standings,
+          make("p", next ? next.place + " unlocked!" : "World tour complete!"),
+        );
+        if (next) {
+          const advance = make("button", "Next stop", { disabled: me.advance });
+          advance.onclick = () => choose("next");
+          actions.push(advance);
+        }
+        actions.push(go);
+        if (rival.ready)
+          notes.push(
+            make(
+              "p",
+              rival.name +
+                (rival.advance
+                  ? " wants to go to " + next.place + "."
+                  : " wants a rematch."),
+            ),
+          );
+        else if (me.ready)
+          notes.push(make("p", "Waiting for " + rival.name + " to choose."));
+      }
       return this.fill(title, notes, [
-        ...(rival ? [go] : []),
-        this.leaving(rival ? "Leave match" : "Back to map"),
+        ...actions,
+        this.leaving(rival ? "Leave match" : "Back to menu"),
       ]);
     }
     if (!rival) {
@@ -485,9 +560,45 @@ class Match {
         [copy, this.leaving()],
       );
     }
+    const map = make("div");
+    map.className = "tour-map";
+    const pins = route
+      .slice(0, state.stop + 1)
+      .map(({ point: [lon, lat] }) => [(lon + 180) * 3, (84 - lat) * 3]);
+    const [x, y] = pins[state.stop];
+    map.innerHTML = `<svg viewBox="0 0 1080 450" aria-hidden="true">
+      <polyline points="${pins.join(" ")}" fill="none" stroke="#ca3436" stroke-width="6" stroke-dasharray="10 6"/>
+      <g transform="translate(${x} ${y})">
+        <path d="M0 0 Q-40 -38 -40 -60 A40 40 0 1 1 40 -60 Q40 -38 0 0" fill="#ca3436" stroke="#492630" stroke-width="6"/>
+        <circle cy="-60" r="15" fill="#fff4d3"/>
+      </g></svg>`;
+    const destination = make("div");
+    destination.className = "destination";
+    destination.append(
+      make("img", "", {
+        src: "/flags/" + stop.flag + ".svg",
+        alt: stop.country,
+      }),
+      make("b", stop.place),
+    );
     this.fill(
       `${me.name} vs ${rival.name}`,
       [
+        standings,
+        map,
+        destination,
+        make(
+          "p",
+          `Stop ${state.stop + 1} of ${route.length} · ${stop.restaurant}`,
+        ),
+        make(
+          "p",
+          next
+            ? state.completed > state.stop
+              ? next.place + " unlocked"
+              : "Finish this round to unlock " + next.place + "."
+            : "Last stop on your tour!",
+        ),
         make(
           "p",
           rival.ready

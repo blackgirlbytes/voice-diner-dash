@@ -3,6 +3,7 @@ import { setupLevels, finish, goal, names, level } from "./levels";
 import { setupMode } from "./mode";
 import { Voice } from "./voice";
 import { match } from "./match";
+import { load as loadLook, server as waiter } from "./look";
 import Phaser from "phaser";
 import "./style.css";
 import {
@@ -52,7 +53,8 @@ class Diner extends Phaser.Scene {
     add("seat", 490, 240, booth);
     for (let i = 0; i < 4; i++) add("table" + i, 270, 170, table(i));
     add("tray", 120, 36, tray);
-    for (let i = 0; i < 6; i++) add("person" + i, 180, 280, person(i));
+    add("server", 180, 280, waiter(loadLook()));
+    for (let i = 1; i < 6; i++) add("person" + i, 180, 280, person(i));
     for (let i = 2; i < 6; i++) {
       for (const mood of ["impatient", "angry"] as const)
         add("person" + i + mood, 180, 280, person(i, mood));
@@ -205,7 +207,7 @@ class Diner extends Phaser.Scene {
     chef.setCrop(0, 0, 360, 335);
     bob(chef, -2, 1050);
     const player = this.add.container(720, 559).setDepth(8);
-    const server = pic("person0", 0, 0, 1.12);
+    const server = pic("server", 0, 0, 1.12);
     // Two hands: the tray on the right, a plate held in the left.
     const leftTray = pic("tray", -74, 44, 0.7).setVisible(false);
     const hands = [
@@ -264,7 +266,7 @@ class Diner extends Phaser.Scene {
       },
     });
     const voice = new Voice(() => busy, service);
-    this.events.once("shutdown", () => voice.stop());
+    this.events.once("shutdown", () => voice.destroy());
     const clock = () => {
       el("time").innerText =
         Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
@@ -454,7 +456,8 @@ class Diner extends Phaser.Scene {
     // A soft two-note bell when someone walks in, so voice players hear it.
     let bell: AudioContext | undefined;
     const ding = () => {
-      if (!voice.active) return;
+      if (!voice.active || localStorage.getItem("bite-blitz-bell") === "off")
+        return;
       bell ??= new AudioContext();
       [880, 660].forEach((hz, k) => {
         const tone = bell!.createOscillator(),

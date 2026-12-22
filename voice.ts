@@ -2,6 +2,7 @@ import { Service } from "./service";
 import { names, index } from "./levels";
 import { voiceSocket } from "./match";
 const mic = document.querySelector<HTMLButtonElement>("#mic")!;
+const micLabel = document.querySelector<HTMLElement>("#mic-label")!;
 const caption = document.querySelector<HTMLElement>("#caption")!;
 const rate = 16000;
 const normalize = (s: string) =>
@@ -74,6 +75,11 @@ export class Voice {
   private socket?: WebSocket;
   private context?: AudioContext;
   private stream?: MediaStream;
+  private capture?: AudioWorkletNode;
+  private input?: "space" | "click";
+  private request = 0;
+  private pending: Int16Array[] = [];
+  private readonly controls = new AbortController();
   private selected = -1;
   private speaking = false;
   private ready = false;
@@ -89,13 +95,85 @@ export class Voice {
   private until = 0;
   // Guests wait longer while the mic is on.
   get active() {
-    return this.ready;
+    return this.ready && !!this.capture;
   }
   constructor(
     private busy: () => boolean,
     private service: Service,
   ) {
-    mic.onclick = () => (this.context ? this.stop() : this.start());
+    const options = { signal: this.controls.signal };
+    mic.addEventListener(
+      "click",
+      () => (this.input ? this.stop() : this.start("click")),
+      options,
+    );
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          event.code !== "Space" ||
+          event.defaultPrevented ||
+          event.isComposing ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey ||
+          document.querySelector("dialog[open]") ||
+          (event.target instanceof HTMLElement &&
+            (event.target.isContentEditable ||
+              event.target.closest(
+                "input, textarea, select, a, button:not(#mic):focus-visible",
+              )))
+        )
+          return;
+        event.preventDefault();
+        if (!event.repeat && !this.input) void this.start("space");
+      },
+      options,
+    );
+    const release = () => {
+      if (this.input !== "space") return;
+      if (!this.capture) return this.stop();
+      this.releaseMic();
+      // Let speech detection finish the phrase without capturing any more audio.
+      for (let i = 0; i < 3; i++) this.sendAudio(new Int16Array(rate / 4));
+    };
+    window.addEventListener(
+      "keyup",
+      (event) => {
+        if (event.code === "Space") release();
+      },
+      options,
+    );
+    window.addEventListener("blur", release, options);
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.hidden) release();
+      },
+      options,
+    );
+  }
+  destroy() {
+    this.controls.abort();
+    this.stop();
+  }
+  private sendAudio(data: Int16Array) {
+    if (!this.ready) this.pending.push(data);
+    else if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(data);
+  }
+  private releaseMic() {
+    this.request++;
+    this.input = undefined;
+    this.capture?.disconnect();
+    this.capture?.port.close();
+    this.capture = undefined;
+    this.stream?.getTracks().forEach((track) => track.stop());
+    this.stream = undefined;
+    mic.removeAttribute("aria-busy");
+    mic.setAttribute("aria-pressed", "false");
+    micLabel.textContent = "Enable voice";
+    this.service.refresh();
   }
   private message(text: string) {
     caption.textContent = text;
@@ -245,22 +323,23 @@ export class Voice {
     this.lastState = "";
     this.socket?.close();
     this.socket = undefined;
-    this.stream?.getTracks().forEach((track) => track.stop());
-    this.stream = undefined;
+    this.pending = [];
     void this.context?.close();
     this.context = undefined;
     this.speaking = this.ready = false;
-    this.service.refresh();
-    mic.setAttribute("aria-pressed", "false");
-    mic.textContent = "Enable voice";
+    this.releaseMic();
     this.message(message);
   }
-  private async start() {
-    const ctx = (this.context = new AudioContext({ sampleRate: rate }));
-    mic.textContent = "Cancel";
+  private async start(input: "space" | "click") {
+    this.input = input;
+    const request = ++this.request;
+    micLabel.textContent = "Cancel";
+    mic.setAttribute("aria-busy", "true");
     this.message("Allow microphone access");
     try {
+      const ctx = (this.context ??= new AudioContext({ sampleRate: rate }));
       await ctx.resume();
+      if (request !== this.request) return;
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -268,40 +347,42 @@ export class Voice {
           channelCount: 1,
         },
       });
-      if (ctx !== this.context) {
+      if (request !== this.request) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
       this.stream = stream;
       stream.getAudioTracks()[0].onended = () => {
-        if (ctx === this.context) this.stop("Microphone disconnected");
+        if (request === this.request) this.stop("Microphone disconnected");
       };
-      this.message("Connecting…");
-      await ctx.audioWorklet.addModule("/microphone.js");
-      if (ctx !== this.context) return;
+      if (!this.socket) await ctx.audioWorklet.addModule("/microphone.js");
+      if (request !== this.request) return;
       const capture = new AudioWorkletNode(ctx, "microphone");
       ctx
         .createMediaStreamSource(stream)
         .connect(capture)
         .connect(ctx.destination);
-      const socket = (this.socket = voiceSocket(
-        String(index),
-        8765,
-      ));
+      this.capture = capture;
+      capture.port.onmessage = ({ data }) => {
+        if (capture === this.capture && !this.speaking) this.sendAudio(data);
+      };
+      micLabel.textContent = "Mic on";
+      mic.removeAttribute("aria-busy");
+      mic.setAttribute("aria-pressed", "true");
+      this.message(
+        this.ready ? "Say “Seat table one” or tap a table" : "Connecting…",
+      );
+      if (this.socket) {
+        this.service.refresh();
+        return;
+      }
+      const socket = (this.socket = voiceSocket(String(index), 8765));
       socket.binaryType = "arraybuffer";
       this.timer = window.setTimeout(
         () => this.stop("Voice connection timed out"),
         // A sleeping Sprite can take a while to wake.
         30000,
       );
-      capture.port.onmessage = ({ data }) => {
-        if (
-          this.ready &&
-          !this.speaking &&
-          socket.readyState === WebSocket.OPEN
-        )
-          socket.send(data);
-      };
       socket.onclose = () => {
         if (socket === this.socket)
           this.stop("Voice unavailable · Check the server");
@@ -335,9 +416,9 @@ export class Voice {
             this.report();
             this.reporter = window.setInterval(() => this.report(), 700);
           }
-          mic.textContent = "Mic on";
-          mic.setAttribute("aria-pressed", "true");
-          this.message("Say “Seat table one” or tap a table");
+          for (const chunk of this.pending) this.sendAudio(chunk);
+          this.pending = [];
+          this.message(this.input ? "Say “Seat table one” or tap a table" : "");
           this.service.refresh();
         } else if (type === "done") {
           clearTimeout(this.timer);
@@ -376,7 +457,7 @@ export class Voice {
         }
       };
     } catch {
-      if (this.context === ctx) this.stop("Check microphone permission");
+      if (request === this.request) this.stop("Check microphone permission");
     }
   }
   depart(index: number) {
@@ -399,7 +480,7 @@ export class Voice {
             " · " +
             names[food],
         );
-        if (!this.ready || this.speaking) return;
+        if (!this.active || this.speaking) return;
         this.focus(index);
         this.speaking = true;
         this.until = 0;

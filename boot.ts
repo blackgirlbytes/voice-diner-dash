@@ -2,12 +2,15 @@ import "./style.css";
 import "./tour.css";
 import { route, available } from "./progress";
 import { inMatch, invited } from "./match";
-const requested = new URLSearchParams(location.search).get("level");
+const params = new URLSearchParams(location.search);
+const requested = params.get("level");
 const stop = route.find((l) => l.name.toLowerCase() === requested);
-if (stop && (inMatch || available(stop.id))) {
+if (stop && (inMatch || (!invited && available(stop.id)))) {
   document.querySelector("main")!.hidden = false;
   void import("./main");
-} else {
-  if (requested && !invited) history.replaceState(null, "", "/");
+} else if (!invited && (requested || params.has("tour"))) {
+  if (requested) history.replaceState(null, "", "/?tour");
   void import("./tour");
+} else {
+  void import("./title");
 }

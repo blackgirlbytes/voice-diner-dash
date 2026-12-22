@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { order } from "./check-service.mjs";
 const env = {
   ...process.env,
+  BITE_BLITZ_TOURS: ":memory:",
   BITE_BLITZ_MATCH_PORT: "8777",
   BITE_BLITZ_MATCH_SECONDS: "32",
 };
@@ -54,8 +55,10 @@ try {
     );
 
   await ann.goto(home);
-  await shot(ann, "map");
+  await shot(ann, "title");
   await ann.click("#challenge");
+  await ann.getByText("Marcus", { exact: true }).click();
+  await ann.getByText("Let’s go").click();
   await ann.getByLabel("Your name").fill("Ann <b>");
   await shot(ann, "challenge");
   await ann.getByRole("button", { name: /Start a match/ }).click();
@@ -67,6 +70,8 @@ try {
   // A wrong code explains itself; the invite link then works.
   await bo.goto(home);
   await bo.click("#challenge");
+  await bo.getByText("Let’s go").click();
+  await bo.getByText("Join with code").click();
   await bo.getByLabel("Your name").fill("Bo");
   await bo.getByLabel("Match code").fill("0000");
   await bo.getByRole("button", { name: "Join match" }).click();
@@ -74,6 +79,11 @@ try {
   await bo.goto(home + "?match=" + code);
   await bo.getByRole("button", { name: "Join match" }).click();
   await card(bo, "Bo vs Ann <b>");
+  for (const page of [ann, bo]) {
+    await page.locator(".destination", { hasText: "Brooklyn" }).waitFor();
+    await page.locator(".tour-map").waitFor();
+  }
+  await shot(ann, "shared-map");
   console.log("create, wrong code and invite link passed");
 
   await ann.getByRole("button", { name: "I’m ready" }).click();
@@ -119,6 +129,9 @@ try {
   await Promise.all([card(ann, "Ann <b> wins!"), card(bo, "Ann <b> wins!")]);
   assert.equal(await bo.innerText("#time"), "0:00");
   await shot(bo, "over");
+  await ann.getByText("Montréal unlocked!").waitFor();
+  await bo.locator(".standings", { hasText: "1 – 0" }).waitFor();
+  await ann.getByRole("button", { name: "Next stop" }).click();
   await bo.getByRole("button", { name: "Rematch" }).click();
   await ann.getByText("Bo wants a rematch").waitFor();
   await ann.getByRole("button", { name: "Rematch" }).click();
@@ -139,6 +152,22 @@ try {
     0,
   );
   console.log("reload and leaving passed");
+
+  // The pair's unlocked stop follows them even if they switch hosts.
+  await bo.waitForURL(home);
+  await ann.getByRole("button", { name: "Back to menu" }).click();
+  await ann.waitForURL(home);
+  await bo.click("#challenge");
+  await bo.getByRole("button", { name: "Start a match" }).click();
+  await card(bo, "Invite a friend");
+  await ann.goto(home + "?match=" + (await bo.innerText(".big-code")));
+  await ann.getByRole("button", { name: "Join match" }).click();
+  for (const page of [ann, bo]) {
+    await page.locator(".destination", { hasText: "Montréal" }).waitFor();
+    await page.locator(".standings", { hasText: "0 – 1" }).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("level"), "canadian");
+  }
+  console.log("saved stop and wins with reversed hosts passed");
 } finally {
   await browser?.close();
   children.forEach((c) => c.kill());

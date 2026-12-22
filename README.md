@@ -19,9 +19,15 @@ With voice enabled, try “Seat table one”, “Table one” (once they're read
 
 While voice is enabled, microphone audio streams to the local Pipecat worker and Deepgram Nova-3. The browser suspends audio transmission during customer speech. Deepgram Flux Sienna (`flux-sienna-en`) reads the current restaurant’s orders. Click **Mic on** to disconnect. Pausing or ending the shift also disconnects. Re-enable voice after resuming.
 
+## Your character
+
+Before your first game you pick one of eight named characters, then change their face, hair, clothes and extras. The browser remembers it, and an opponent sees it in the live view of your diner. **Change your look** on the title screen or the invite card brings the choices back. `look.ts` holds every option and how it's drawn.
+
 ## Playing a friend
 
-Run `npm run match` in another terminal, then choose **Play a friend** on the world map. Start a match and share the four-character code or the invite link. The match begins when both players press **I'm ready**, lasts three minutes and goes to whoever makes the most money. Your friend's diner shows in the corner. Click it to compare both diners side by side.
+Run `npm run match` in another terminal and choose **Challenge a Friend** on the title screen. Create a match and share the four-character code or invite link. Each new pair starts in Brooklyn. Both players see the same tour map. The match begins when both players press **I'm ready**, lasts three minutes and goes to whoever makes the most money. Your friend's diner shows in the corner. Click it to compare both diners side by side.
+
+Finishing a round together unlocks the next restaurant, even on a tie. Both players choose **Next stop** to advance or **Rematch** to play again. Each completed win counts toward your rivalry score. Leaving early forfeits the round without changing the saved tour. To resume together, use the same names and browser profiles on the same site. Either player can host. Clearing browser storage starts a new identity. The server saves each pair’s progress in `~/.bite-blitz-tours.sqlite3` by default. Set `BITE_BLITZ_TOURS` to choose a different database path.
 
 The match server (`server/match.py`) keeps the clock and decides the winner. Both players get the same guests and 75 seconds of patience, with or without voice. There's no pausing. A player who drops out has 20 seconds to return before losing, and a reload restarts their diner from $0. Matches don't earn stamps. Takings are reported by each browser, so this is for friends rather than prizes.
 
@@ -35,7 +41,7 @@ Locally, both players need to be on this computer. The dev server listens on loc
 - **Only the lobby needs a public address.** The `bite-blitz-lobby-to-voice` service grant lets it reach the players' `voice` service.
 - **Voice is recorded, then sent.** The Deepgram connector can't stream, so setting `DEEPGRAM_BASE_URL` switches `voice.py` to `server/recorded.py`, which sends each phrase when it ends.
 
-To update the lobby, run `npm run build`, copy `dist` and `server` into `~/bite-blitz` on it, then run `sprite-env services restart http` there. For voice changes, update the four player Sprites and restart `voice`. Test a running lobby with `SITE=<address> npm run test:match`. The lobby needs `BITE_BLITZ_MATCH_SECONDS=32` for that test.
+To update the lobby, run `npm run build`, copy `dist`, `server` and `chapters.json` into `~/bite-blitz` on it, then run `sprite-env services restart http` there. For voice changes, update the four player Sprites and restart `voice`. Test a running lobby with `SITE=<address> npm run test:match`. The lobby needs `BITE_BLITZ_MATCH_SECONDS=32` for that test.
 
 ## Checks
 
