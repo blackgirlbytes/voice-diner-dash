@@ -1,0 +1,1 @@
+this isnt using an LLM yet..correct. I think we should probably incorporate that ..and then also figure out customer personalities..i think that might make this easier cuz The voice thing. Right now it's using an interpreter that the a custom interpreter.\
