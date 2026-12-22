@@ -1,0 +1,7 @@
+<pasted_content id="4920">
+$ jq -n '{provider:"deepgram",api_key:env.DEEPGRAM_API_KEY,access_policy:{name_prefix:"mcp-bite-blitz"}}' | sprite api /v1/oauth/connections/api_key -- -H "Content-Type: application/json" -d @-
+Calling API: rizel-scarlett-105
+URL: https://api.sprites.dev/v1/oauth/connections/api_key
+
+{"connection":{"id":"_fWH2TUEST-b8oEdQcFZNQ","connection_type":"api_key","scopes":null,"updated_at":"2026-12-21T20:36:03.11120$
+</pasted_content id="4920">
