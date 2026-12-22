@@ -1,0 +1,5 @@
+<task-notification>
+<task-id>buv02x7c8</task-id>
+<task-id>bt31ahhh9</task-id>
+<note>This conversation is a copy. This background work belongs to the original conversation, and its result goes there. Don't wait for it here.</note>
+</task-notification>
