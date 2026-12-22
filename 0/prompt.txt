@@ -1,0 +1,4 @@
+<environment_context>
+  <current_date status="unavailable" />
+  <filesystem><workspace_roots><root>/Users/rizelscarlett/Documents/agent-experiments/voice-experiments/voice-diner-dash</root><root>/Users/rizelscarlett/.codex/visualizations/2026/12/11/01a26754-650a-79b1-adee-94f63d9579ab</root></workspace_roots><permission_profile type="disabled"><file_system type="unrestricted" /></permission_profile></filesystem>
+</environment_context>
