@@ -1,0 +1,5 @@
+i dont like this. it sucks esp as an ending
+
+If you’re building a voice agent, try giving it multiple related instructions in a single request, and then try giving it those same instructions across separate conversational turns.
+
+Try leaving out a detail the second time around, like saying “him” instead of “the guy with glasses.” Does your agent still know who you’re referring to?
