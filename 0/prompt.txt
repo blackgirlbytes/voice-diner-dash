@@ -1,0 +1,1 @@
+help me understand the improvements we got with adding a system one decision model. it did seem quicker to get the actions happening vs before where it was so much slower..for the acharacter to act. im not sure i understand everything liek the internals..the before and after..can u outline it for me ..maybe write it to me..like maybe im a high schooler..like 10th grade level..
