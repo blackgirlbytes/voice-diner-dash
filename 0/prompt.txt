@@ -1,0 +1,5 @@
+One way to manage conversational memory in a voice agent is to use Pipecat’s LLMContext to retain conversation history across turns.
+
+LLMContext maintains a list of messages that you can pass to the LLM with each inference request. This gives the model access to previous instructions and responses, which is particularly useful when someone asks a follow-up question or changes their mind.
+
+Here’s how I implemented conversational memory in my game called **Bite Blitz, my own take on Diner Dash that you play with your voice.**
