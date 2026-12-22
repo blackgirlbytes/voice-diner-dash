@@ -1,14 +1,14 @@
 import { level, index, seat as vinyl, trim, tile } from "./levels";
 import { drawDish, coffee } from "./dish-art";
 import { landscape } from "./view";
-const ink = "#492630",
-  cream = "#fff4d3",
+export const ink = "#492630";
+const cream = "#fff4d3",
   red = "#ca3436",
   teal = "#56ac9a",
   gold = "#ffb333";
 export const g = (x: number, y: number, body: string, s = 1, sy = s, rot = 0) =>
   `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s} ${sy})">${body}</g>`;
-const r = (
+export const r = (
   x: number,
   y: number,
   w: number,
@@ -18,11 +18,18 @@ const r = (
   l = 4,
 ) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${a}" fill="${f}" stroke-width="${l}"/>`;
-const e = (x: number, y: number, w: number, h: number, f: string, l = 4) =>
+export const e = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  f: string,
+  l = 4,
+) =>
   `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${f}" stroke-width="${l}"/>`;
-const p = (d: string, f = "none", l = 4, c = ink) =>
+export const p = (d: string, f = "none", l = 4, c = ink) =>
   `<path d="${d}" fill="${f}" stroke-width="${l}" stroke="${c}"/>`;
-const repeat = (n: number, fn: (i: number) => string) =>
+export const repeat = (n: number, fn: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => fn(i)).join("");
 const shine = (x: number, y: number, w: number) =>
   r(x, y, w, 5, "#ffffff95", 3, 0);
@@ -44,7 +51,7 @@ const plant =
   p("M-46 0H46L35 62Q0 77 -35 62Z", "#cf6041") +
   r(-53, -7, 106, 21, "#ff9859", 7) +
   shine(-45, -2, 48);
-const windowArt =
+export const windowArt =
   r(-8, -16, 404, 302, "#b25b40", 12) +
   r(4, -6, 380, 276, "url(#sky)", 6) +
   (index
@@ -90,7 +97,7 @@ const windowArt =
   r(182, 0, 16, 269, cream, 1, 3) +
   r(-20, 258, 426, 23, "#ffcd89", 5) +
   repeat(8, (i) => r(-10 + i * 51, -42, 51, 126, i % 2 ? cream : vinyl, 24, 3));
-const lamp =
+export const lamp =
   p("M0 0V109") +
   r(-12, 97, 24, 29, "#ac5335", 7) +
   e(0, 154, 23, 20, "#ffec86") +
@@ -227,47 +234,47 @@ export const room =
   ) +
   g(1044, 215, plant, 0.37) +
   e(950, 216, 77, 13, cream);
+// The chef, then the guests. The player's own server is drawn in look.ts.
 const palette = [
-  ["#ac5b38", "#362031", red],
   ["#ffbc85", "#60332a", "#fffbea"],
   ["#ffbe88", "#c55a25", "#5ba29c"],
   ["#88432f", "#302030", "#ffad31"],
   ["#ffce9f", "#442538", "#b785c9"],
   ["#cf7649", "#773336", "#458aca"],
 ];
-export function person(
-  i: number,
-  mood: "happy" | "impatient" | "angry" = "happy",
-  standing = false,
-) {
+export const curl = (x: number, y: number, size: number, hair: string) =>
+  g(
+    x,
+    y,
+    e(0, 0, size, size, hair) +
+      repeat(9, (j) =>
+        e(
+          Math.cos(j * 0.7) * size,
+          Math.sin(j * 0.7) * size,
+          size * 0.41,
+          size * 0.41,
+          hair,
+          0,
+        ),
+      ),
+  );
+export const centerPart =
+  "M-47 -10Q-65 -76 0 -76Q58 -76 47 -9L35 -32L12 -30L8 -45L4 -30H-37Z";
+export const sideSwept =
+  "M-47 -10Q-68 -74 -3 -76Q59 -76 47 -10Q25 -18 12 -49Q-1 -28 -41 -28Z";
+type Mood = "happy" | "impatient" | "angry";
+// Ears, eyes and mouth, with room for a beard underneath the smile.
+export function face(skin: string, mood: Mood = "happy", beard = "") {
   const angry = mood === "angry";
   const happy = mood === "happy";
   const cheek = angry ? "#ff4144a0" : "#fc6f6480";
-  const [skin, hair, shirt] = palette[i];
-  const curl = (x: number, y: number, size: number) =>
-    g(
-      x,
-      y,
-      e(0, 0, size, size, hair) +
-        repeat(9, (j) =>
-          e(
-            Math.cos(j * 0.7) * size,
-            Math.sin(j * 0.7) * size,
-            size * 0.41,
-            size * 0.41,
-            hair,
-            0,
-          ),
-        ),
-    );
-  const head =
-    e(0, -29, 53, 49, hair) +
-    (i === 0 ? curl(5, -79, 34) : i === 3 ? curl(0, -43, 39) : "") +
+  return (
     e(-45, 0, 12, 13, skin) +
     e(45, 0, 12, 13, skin) +
     r(-46, -52, 92, 85, skin, 36) +
     e(-31, 9, 10, 6, cheek, 0) +
     e(31, 9, 10, 6, cheek, 0) +
+    beard +
     repeat(2, (j) =>
       g(
         j * 42 - 21,
@@ -291,18 +298,21 @@ export function person(
       happy ? "M-8 10Q0 20 8 10" : angry ? "M-12 20Q0 6 12 20" : "M-9 15H9",
       "none",
       happy ? 3 : 4,
-    ) +
+    )
+  );
+}
+export function person(i: number, mood: Mood = "happy", standing = false) {
+  const [skin, hair, shirt] = palette[i - 1];
+  const head =
+    e(0, -29, 53, 49, hair) +
+    (i === 3 ? curl(0, -43, 39, hair) : "") +
+    face(skin, mood) +
     (i === 2
       ? e(-21, -5, 17, 16, "#ffffff15", 3) +
         e(21, -5, 17, 16, "#ffffff15", 3) +
         p("M-4 -7H4", "none", 3)
       : "") +
-    p(
-      i === 4
-        ? "M-47 -10Q-65 -76 0 -76Q58 -76 47 -9L35 -32L12 -30L8 -45L4 -30H-37Z"
-        : "M-47 -10Q-68 -74 -3 -76Q59 -76 47 -10Q25 -18 12 -49Q-1 -28 -41 -28Z",
-      hair,
-    ) +
+    p(i === 4 ? centerPart : sideSwept, hair) +
     p("M-31 -52Q-24 -61 -10 -61", "none", 6, "#ffffff28") +
     (i === 5
       ? g(
@@ -317,18 +327,6 @@ export function person(
         )
       : "") +
     (i === 4 ? g(32, -46, r(-14, -5, 28, 10, "#ff865f", 5, 2), 1, 1, 32) : "") +
-    (i === 0
-      ? p("M-49 -47Q0 -87 49 -47L44 -60Q0 -95 -44 -60Z", red, 3) +
-        g(
-          26,
-          -68,
-          p("M0 0Q-42 -29 -28 10Q-22 22 0 4Q30 22 30 -7Q30 -28 0 0", red) +
-            e(0, 2, 8, 8, "#ff7870"),
-          0.89,
-          0.89,
-          15,
-        )
-      : "") +
     (i === 1
       ? g(
           0,
@@ -359,20 +357,13 @@ export function person(
     (standing
       ? legs
       : i > 1
-      ? e(-18, 80, 15, 14, ink) + e(18, 80, 15, 14, ink)
-      : e(-18, 99, 14, 21, ink) + e(18, 99, 14, 21, ink)) +
+        ? e(-18, 80, 15, 14, ink) + e(18, 80, 15, 14, ink)
+        : e(-18, 99, 14, 21, ink) + e(18, 99, 14, 21, ink)) +
     (i > 1
       ? p("M-40 67Q-35 22 0 19Q35 22 40 67Q0 82 -40 67", shirt)
       : p("M-44 94Q-33 17 0 19Q33 17 44 94Q0 109 -44 94", shirt)) +
-    (i === 0
-      ? p("M-18 28L-24 81Q0 90 24 81L18 28Z", cream) +
-        r(-28, 57, 56, 8, cream, 3, 2)
-      : "") +
     e(-37, 62, 12, 16, skin) +
-    (i === 0
-      ? p("M28 45Q34 28 46 45L57 40L64 53Q36 80 28 45", skin) +
-        e(62, 43, 13, 10, skin)
-      : e(37, 62, 12, 16, skin)) +
+    e(37, 62, 12, 16, skin) +
     head
   );
 }
@@ -508,3 +499,34 @@ export const post =
   e(0, 50, 17, 6, "#b88a32") +
   r(-4, -42, 8, 92, gold, 3, 3) +
   e(0, -44, 8, 8, gold, 3);
+
+// A closed menu card the guest reads while deciding.
+export const menuCard =
+  r(-30, -40, 60, 80, red, 6, 4) +
+  r(-21, -30, 42, 60, cream, 3, 3) +
+  repeat(4, (i) => p(`M-13 ${-18 + i * 12}H13`, "none", 3)) +
+  e(0, -40, 10, 4, gold, 3);
+// Empty plate with crumbs and a sauce smear, left behind after eating.
+export const dirtyPlate =
+  e(0, 0, 50, 17, "#fffdf3") +
+  e(0, -2, 33, 10, "#efe3c6", 3) +
+  p("M-18 -4Q-4 -12 14 -2", "none", 6, "#c0623f") +
+  e(10, 3, 3, 2, "#8a5a3a", 0) +
+  e(-12, 5, 3, 2, "#8a5a3a", 0) +
+  e(22, -6, 2, 2, "#8a5a3a", 0) +
+  p("M30 -22L52 6M38 -24L58 2", "none", 4, "#9aa4a6");
+// Cash and coins left as a tip.
+export const tipCash =
+  r(-28, -12, 46, 24, "#7cc47f", 4, 3) +
+  e(-5, 0, 7, 7, "#5aa063", 2) +
+  e(22, 8, 13, 5, gold, 3) +
+  e(22, 2, 13, 5, gold, 3);
+// A wash tub of soapy water for bused dishes.
+export const dishTub =
+  shadow(0, 46, 70, 10) +
+  p("M-64 -6H64L54 44H-54Z", "#7fb6c4", 4) +
+  e(0, -6, 64, 12, "#cde9ef", 4) +
+  repeat(5, (i) => e(-38 + i * 19, -10 + (i % 2) * 4, 9, 7, "#ffffff", 2)) +
+  e(-20, -18, 30, 9, "#fffdf3", 3) +
+  e(18, -14, 26, 8, "#fffdf3", 3) +
+  shine(-46, 6, 30);

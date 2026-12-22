@@ -1,6 +1,8 @@
 import { Service } from "./service";
 import { names, index } from "./levels";
+import { voiceSocket } from "./match";
 const mic = document.querySelector<HTMLButtonElement>("#mic")!;
+const micLabel = document.querySelector<HTMLElement>("#mic-label")!;
 const caption = document.querySelector<HTMLElement>("#caption")!;
 const rate = 16000;
 const normalize = (s: string) =>
@@ -73,6 +75,11 @@ export class Voice {
   private socket?: WebSocket;
   private context?: AudioContext;
   private stream?: MediaStream;
+  private capture?: AudioWorkletNode;
+  private input?: "space" | "click";
+  private request = 0;
+  private pending: Int16Array[] = [];
+  private readonly controls = new AbortController();
   private selected = -1;
   private speaking = false;
   private ready = false;
@@ -88,13 +95,85 @@ export class Voice {
   private until = 0;
   // Guests wait longer while the mic is on.
   get active() {
-    return this.ready;
+    return this.ready && !!this.capture;
   }
   constructor(
     private busy: () => boolean,
     private service: Service,
   ) {
-    mic.onclick = () => (this.context ? this.stop() : this.start());
+    const options = { signal: this.controls.signal };
+    mic.addEventListener(
+      "click",
+      () => (this.input ? this.stop() : this.start("click")),
+      options,
+    );
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          event.code !== "Space" ||
+          event.defaultPrevented ||
+          event.isComposing ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          event.shiftKey ||
+          document.querySelector("dialog[open]") ||
+          (event.target instanceof HTMLElement &&
+            (event.target.isContentEditable ||
+              event.target.closest(
+                "input, textarea, select, a, button:not(#mic):focus-visible",
+              )))
+        )
+          return;
+        event.preventDefault();
+        if (!event.repeat && !this.input) void this.start("space");
+      },
+      options,
+    );
+    const release = () => {
+      if (this.input !== "space") return;
+      if (!this.capture) return this.stop();
+      this.releaseMic();
+      // Let speech detection finish the phrase without capturing any more audio.
+      for (let i = 0; i < 3; i++) this.sendAudio(new Int16Array(rate / 4));
+    };
+    window.addEventListener(
+      "keyup",
+      (event) => {
+        if (event.code === "Space") release();
+      },
+      options,
+    );
+    window.addEventListener("blur", release, options);
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.hidden) release();
+      },
+      options,
+    );
+  }
+  destroy() {
+    this.controls.abort();
+    this.stop();
+  }
+  private sendAudio(data: Int16Array) {
+    if (!this.ready) this.pending.push(data);
+    else if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(data);
+  }
+  private releaseMic() {
+    this.request++;
+    this.input = undefined;
+    this.capture?.disconnect();
+    this.capture?.port.close();
+    this.capture = undefined;
+    this.stream?.getTracks().forEach((track) => track.stop());
+    this.stream = undefined;
+    mic.removeAttribute("aria-busy");
+    mic.setAttribute("aria-pressed", "false");
+    micLabel.textContent = "Enable voice";
+    this.service.refresh();
   }
   private message(text: string) {
     caption.textContent = text;
@@ -111,12 +190,12 @@ export class Voice {
       ...s.notes.map((t) => ({ t, status: "taken, not sent to chef" })),
       ...s.line.map((t) => ({ t, status: "cooking" })),
       ...s.ready.map((t) => ({ t, status: "ready to pick up" })),
-      ...(s.carried ? [{ t: s.carried, status: "carried by the waiter" }] : []),
+      ...s.hands.map((t) => ({ t, status: "carried by the waiter" })),
     ];
     const state = {
       tables: this.booths.map((b, i) => {
         const found = tickets.find(({ t }) => t.table === i);
-        const food = b.food();
+        const phase = b.phase();
         return {
           table: i + 1,
           ...s.occupants.get(i),
@@ -124,14 +203,21 @@ export class Voice {
           order: found ? names[found.t.food] : null,
           status: found
             ? found.status
-            : food === -2
-              ? "empty"
-              : food < 0
-                ? "eating"
-                : "waiting to order",
+            : {
+                empty: "empty",
+                deciding: "reading the menu",
+                ready: "ready to order",
+                waiting: "waiting to order",
+                eating: "eating",
+                dirty: "left, plates and tip to clear",
+              }[phase],
         };
       }),
-      carrying: s.carried ? names[s.carried.food] : null,
+      carrying: [
+        ...s.hands.map((t) => names[t.food] + " for table " + (t.table + 1)),
+        ...Array<string>(s.plates).fill("dirty plates"),
+      ],
+      freeHands: s.free,
       escort: s.escort && {
         id: s.escort.id,
         looks: s.escort.looks,
@@ -151,7 +237,7 @@ export class Voice {
     const escort = this.service.escort;
     if (!escort || escort.locked || guest !== escort.id)
       return this.message("That guest is no longer walking");
-    if (this.booths[table - 1]?.food() !== -2)
+    if (this.booths[table - 1]?.phase() !== "empty")
       return this.message("Choose an empty table");
     escort.target = table - 1;
     this.message("Heading to table " + table);
@@ -164,11 +250,25 @@ export class Voice {
       this.pump = window.setTimeout(() => this.run(), 150);
       return;
     }
+    const next = this.queue[0];
+    const i = next.table >= 1 && next.table <= 4 ? next.table - 1 : -1;
+    // "Seat table one and take her order": hold the order until she's ready.
+    const later = this.queue.findIndex(
+      (a, k) => k > 0 && a.do !== "take_order" && a.do !== "seat",
+    );
+    if (
+      next.do === "take_order" &&
+      i >= 0 &&
+      this.booths[i].phase() === "deciding"
+    ) {
+      if (later > 0) this.queue.unshift(...this.queue.splice(later, 1));
+      this.pump = window.setTimeout(() => this.run(), 300);
+      return;
+    }
     const { do: action, table, guest } = this.queue.shift()!;
-    const i = table >= 1 && table <= 4 ? table - 1 : -1;
     if (action === "seat") {
       // Seat the guest they described, or the front of the line.
-      const free = this.booths.findIndex((b) => b.food() === -2);
+      const free = this.service.first("empty");
       const target = i >= 0 ? i : free;
       const place = guest
         ? this.service.lineup().findIndex((g) => g.id === guest)
@@ -177,19 +277,37 @@ export class Voice {
       else if (!this.service.queue())
         this.message("No one is waiting to be seated");
       else if (target < 0) this.message("No tables are free");
-      else if (this.booths[target].food() !== -2)
+      else if (this.booths[target].phase() !== "empty")
         this.message("Table " + (target + 1) + " is taken");
       else this.tap(target, false, false, place);
+    } else if (
+      action === "drop_dishes" ||
+      (action === "clear" &&
+        i < 0 &&
+        this.service.first("dirty") < 0 &&
+        this.service.plates)
+    ) {
+      this.focus(-1);
+      this.service.drop();
     } else if (action === "send_to_chef" || action === "pick_up") {
       this.focus(-1);
       this.service.kitchen(action === "pick_up" ? "pickup" : "send");
     } else {
       const target =
-        i >= 0 ? i : (this.service.carried?.table ?? this.selected);
+        i >= 0
+          ? i
+          : action === "clear"
+            ? this.service.first("dirty")
+            : action === "take_order" && this.service.first("ready") >= 0
+              ? this.service.first("ready")
+              : (this.service.hands[0]?.table ?? this.selected);
       if (guest && this.service.occupants.get(target)?.id !== guest)
         this.message("That guest isn’t at this table");
-      else if (target < 0) this.message("Say a table number");
-      else if (action === "repeat" && this.booths[target].food() < 0)
+      else if (target < 0)
+        this.message(
+          action === "clear" ? "No tables need clearing" : "Say a table number",
+        );
+      else if (action === "repeat" && this.booths[target].phase() !== "waiting")
         this.message("No order to repeat");
       else this.tap(target, action === "serve", action === "repeat");
     }
@@ -205,22 +323,23 @@ export class Voice {
     this.lastState = "";
     this.socket?.close();
     this.socket = undefined;
-    this.stream?.getTracks().forEach((track) => track.stop());
-    this.stream = undefined;
+    this.pending = [];
     void this.context?.close();
     this.context = undefined;
     this.speaking = this.ready = false;
-    this.service.refresh();
-    mic.setAttribute("aria-pressed", "false");
-    mic.textContent = "Enable voice";
+    this.releaseMic();
     this.message(message);
   }
-  private async start() {
-    const ctx = (this.context = new AudioContext({ sampleRate: rate }));
-    mic.textContent = "Cancel";
+  private async start(input: "space" | "click") {
+    this.input = input;
+    const request = ++this.request;
+    micLabel.textContent = "Cancel";
+    mic.setAttribute("aria-busy", "true");
     this.message("Allow microphone access");
     try {
+      const ctx = (this.context ??= new AudioContext({ sampleRate: rate }));
       await ctx.resume();
+      if (request !== this.request) return;
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -228,38 +347,42 @@ export class Voice {
           channelCount: 1,
         },
       });
-      if (ctx !== this.context) {
+      if (request !== this.request) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
       this.stream = stream;
       stream.getAudioTracks()[0].onended = () => {
-        if (ctx === this.context) this.stop("Microphone disconnected");
+        if (request === this.request) this.stop("Microphone disconnected");
       };
-      this.message("Connecting…");
-      await ctx.audioWorklet.addModule("/microphone.js");
-      if (ctx !== this.context) return;
+      if (!this.socket) await ctx.audioWorklet.addModule("/microphone.js");
+      if (request !== this.request) return;
       const capture = new AudioWorkletNode(ctx, "microphone");
       ctx
         .createMediaStreamSource(stream)
         .connect(capture)
         .connect(ctx.destination);
-      const socket = (this.socket = new WebSocket(
-        "ws://127.0.0.1:8765/" + index,
-      ));
+      this.capture = capture;
+      capture.port.onmessage = ({ data }) => {
+        if (capture === this.capture && !this.speaking) this.sendAudio(data);
+      };
+      micLabel.textContent = "Mic on";
+      mic.removeAttribute("aria-busy");
+      mic.setAttribute("aria-pressed", "true");
+      this.message(
+        this.ready ? "Say “Seat table one” or tap a table" : "Connecting…",
+      );
+      if (this.socket) {
+        this.service.refresh();
+        return;
+      }
+      const socket = (this.socket = voiceSocket(String(index), 8765));
       socket.binaryType = "arraybuffer";
       this.timer = window.setTimeout(
         () => this.stop("Voice connection timed out"),
-        15000,
+        // A sleeping Sprite can take a while to wake.
+        30000,
       );
-      capture.port.onmessage = ({ data }) => {
-        if (
-          this.ready &&
-          !this.speaking &&
-          socket.readyState === WebSocket.OPEN
-        )
-          socket.send(data);
-      };
       socket.onclose = () => {
         if (socket === this.socket)
           this.stop("Voice unavailable · Check the server");
@@ -293,9 +416,9 @@ export class Voice {
             this.report();
             this.reporter = window.setInterval(() => this.report(), 700);
           }
-          mic.textContent = "Mic on";
-          mic.setAttribute("aria-pressed", "true");
-          this.message("Say “Seat table one” or tap a table");
+          for (const chunk of this.pending) this.sendAudio(chunk);
+          this.pending = [];
+          this.message(this.input ? "Say “Seat table one” or tap a table" : "");
           this.service.refresh();
         } else if (type === "done") {
           clearTimeout(this.timer);
@@ -334,7 +457,7 @@ export class Voice {
         }
       };
     } catch {
-      if (this.context === ctx) this.stop("Check microphone permission");
+      if (request === this.request) this.stop("Check microphone permission");
     }
   }
   depart(index: number) {
@@ -357,7 +480,7 @@ export class Voice {
             " · " +
             names[food],
         );
-        if (!this.ready || this.speaking) return;
+        if (!this.active || this.speaking) return;
         this.focus(index);
         this.speaking = true;
         this.until = 0;
@@ -386,14 +509,26 @@ export class Voice {
     const table = words.match(
       /\btable\s*(?:number\s*)?(one|won|two|to|too|three|four|for|[1-4])\b/,
     );
-    if (/\btable\b/.test(words) && !table)
+    // "Clean up the table" names no number: the first dirty table is meant.
+    const tidying = /\b(clear|clean|bus|wipe|tidy|plates?|dish(?:es)?)\b/.test(
+      words,
+    );
+    if (/\btable\b/.test(words) && !table && !tidying)
       return this.message("Choose a table from 1 to 4");
     const food = foods.findIndex((re) => re.test(words));
-    const pickup = /\b(pick *up|collect|grab)\b/.test(words);
+    // "Pick up the plates" means busing, not the chef's counter.
+    const plates = /\b(plates?|dish(?:es)?|mess)\b/.test(words);
+    const pickup = !plates && /\b(pick *up|collect|grab)\b/.test(words);
     const send = /\b(chef|kitchen|send|cook(?! +up))\b/.test(words);
-    const serve = /\b(serve|deliver|bring|give|drop)\b/.test(words);
+    const serve = /\b(serve|deliver|bring|give)\b/.test(words);
+    // "Drop the dishes", "wash the plates": empty the plate hands at the tub.
+    if (/\b(wash|tub|sink|drop)\b/.test(words) && !serve) {
+      this.focus(-1);
+      return this.service.drop();
+    }
     const replay = /\b(repeat|again|say that|what did)\b/.test(words);
     const seat = /\b(seat|sit|seated|host)\b/.test(words);
+    const clear = plates || /\b(clear|clean|bus|wipe|tidy)\b/.test(words);
     if (pickup || send) {
       const tickets = pickup
         ? this.service.ready.slice(0, 1)
@@ -410,16 +545,24 @@ export class Voice {
       this.focus(-1);
       return this.service.kitchen(pickup ? "pickup" : "send");
     }
-    const open = this.booths.findIndex((b) => b.food() === -2);
+    const open = this.service.first("empty");
     if (seat && !table && open < 0) return this.message("No tables are free");
+    if (clear && !table && this.service.first("dirty") < 0)
+      return this.message("No tables need clearing");
     const i = table
       ? numbers[table[1]]
       : seat
         ? open
-        : (this.service.carried?.table ?? this.selected);
-    if (i < 0 || (!serve && !table && !replay && !seat && food < 0))
+        : clear
+          ? this.service.first("dirty")
+          : (this.service.hands[0]?.table ?? this.selected);
+    if (i < 0 || (!serve && !table && !replay && !seat && !clear && food < 0))
       return this.message("Say a table number");
-    if (food >= 0 && this.booths[i].food() !== food)
+    if (
+      food >= 0 &&
+      this.booths[i].phase() === "waiting" &&
+      this.booths[i].food() !== food
+    )
       return this.message("That order doesn’t match table " + (i + 1));
     this.tap(i, serve, replay);
   }

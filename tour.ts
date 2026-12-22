@@ -53,6 +53,7 @@ atlas.innerHTML = `
 <header class="mast">
   <h1>Bite Blitz</h1>
   <p id="stamps">${count} of ${route.length} stamps</p>
+  <button id="home">Main menu</button>
   <a href="${location.protocol}//${location.hostname}:${port}/">Play in ${port === "5174" ? "3D" : "2D"}</a>
 </header>
 <div id="board">
@@ -321,6 +322,7 @@ requestAnimationFrame(() =>
   requestAnimationFrame(() => atlas.classList.add("ready")),
 );
 el("start").onclick = openStory;
+el("home").onclick = () => location.assign("/");
 el("back-map").onclick = () => intro.close();
 intro.onclose = stopReading;
 el("begin").onclick = () => {

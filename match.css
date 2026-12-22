@@ -1,0 +1,276 @@
+/* Two-player matches: the cards between rounds and the opponent's diner. */
+dialog.match {
+  width: min(92vw, 430px);
+  padding: 24px 28px;
+  background: #fffdf6;
+  color: #492630;
+  border: 3px solid #492630;
+  border-radius: 12px;
+  box-shadow: 0 6px #492630;
+  font:
+    600 16px/1.4 Georgia,
+    serif;
+}
+dialog.match h2 {
+  margin: 0 0 6px;
+  font: normal 32px/1.1 "Lilita One";
+  overflow-wrap: anywhere;
+}
+dialog.match p {
+  margin: 8px 0 14px;
+}
+dialog.match button {
+  font: normal 18px/1 "Lilita One";
+  height: 2.4em;
+  margin: 0.3em;
+}
+dialog.match button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+dialog.match button[aria-pressed="false"],
+dialog.match button.quiet {
+  background: #fff4d9;
+  color: #1e504c;
+  border-color: #43312b;
+  box-shadow: 0 0.14em 0 #43312b;
+}
+dialog.match :is(button, select, input):focus-visible {
+  outline: 3px solid #c9302c;
+  outline-offset: 2px;
+}
+dialog.match label {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+  text-align: left;
+}
+dialog.match label[hidden] {
+  display: none;
+}
+dialog.match select,
+dialog.match input {
+  width: 100%;
+  padding: 9px 12px;
+  font: normal 20px "Lilita One";
+  color: inherit;
+  background: #fff;
+  border: 2px solid #492630;
+  border-radius: 6px;
+}
+dialog.match .code,
+.big-code {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+dialog.match .note {
+  min-height: 1.4em;
+  margin: 6px 0;
+  color: #a8261f;
+}
+dialog.match .big-code {
+  margin: 4px 0 16px 0.25em;
+  font: normal 60px/1.1 "Lilita One";
+  color: #c9302c;
+}
+dialog.match .count {
+  margin: 0;
+  font: normal 110px/1.1 "Lilita One";
+  color: #c9302c;
+}
+.scores {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+.scores li {
+  display: grid;
+  grid-template-columns: 1fr auto 3.4em;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  border-top: 2px solid #f0e3c8;
+}
+.scores li.winner {
+  background: #fff0c2;
+}
+.scores span {
+  overflow-wrap: anywhere;
+}
+.scores :is(span, b) {
+  font: normal 21px "Lilita One";
+}
+.scores b {
+  text-align: right;
+}
+
+/* No solo sales goal in a match. */
+.in-match .hud :is(.goal, #goal) {
+  display: none;
+}
+#rival {
+  position: fixed;
+  z-index: 2;
+  top: auto;
+  right: 14px;
+  bottom: 14px;
+  width: min(18vw, 280px, 28dvh);
+  min-width: 130px;
+  height: auto;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: #fff4d9;
+  color: #43312b;
+  border-color: #43312b;
+}
+#rival:hover {
+  filter: none;
+}
+#rival[hidden] {
+  display: none;
+}
+#rival div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  font: normal 16px/1.1 "Lilita One";
+}
+#rival b {
+  font-weight: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#rival[data-lead="them"] div {
+  background: #ffcd56;
+}
+#rival img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background: #283d3c;
+}
+#rival img:not([src]) {
+  visibility: hidden;
+}
+/* Side by side: your diner on the left, theirs on the right. */
+.split.in-match:has(#rival:not([hidden])) main {
+  width: 50vw;
+  --unit: min(0.5vw, 1.6dvh);
+}
+.split.in-match #caption:not(:empty) {
+  max-width: 30vw;
+}
+.split #rival {
+  inset: 0 0 0 50vw;
+  width: 50vw;
+  height: 100dvh;
+  border-width: 0 0 0 3px;
+  border-radius: 0;
+  box-shadow: none;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.split #rival[hidden] {
+  display: none;
+}
+.split #rival:active {
+  translate: none;
+}
+.split #rival div {
+  padding: 12px 16px;
+  font-size: 22px;
+}
+.split #rival img {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #ecd6ab;
+}
+@media (max-width: 1100px) {
+  .split.in-match :is(.hud, main > button) {
+    font-size: 11px;
+  }
+}
+
+/* The world map's button. */
+#atlas .mast button {
+  background: #c9302c;
+  color: #fffdf6;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 16px 8px;
+  font-size: 17px;
+  white-space: nowrap;
+  box-shadow: 0 3px var(--ink);
+}
+#atlas .mast button:hover {
+  background: #a8261f;
+}
+@media (max-width: 700px) {
+  #atlas .mast {
+    flex-wrap: wrap;
+  }
+}
+
+.kitchens {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 4px 12px;
+  text-align: left;
+}
+.online :is(#switch-mode, .mast a) {
+  display: none !important;
+}
+.match-modes {
+  display: flex;
+  gap: 8px;
+}
+dialog.match .match-modes button {
+  flex: 1;
+  font-size: clamp(14px, 4vw, 18px);
+  padding: 0 4px;
+  margin: 0;
+}
+dialog.match .note:empty {
+  display: none;
+}
+dialog.match label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tour-map {
+  background: #b9e2ef url(/tour.svg) center / contain no-repeat;
+  border: 2px solid #492630;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tour-map svg {
+  display: block;
+  width: 100%;
+}
+.destination {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.destination img {
+  width: 34px;
+  border-radius: 3px;
+}
+.destination b {
+  font: normal 28px/1 "Lilita One";
+}
+dialog.match .standings {
+  font: normal 18px/1.25 "Lilita One";
+  color: #1e504c;
+  overflow-wrap: anywhere;
+}

@@ -18,11 +18,38 @@ try {
         : p.locator(".booth").nth(i).click();
     await step("Seat a guest").waitFor();
     await p.waitForTimeout(550);
-    await tap(0);
-    await step("Send to chef").waitFor();
-    await tap(1);
+    if (port === 5173) {
+      // Seat both guests, let them read the menu, then take both orders.
+      // The kitchen button re-enables once each guest is seated.
+      await tap(0);
+      await p.locator("#caption", { hasText: "Table 1 is reading" }).waitFor();
+      await tap(1);
+      await p.waitForTimeout(300);
+      await step("Seat a guest").waitFor();
+      await p.waitForTimeout(7500);
+      await tap(0);
+      await step("Send to chef").waitFor();
+      await tap(1);
+    } else {
+      await tap(0);
+      await step("Send to chef").waitFor();
+      await tap(1);
+    }
     await step("Send to chef").filter({ hasText: "Tables 1, 2" }).click();
-    for (const i of [0, 1]) {
+    if (port === 5173) {
+      // Both dishes come back in one trip, one in each hand.
+      await step("Pick up")
+        .filter({ hasText: "Tables 1, 2" })
+        .click({ timeout: 20000 });
+      await step("Serve").filter({ hasText: "Tables 1, 2" }).waitFor();
+      await p.screenshot({ path: "/tmp/two-hands.png" });
+      await tap(0);
+      await p.getByText("$25", { exact: true }).waitFor();
+      await step("Serve").filter({ hasText: "Table 2" }).waitFor();
+      await tap(1);
+      await p.getByText("$50", { exact: true }).waitFor();
+    }
+    for (const i of port === 5173 ? [] : [0, 1]) {
       await step("Pick up")
         .filter({ hasText: "Table " + (i + 1) })
         .click();

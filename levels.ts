@@ -151,7 +151,7 @@ export function finish(score: number, left: number, pause: () => void) {
   advance.style.display = won ? "inline-flex" : "none";
   advance.textContent =
     target === undefined ? "See the world map" : "Go to the next stop";
-  advance.onclick = () => location.assign("/");
+  advance.onclick = () => location.assign("/?tour");
   // The map reads this once to crayon in the new leg of the route.
   if (won) sessionStorage.setItem("bite-blitz-fresh", level.name);
   pause();

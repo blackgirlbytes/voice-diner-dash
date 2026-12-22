@@ -29,7 +29,7 @@ try {
     await p.waitForTimeout(250);
   }
   await p.click("#advance");
-  await p.waitForURL("http://127.0.0.1:5173/");
+  await p.waitForURL("http://127.0.0.1:5173/?tour");
   assert.equal(await p.locator("#stops button:enabled").count(), 2);
   await p
     .context()

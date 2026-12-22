@@ -19,6 +19,10 @@ try {
       if (s.url().includes("/story")) requests++;
     });
     await p.goto(base);
+    if (port === 5173) {
+      await p.click("#solo");
+      await p.click(".customize .done");
+    }
     await p.waitForSelector("#start");
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: "/tmp/map" + port + ".png" });
@@ -53,6 +57,7 @@ try {
         })),
       );
     await p.goto(base);
+    if (port === 5173) await p.click("#solo");
     await p.setViewportSize({ width: 390, height: 844 });
     await p.waitForSelector("#start");
     await p.screenshot({ path: "/tmp/mapphone.png" });

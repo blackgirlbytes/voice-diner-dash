@@ -7,7 +7,7 @@ import os
 
 import httpx
 
-URL = "https://api.typesafe.ai/v1/systemone"
+URL = os.getenv("TYPESAFE_BASE_URL", "https://api.typesafe.ai") + "/v1/systemone"
 MODEL = os.getenv("BITE_BLITZ_DECIDER", "jev-1.16.0")
 DECISION_DEADLINE = 0.5
 STEPS = 6
@@ -16,7 +16,7 @@ HINTS = {
     "cancel": "Okay, skipping that.",
     "ambiguous": "Which guest or table did you mean?",
     "impossible": "That isn't possible right now. Check the tables and kitchen.",
-    "unsupported": "Try seating a guest, taking an order or serving food.",
+    "unsupported": "Try seating a guest, taking an order, serving food, clearing a table or dropping dishes.",
     "missing": "I need more detail. Try naming a guest or table.",
     "unclear": "Could you rephrase that?",
 }

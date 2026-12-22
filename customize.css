@@ -1,0 +1,191 @@
+/* Choosing how your server looks. */
+dialog.match.customize {
+  width: min(94vw, 860px);
+  max-height: 96dvh;
+  padding: 20px 24px 16px;
+}
+.customize[open] {
+  display: flex;
+  flex-direction: column;
+}
+.customize .fitting {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 10px;
+  min-height: 0;
+  height: 470px;
+}
+.customize .mirror {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  border: 3px solid #492630;
+  border-radius: 12px;
+  background:
+    linear-gradient(#0000 72%, #df8155 72% 100%),
+    repeating-linear-gradient(90deg, #49263014 0 3px, #0000 3px 22px), #56ac9a;
+}
+.customize .mirror b {
+  margin-top: 10px;
+  padding: 5px 16px 6px;
+  font: normal 22px/1 "Lilita One";
+  background: #fff4d9;
+  border: 2px solid #492630;
+  border-radius: 999px;
+}
+.customize .mirror div {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.customize svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.customize .wardrobe {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.customize .groups {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, 1fr);
+  gap: 6px;
+  padding-bottom: 12px;
+}
+dialog.customize .groups button {
+  margin: 0;
+  padding: 0 4px;
+}
+.customize .parts {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 6px 6px;
+}
+.customize fieldset {
+  border: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+}
+.customize legend {
+  padding: 0 0 6px;
+  font: normal 19px/1.2 "Lilita One";
+}
+.customize fieldset > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+.customize fieldset:has(.swatch) > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+dialog.match.customize label {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 2px 4px 7px;
+  text-align: center;
+  font: normal 15px/1.1 "Lilita One";
+  background: #fff4d9;
+  border: 2px solid #49263066;
+  border-radius: 10px;
+  cursor: pointer;
+}
+dialog.match.customize label:hover {
+  border-color: #492630;
+}
+dialog.match.customize label:has(:checked) {
+  background: #ffdb7d;
+  border-color: #492630;
+  box-shadow: 0 0 0 2px #492630;
+}
+dialog.match.customize label:has(:focus-visible) {
+  outline: 3px solid #c9302c;
+  outline-offset: 3px;
+}
+dialog.match.customize input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.customize .picture {
+  display: block;
+  height: 84px;
+}
+.customize [data-row="character"] > div {
+  grid-template-columns: repeat(4, 1fr);
+}
+.customize [data-row="character"] .picture {
+  height: 136px;
+}
+dialog.match.customize .swatch {
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+}
+.customize .swatch span {
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #492630;
+}
+.customize .row {
+  padding-top: 10px;
+}
+@media (max-width: 660px) {
+  .customize [data-row="character"] .picture {
+    height: 84px;
+  }
+  dialog.match.customize {
+    padding: 14px 14px 10px;
+  }
+  dialog.match.customize h2 {
+    font-size: 26px;
+  }
+  .customize .fitting {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 32dvh minmax(0, 1fr);
+    gap: 10px;
+    height: 80dvh;
+  }
+  .customize .groups {
+    gap: 4px;
+    grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  }
+  dialog.customize .groups button {
+    font-size: clamp(11.5px, 3.7vw, 14px);
+    padding: 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  dialog.match.customize {
+    padding: 8px 14px;
+  }
+  dialog.match.customize h2 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .customize .fitting {
+    grid-template: minmax(0, 1fr) / 170px minmax(0, 1fr);
+    margin-top: 6px;
+    height: 74dvh;
+  }
+  .customize .mirror b {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+  .customize .row {
+    padding-top: 2px;
+  }
+}

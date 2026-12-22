@@ -7,7 +7,10 @@
     "test": "node check.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "match": ".venv/bin/python server/match.py",
     "voice": ".venv/bin/python server/voice.py",
+    "test:look": "node check-look.mjs",
+    "test:match": "node check-match.mjs",
     "test:voice": "node voice-check.mjs",
     "test:modes": "node check-modes.mjs",
     "test:levels": "node check-levels.mjs"
