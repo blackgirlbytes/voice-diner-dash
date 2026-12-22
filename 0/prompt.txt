@@ -1,0 +1,1 @@
+I want to set up the Sprites MCP server. I'm hoping that it supports sprites two.  https://github.com/superfly/sprites-mcp And then I want to use the DeepGram connector.
