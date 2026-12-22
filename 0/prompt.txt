@@ -1,0 +1,1 @@
+Let's move them to sprites. I was imagining that each player gets their own sprite. Is that how you were thinking of it too? And for now, this is a demo, or this is going to be a demo, so we don't need to we could put caps on it and stuff like that, but we don't need to have that much security.
