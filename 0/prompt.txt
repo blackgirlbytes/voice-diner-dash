@@ -1,0 +1,105 @@
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+
+Summary:
+## 1. Primary Request and Intent
+The user (GitHub `blackgirlbytes`, org slug `rizel-scarlett-105`) is building a **demo** of "Bite Blitz" (voice diner dash game), in `/Users/rizelscarlett/Documents/agent-experiments/voice-experiments/voice-diner-dash`. Sequence of asks:
+1. Run the game locally (done).
+2. Set up the Sprites MCP server (hoping for Sprites 2 support), use Fly's **Deepgram connector** (done; also OpenAI and TypeSafe connectors).
+3. Real goal: **every player gets their own Sprite**, with a competitive two-player mode (see the opponent's side, half screen or click to view; most points wins).
+4. Built two-player mode locally first (done, tested).
+5. **Current explicit request:** "Let's move them to sprites… each player gets their own sprite… for now, this is a demo… we could put caps on it and stuff like that, but we don't need to have that much security."
+
+I told the user: lobby on one Sprite (serves game + pairs people), a Sprite per player, four ready-made player Sprites (two matches at once, natural cap), **kept private until they say go** (the plan's intro says "keeping it private until you say go"). So: ask before switching the lobby URL to public.
+
+## 2. Key Technical Concepts
+- Vite 6 + TypeScript + Phaser 3 (canvas) front end; Python 3.12 `.venv` with Pipecat 1.18.0, `websockets` 17.4, onnxruntime 1.32.0 (Silero VAD available).
+- Fly Sprites 2 (org now creates new Sprites on Sprites 2). `sprite` CLI (2026-09-02) works with S2 despite docs saying otherwise. `fly` CLI not installed. API with S2 features needs header `Sprites-Api-Version: 2026-12-01`: `sprite api <path> -- -H ... -d ...`.
+- **Connectors (gateway, no key on Sprite, no auth header needed)**, all with access policy `name_prefix: "mcp-bite-blitz"`:
+  - Deepgram `http://sprite.internal/v1/gateway/deepgram/_fWH2TUEST-b8oEdQcFZNQ` (supports POST /v1/listen, /v1/speak, /v2/speak; audio buffered until complete; **no WebSocket**; 32 MB body, 120 s upstream)
+  - OpenAI `http://sprite.internal/v1/gateway/openai/UFGU8-c11425dA0NcuEEzA` (OPENAI_BASE_URL = that + `/v1`, OPENAI_API_KEY="REDACTED" placeholder)
+  - TypeSafe `http://sprite.internal/v1/gateway/typesafe/ZJSDgGPtmE_Rg13JRqWbYg` (POST `/v1/systemone`; placeholder key)
+- **Internal network / service grants:** `POST /v1/service-grants` `{"id":..,"service_name":..,"source":{"labels_all":[..]},"target":{"labels_all":[..]},"description":..}`; address `http://SERVICE--SPRITE.sprite.internal/` (port 80 or declared port), wakes the target. Built-in capabilities `sprite.create/exec/start/stop/fork/destroy…` can also be granted, so no Fly token needed, but the pool design doesn't need them.
+- Forking: `POST /v1/sprites/{name}/checkpoint` `{"id":"v1","comment":..}`, then `POST /v1/sprites/{name}/fork` `{"id":"v1","new_sprite_name":..}`. Forks copy filesystem, services, labels, config; URL settings aren't copied (private); grants match by label. New fork starts stopped, wakes on use.
+- Services: `sprite-env services create NAME --port P --protocol http --restart always --env K=V --dir DIR -- cmd…` (must listen on 0.0.0.0). `http` service (port 8080) answers at the Sprite's short URL. Public: `PUT /v1/sprites/NAME` `{"url_settings":{"auth":"public"}}` (sent on its own).
+- Sleep: idle after 30 s without open connections; WebSockets keep awake; suspended Sprites keep memory; `config.idle_timeout_ms` adjustable.
+- Limits: 100 s to first byte on Sprite URLs; Free plan 3 Sprites total, Developer 100 running; region Virginia only. User's plan unknown (they already have 7 Sprites).
+
+## 3. Files and Code Sections
+**Pre-existing uncommitted user edits (not mine) — preserve:** README.md, art.ts, check-queue.mjs, check-service.mjs, check.mjs, main.ts, server/decide.py, server/waiter.py, service.ts, voice.ts; untracked .DS_Store, Article-drafts.zip, Bite-Blitz-*.mp4, Byte-Sized-Voice-AI.zip, blog/, demo/. **Nothing has been committed.**
+
+**Created by me:** 
+- `server/match.py` — match server on 127.0.0.1:8767. Env: `BITE_BLITZ_MATCH_HOST/PORT/SECONDS`. Constants COUNTDOWN 3, GRACE 20 s, IDLE 30 min, MAX_ROOMS 50, MAX_FRAME 200000. Classes `Player`(name, token, socket, gone, ready, large, score, walkouts), `Room`(code, level, players{slot}, phase waiting/countdown/playing/over, until, round, seed, result; methods add/view/tell/start/end/remove). `tick()` loop, `enter()` (create/join/resume), `session()` (score/ready/large/leave JSON; binary JPEG frames relayed to rival), `same_site` process_request requires Origin netloc == Host.
+- `match.ts` — exports `invited`, `inMatch`, `challenge(level, place)` (map dialog), `match` (Match instance: `seconds`, `attach`, `report`, `share`, `menu`). Connects to `(ws|wss)://location.host/ws/match`; seat {code, token} in sessionStorage `bite-blitz-match`; name in localStorage `bite-blitz-name`.
+- `match.css`, `vite.config.ts` (proxies `/ws/match` → 8767, env BITE_BLITZ_MATCH_PORT), `check-match.mjs` (automated two-browser test on ports 5183/8777, optional `SHOTS` dir).
+
+**Edited by me:** `boot.ts` (inMatch/invited), `tour.ts` ("Play a friend" button, invite handling), `main.ts` (match clock, `dice` seeded RNG, 75 s patience in matches, no solo finish in match, begin/end/restart hooks), `package.json` (scripts `match`, `test:match`), `README.md` ("Playing a friend" section + check note).
+
+**Relevant for current step (read, not yet changed):**
+- `server/voice.py`: `KEY` required from DEEPGRAM_API_KEY; `DeepgramSTTService(nova-3, keyterm=terms, endpointing=350…)`; `DeepgramFluxHttpTTSService(api_key, aiohttp_session, settings voice flux-sienna-en, expressivity 1 for story else 0)` which accepts `base_url` (posts to `{base_url}/v2/speak` with a `Token` header); listens on 127.0.0.1:8765 with origins limited to port 5173; paths `/<level index>` and `/story`.
+- `server/decide.py`: hard-coded `URL = "https://api.typesafe.ai/v1/systemone"`, Bearer header, 0.5 s deadline.
+- `server/waiter.py`: `brain()` builds `OpenAILLMService(api_key, model gpt-6.3-astra, reasoning_effort low)`; OpenAI SDK should honour OPENAI_BASE_URL (unverified through Pipecat).
+- `voice.ts`: `new WebSocket("ws://127.0.0.1:8765/" + index)`; mic PCM16 16 kHz sent when ready and not speaking; 15 s connect timeout, 12 s speech timeout.
+- `read-story.ts`: `ws://127.0.0.1:{8765|8766}/story`, 12 s timeout, falls back to system speech.
+- Pipecat 1.18.0: `SegmentedSTTService` (subclass, implement `run_stt(audio wav bytes)`; needs VAD frames upstream; pads 0.5 s trailing silence), `VADProcessor(vad_analyzer=SileroVADAnalyzer(sample_rate, params=VADParams(confidence,start_secs,stop_secs,min_volume)))`, audio_idle_timeout 1.0.
+
+## 4. Errors and fixes
+- `sprites.dev/mcp` is deprecated and 403s on Sprites 2 → added `https://mcp.fly.io` as `fly-mcp` (local scope, in ~/.claude.json). User's first "Signed in" hadn't authenticated the MCP; ran `claude mcp login fly-mcp` in a terminal tab and user approved. Its tools aren't loaded in this session (started before it was added); grant is Sprites read/write only, name prefix `mcp-`, max 3 creations. I use the `sprite` CLI instead.
+- macOS has no `timeout` command.
+- `sprite exec` drops large stdout and rejects long argv ("invalid_argv") → pipe scripts with `sprite exec -s NAME -- bash -s < file`; keep output small. Use `</dev/null` on curl within piped scripts.
+- match.ts type errors → loosened `make()` helper typing; check-match failures were test issues (solo Resume button helper; ambiguous "Leave match" selector), fixed.
+- Visual fixes: rival view overlapped table 4, dark block in split view, clock stuck at 0:01, layout jump at the end.
+- System notices asked to keep commands quick: parallelise independent checks, scripts about a minute or less, without skipping checks or harming reliability; look before deleting things I didn't create.
+
+## 5. Problem Solving / checks run and results
+- Local game + voice server start OK; no console errors. Live mic speech never tested.
+- Deepgram connector, Sprites 1: 6/6 TTS OK (line ~2.0–2.1 s, story 7.1–8.6 s); direct from Mac first byte 0.2–0.5 s. Sprites 2: 6/6 OK (line 1.6–1.8 s, story 6.8–8.1 s); transcription 0.24 s / 0.39 s, text matched. No key vars on Sprite.
+- TypeSafe from Sprite 5/5 OK at 0.06–0.12 s; with simplified rules it chose pick_up instead of seat for "put the person in the red hat at table three" (accuracy needs testing with real rules). OpenAI OK, 2.9 s.
+- After building matches: `tsc` OK; `check-match.mjs` pass (create, wrong code, invite, live view, clock, winner, rematch, reload, leaving); `check.mjs`, `check-queue.mjs` and `check-tour.mjs` (both 5173 only) pass; Python unittest 11 pass; `npm run build` OK. Real match server via localhost:5173 works, and foreign origin is refused. Not tested: voice during a match, 3D edition, `test:voice`.
+- Changed that I didn't create: destroyed only my own Sprites-1 test Sprite `mcp-bite-blitz` (contents checked first) and recreated it on Sprites 2. The user's other Sprites (`mcp-rizel-codextown`, five `sf-*`) are untouched. The user turned on Sprites 2 and ran the three connector commands themself.
+
+**Running now:** preview server `bite-blitz-2d` (serverId 89ab8828-ed1a-4983-9973-f379835e22a2, port 5173), terminal tab c1 `npm run voice` (8765), tab c3 `npm run match` (8767), c2 free.
+
+## 6. All user messages
+- "Run this locally."
+- "Tool loaded." (several; automatic-looking)
+- "I want to set up the Sprites MCP server. I'm hoping that it supports sprites two. https://github.com/superfly/sprites-mcp And then I want to use the DeepGram connector."
+- "Signed in"
+- Screenshots of the Deepgram connector page + "https://fly.io/sprites/ecosystem/#connectors/deepgram This is what I'm trying to use."
+- "are you not able to add it for me? if not why I actually have my deep gram API key in my Z SHRC file. So, you can just take it from there."
+- Pasted output showing the Deepgram connector was created.
+- "You want me to switch it to sprites too? Is that what you're saying? What are you asking me to do?"
+- "Okay, I just turned it on."
+- (Pasted/dictated) They have TypeSafe and OpenAI keys in `.zshrc`; want each player to get their own Sprite, competitive mode with half screens or click to see the other side, most points wins; asked whether to deploy on Vercel or run locally.
+- "Give me the command for the OpenAI API key and the type safe API key."
+- "Both worked"
+- "Start building"
+- "Do I need to use an incognito window?"
+- "Let's move them to sprites. I was imagining that each player gets their own sprite. Is that how you were thinking of it too? And for now, this is a demo, or this is going to be a demo, so we don't need to we could put caps on it and stuff like that, but we don't need to have that much security."
+
+Security constraints that apply (from the session's rules, not stated by the user): I must not enter API keys/tokens into any field or service even with the user's OK (give the user a command to run instead); never print keys; keep user's email/details out of external requests; get explicit OK before publishing publicly; commit/push only when asked.
+
+## 7. Pending Tasks
+Plan shown in the app (step 2 in progress):
+1. ~~Work out how the lobby makes Sprites~~ (decided: pre-made pool)
+2. Switch voice to the Fly connectors (in progress)
+3. Build the lobby server
+4. Set up lobby and player Sprites
+5. Test a match with voice on Sprites
+6. Recheck the local version
+
+## 8. Current Work
+Research finished; **no code or Sprites changed yet for this step.** Chosen design:
+- **Lobby = existing `mcp-bite-blitz`** (label e.g. `bite-blitz-lobby`), `http` service on 8080 bound to 0.0.0.0: extend `server/match.py` (or a wrapper) to serve the built `dist` (gzip) via `process_request`, plus `/ws/match` and `/ws/voice/<index|story>`. The voice route takes a first JSON message identifying the seat ({code, token}) or an empty one for solo, then proxies to that player's Sprite over the internal network. Check Host/Origin behaviour behind Fly's proxy.
+- **Player pool of 4: `mcp-bite-blitz-p1…p4`** (label e.g. `bite-blitz-player`) running `voice.py` as service `voice`; assign one per seat on join, wake it, release on leave; solo/story voice leases a free one per connection. Show the player's Sprite name on the match card. Set up p1 with uv + Python 3.12 + `server/requirements.txt` (+ levels.json, stories.json), checkpoint, fork p2–p4. One service grant: lobby label → player label for `voice`.
+- **voice.py**: when a Deepgram gateway base URL env is set, use VADProcessor + a SegmentedSTTService subclass posting WAV to `{base}/v1/listen` (nova-3, smart_format, keyterms) instead of the streaming STT, pass `base_url` to Flux TTS, allow a placeholder key, configurable host/origins. **decide.py**: base URL from env (e.g. TYPESAFE_BASE_URL). OpenAI via OPENAI_BASE_URL. Local behaviour must stay unchanged by default.
+- **Browser**: in production use `wss://host/ws/voice/…`, in dev keep `ws://127.0.0.1:8765` (`import.meta.env.DEV`, needs vite/client types); hide "Play in 3D" links online.
+- Keep the lobby private until the user OKs going public.
+- Also worth doing: test TypeSafe accuracy with the real rules; stories take 7–8 s through the connector, so pre-generated audio was suggested (costs Deepgram credit; not required).
+
+## 9. Optional Next Step
+Continue step 2: add the connector-backed (segmented) speech path to `server/voice.py` and base-URL env to `server/decide.py`, then the lobby server, Sprites, and tests, per the user's "Let's move them to sprites… each player gets their own sprite… we could put caps on it". Last stated by me: "**The design:** four ready-made player Sprites, so two matches at once… The lobby gives one to each player and passes their voice through to it. Next, how Pipecat handles record-then-send speech." When deployed and tested privately, ask the user before making the lobby URL public. Close the turn with `mcp__ccd_turn__wrap_up` followed by the final message.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /Users/rizelscarlett/.claude/projects/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/e5165a9a-e8d1-4330-9366-422022540769.jsonl
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
