@@ -1,0 +1,1 @@
+Let's use a GPT model. Can we use GPT 6.3 Astra? I have an OpenAI API key in my ZSHRC file.
