@@ -10,6 +10,7 @@
     "match": ".venv/bin/python server/match.py",
     "voice": ".venv/bin/python server/voice.py",
     "test:look": "node check-look.mjs",
+    "test:saves": "node check-saves.mjs",
     "test:match": "node check-match.mjs",
     "test:voice": "node voice-check.mjs",
     "test:modes": "node check-modes.mjs",
