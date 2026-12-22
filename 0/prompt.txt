@@ -1,0 +1,1 @@
+Is it creating separate sprites for each user? When you invite somebody or no? We don't need to do that question mark. What are the moments we'll need separate sprites?
