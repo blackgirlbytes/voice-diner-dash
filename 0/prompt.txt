@@ -1,0 +1,17 @@
+theres a gap in information here
+
+
+
+### 1. You were curious about how your voice commands worked
+
+Your original prompt was:
+
+> How does my voice determine who should be seated? Do I have to say certain keywords or does it just process all my words? And if it's certain keywords, why does it do that? Help me understand the architecture.
+
+### 2. I identified the limitation
+
+While reviewing the implementation, I pointed out four limitations. The first was:
+
+> **No conversational memory for commands.** Saying “Actually, put her at table four” may fail because the model doesn't receive previous conversation turns.
+
+###
