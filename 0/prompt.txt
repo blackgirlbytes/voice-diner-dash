@@ -1,0 +1,1 @@
+okay i actually have codex also doing benchmarking. wonder if you can do separate eval set..but dont get mixed up with codex..go ahead and run ur evals
