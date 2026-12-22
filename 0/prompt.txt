@@ -1,0 +1,1 @@
+lets add in the voice features and i want to use deepgram for both speech to text and text to speech...the token for that is already in my .zshrc ...And let's use PipeCat to wire it all together.
