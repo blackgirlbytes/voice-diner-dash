@@ -1,0 +1,17 @@
+<bash-input>entire doctor</bash-input><bash-stdout>✓ Metadata branches: OK (no remote-tracking metadata ref found)
+
+✓ Git hooks: OK
+✓ Codex hooks: INSTALLED
+  Codex-discovered hooks: /Users/rizelscarlett/Documents/agent-experiments/voice-experiments/voice-diner-dash/.codex/hooks.json
+✓ Codex hook approval records: PRESENT
+✓ Antigravity hook config: OK
+Claude Code hooks: MISSING HOOKS
+  This repo's Entire hooks lack hooks this CLI needs, so some activity isn't recorded.
+  Session intents aren't sent live until they are added.
+  Fix: add the missing hooks. Your own hooks are kept.
+┃ Add the missing Claude Code hooks?
+┃
+┃            Yes     No  
+
+←/→ toggle • enter submit • y Yes • n No
+[The user typed into the terminal pane (tab 1) while this command was running, so output after that point is not included; it may still be running there, or they may have stopped it. Use read_terminal with tab_id "1" to check on it.]</bash-stdout><bash-stderr></bash-stderr>
