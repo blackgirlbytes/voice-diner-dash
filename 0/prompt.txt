@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>bz6o0qoip</task-id>
+<tool-use-id>toolu_016eaPt8e3oXdh6WhkYpq12N</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-rizelscarlett-Documents-agent-experiments-voice-experiments-voice-diner-dash/9bb0b71e-7f94-4cab-b0d8-a04dc158b82c/tasks/bz6o0qoip.output</output-file>
+<status>failed</status>
+<summary>Background command "Start the 2D voice server with the OpenAI key" failed with exit code 143</summary>
+</task-notification>
