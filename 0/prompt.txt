@@ -1,0 +1,9 @@
+I didn't stream today, but I learned a little bit about conversational memory with voice agents. 
+
+With the voice-powered AI game I'm building, it kept forgetting what I said literally one turn ago. It was so annoying lol.
+
+I found out my app was creating new context every time I spoke.
+
+To fix this, I used LLMContext from from @pipecat_ai, which maintains an array of messages across turns so the LLM has access to the conversation history. 
+
+Here's a little animation to explain how it works
