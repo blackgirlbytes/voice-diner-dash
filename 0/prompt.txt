@@ -1,0 +1,1 @@
+can you explain very simply, straightforward the relationship that deepgram has with pipecat in this project? you can even do diagrams..but keep it simple..speak human to human
